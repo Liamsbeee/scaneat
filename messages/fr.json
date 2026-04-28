@@ -1,0 +1,51 @@
+{
+  "nav": {
+    "signIn": "Connexion",
+    "signUp": "Inscription",
+    "dashboard": "Tableau de bord"
+  },
+  "auth": {
+    "signIn": {
+      "title": "Bon retour",
+      "subtitle": "Connectez-vous à votre compte ScanEat",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "forgotPassword": "Mot de passe oublié ?",
+      "noAccount": "Pas encore de compte ?",
+      "signUp": "S'inscrire"
+    },
+    "signUp": {
+      "title": "Créer votre compte",
+      "subtitle": "Démarrez votre essai gratuit — sans carte bancaire",
+      "name": "Nom complet",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "submit": "Créer un compte",
+      "hasAccount": "Vous avez déjà un compte ?",
+      "signIn": "Se connecter"
+    },
+    "forgotPassword": {
+      "title": "Réinitialiser le mot de passe",
+      "subtitle": "Nous enverrons un lien à votre e-mail",
+      "email": "Adresse e-mail",
+      "submit": "Envoyer le lien",
+      "back": "Retour à la connexion"
+    }
+  },
+  "onboarding": {
+    "title": "Configurer votre restaurant",
+    "subtitle": "Parlez-nous de votre restaurant pour commencer",
+    "name": "Nom du restaurant",
+    "namePlaceholder": "ex. Le Jardin",
+    "defaultLocale": "Langue du menu par défaut",
+    "submit": "Créer le restaurant",
+    "skip": "Je ferai ça plus tard"
+  },
+  "errors": {
+    "required": "Ce champ est obligatoire",
+    "invalidEmail": "Entrez une adresse e-mail valide",
+    "passwordMin": "Le mot de passe doit contenir au moins 8 caractères",
+    "generic": "Une erreur s'est produite. Veuillez réessayer."
+  }
+}

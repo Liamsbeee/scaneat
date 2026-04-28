@@ -1,0 +1,51 @@
+{
+  "nav": {
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "dashboard": "Dashboard"
+  },
+  "auth": {
+    "signIn": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to your ScanEat account",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Sign in",
+      "forgotPassword": "Forgot password?",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign up"
+    },
+    "signUp": {
+      "title": "Create your account",
+      "subtitle": "Start your free trial — no credit card required",
+      "name": "Full name",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Create account",
+      "hasAccount": "Already have an account?",
+      "signIn": "Sign in"
+    },
+    "forgotPassword": {
+      "title": "Reset password",
+      "subtitle": "We'll send a reset link to your email",
+      "email": "Email address",
+      "submit": "Send reset link",
+      "back": "Back to sign in"
+    }
+  },
+  "onboarding": {
+    "title": "Set up your restaurant",
+    "subtitle": "Tell us about your restaurant to get started",
+    "name": "Restaurant name",
+    "namePlaceholder": "e.g. Le Jardin",
+    "defaultLocale": "Default menu language",
+    "submit": "Create restaurant",
+    "skip": "I'll do this later"
+  },
+  "errors": {
+    "required": "This field is required",
+    "invalidEmail": "Enter a valid email address",
+    "passwordMin": "Password must be at least 8 characters",
+    "generic": "Something went wrong. Please try again."
+  }
+}
