@@ -7,12 +7,14 @@ import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
-import { EmptyState } from '@/components/shared/empty-state'
 import { PageHeader } from '@/components/shared/page-header'
 import { StatCard } from '@/components/shared/stat-card'
 import { FormField } from '@/components/shared/form-field'
 import { ThemeToggle } from '@/components/shared/theme-toggle'
 import { LocaleSwitcher } from '@/components/shared/locale-switcher'
+import { EmptyStateDemo } from './_empty-state-demo'
+
+export const dynamic = 'force-dynamic'
 
 export default async function DesignSystemPage() {
   if (process.env.NODE_ENV === 'production') notFound()
@@ -23,10 +25,10 @@ export default async function DesignSystemPage() {
 
         {/* Header */}
         <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-display font-bold text-fg">ScanEat Design System</h1>
+          <header>
+            <p className="text-display font-bold text-fg">ScanEat Design System</p>
             <p className="mt-2 text-fg-muted">Component showcase — dev only</p>
-          </div>
+          </header>
           <div className="flex gap-2">
             <LocaleSwitcher />
             <ThemeToggle />
@@ -158,12 +160,7 @@ export default async function DesignSystemPage() {
         {/* Empty States */}
         <section className="space-y-4">
           <h2 className="text-xl font-semibold text-fg">Empty States</h2>
-          <EmptyState
-            icon={ShoppingBag}
-            title="No orders yet"
-            description="Orders will appear here once customers start scanning QR codes."
-            action={{ label: 'View menu preview', onClick: () => {} }}
-          />
+          <EmptyStateDemo />
         </section>
 
         {/* PageHeader */}
