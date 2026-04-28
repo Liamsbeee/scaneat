@@ -2,6 +2,7 @@ import createMiddleware from 'next-intl/middleware'
 import { createServerClient } from '@supabase/ssr'
 import { type NextRequest, NextResponse } from 'next/server'
 import { routing } from './i18n/routing'
+import type { Database } from '@/types/database'
 
 const handleI18nRouting = createMiddleware(routing)
 
@@ -14,7 +15,7 @@ async function refreshSupabaseSession(
   request: NextRequest,
   response: NextResponse,
 ): Promise<NextResponse> {
-  const supabase = createServerClient(
+  const supabase = createServerClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {

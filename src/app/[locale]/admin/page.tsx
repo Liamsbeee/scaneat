@@ -29,8 +29,8 @@ export default async function AdminPage() {
           </thead>
           <tbody>
             {restaurants?.map((r) => {
-              const status = r.subscription_status as string
-              const tier = r.subscription_tier as string
+              const status = r.subscription_status
+              const tier = r.subscription_tier
               const badgeVariant =
                 status === 'active'    ? 'success' :
                 status === 'trial'     ? 'info'    :
