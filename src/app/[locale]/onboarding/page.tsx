@@ -2,9 +2,8 @@
 
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useTranslations } from 'next-intl'
+import { useTranslations, useLocale } from 'next-intl'
 import { useRouter } from 'next/navigation'
-import { useLocale } from 'next-intl'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
@@ -32,6 +31,8 @@ const LOCALE_LABELS: Record<FormValues['default_locale'], string> = {
   en: 'English',
 }
 
+const DEFAULT_LOCALE_KEYS: ReadonlyArray<FormValues['default_locale']> = ['ar-MA', 'fr', 'en']
+
 export default function OnboardingPage() {
   const t = useTranslations('onboarding')
   const router = useRouter()
@@ -40,7 +41,7 @@ export default function OnboardingPage() {
   const { register, handleSubmit, watch, setValue, formState: { errors, isSubmitting }, setError } =
     useForm<FormValues>({
       resolver: zodResolver(schema),
-      defaultValues: { default_locale: (locale as FormValues['default_locale']) ?? 'fr' },
+      defaultValues: { default_locale: DEFAULT_LOCALE_KEYS.includes(locale as FormValues['default_locale']) ? locale as FormValues['default_locale'] : 'fr' },
     })
 
   const selectedLocale = watch('default_locale')
@@ -88,13 +89,14 @@ export default function OnboardingPage() {
                   <DropdownMenuTrigger asChild>
                     <button
                       type="button"
+                      aria-label={t('defaultLocale')}
                       className="flex h-11 w-full items-center justify-between rounded-xs border border-border bg-surface px-3 text-sm text-fg hover:border-border-strong transition-colors"
                     >
                       {LOCALE_LABELS[selectedLocale]}
                       <ChevronDown className="h-4 w-4 text-fg-muted" />
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent className="w-full">
+                  <DropdownMenuContent style={{ width: 'var(--radix-dropdown-menu-trigger-width)' }}>
                     {(Object.entries(LOCALE_LABELS) as [FormValues['default_locale'], string][]).map(([code, label]) => (
                       <DropdownMenuItem
                         key={code}

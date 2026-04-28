@@ -41,8 +41,7 @@
     "name": "Nom du restaurant",
     "namePlaceholder": "ex. Le Jardin",
     "defaultLocale": "Langue du menu par défaut",
-    "submit": "Créer le restaurant",
-    "skip": "Je ferai ça plus tard"
+    "submit": "Créer le restaurant"
   },
   "errors": {
     "required": "Ce champ est obligatoire",
