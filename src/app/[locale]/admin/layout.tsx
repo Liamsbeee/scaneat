@@ -23,7 +23,7 @@ export default async function AdminLayout({
     .single()
 
   if (!adminRow) {
-    redirect(`/${locale}/dashboard`)
+    redirect(`/${locale}/`)
   }
 
   return (

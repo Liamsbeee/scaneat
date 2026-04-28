@@ -28,26 +28,28 @@ export default async function AdminPage() {
             </tr>
           </thead>
           <tbody>
-            {restaurants?.map((r) => (
+            {restaurants?.map((r) => {
+              const status = r.subscription_status as string
+              const tier = r.subscription_tier as string
+              const badgeVariant =
+                status === 'active'    ? 'success' :
+                status === 'trial'     ? 'info'    :
+                status === 'expired'   ? 'danger'  :
+                status === 'cancelled' ? 'warning' : 'default'
+
+              return (
               <tr key={r.id} className="border-b border-border last:border-0 hover:bg-bg/50 transition-colors">
                 <td className="px-4 py-3 font-medium text-fg">{r.name}</td>
-                <td className="px-4 py-3 text-fg-muted capitalize">{r.subscription_tier as string}</td>
+                <td className="px-4 py-3 text-fg-muted capitalize">{tier}</td>
                 <td className="px-4 py-3">
-                  <Badge
-                    variant={
-                      (r.subscription_status as string) === 'active'  ? 'success' :
-                      (r.subscription_status as string) === 'trial'   ? 'info'    :
-                      (r.subscription_status as string) === 'expired' ? 'danger'  : 'default'
-                    }
-                  >
-                    {r.subscription_status as string}
-                  </Badge>
+                  <Badge variant={badgeVariant}>{status}</Badge>
                 </td>
                 <td className="px-4 py-3 text-fg-muted">
                   {new Date(r.created_at).toLocaleDateString('fr-MA')}
                 </td>
               </tr>
-            ))}
+              )
+            })}
             {!restaurants?.length && (
               <tr>
                 <td colSpan={4} className="px-4 py-8 text-center text-fg-muted">
