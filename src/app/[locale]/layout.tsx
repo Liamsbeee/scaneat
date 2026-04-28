@@ -1,6 +1,6 @@
 import { Inter, IBM_Plex_Sans_Arabic } from 'next/font/google'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
-import { setRequestLocale } from 'next-intl/server'
+import { setRequestLocale, getMessages } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { ThemeProvider } from 'next-themes'
 import { routing } from '@/i18n/routing'
@@ -36,6 +36,8 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   setRequestLocale(locale)
 
+  const messages = await getMessages()
+
   const dir = locale === 'ar-MA' ? 'rtl' : 'ltr'
 
   return (
@@ -47,7 +49,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     >
       <body>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-          <NextIntlClientProvider>
+          <NextIntlClientProvider messages={messages}>
             {children}
           </NextIntlClientProvider>
         </ThemeProvider>
