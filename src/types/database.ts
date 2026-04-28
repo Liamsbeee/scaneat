@@ -276,6 +276,44 @@ export type Database = {
         }
         Relationships: []
       }
+      restaurant_invites: {
+        Row: {
+          created_at: string
+          email: string
+          expires_at: string
+          id: string
+          invited_by: string
+          restaurant_id: string
+          role: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          expires_at?: string
+          id?: string
+          invited_by: string
+          restaurant_id: string
+          role: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          expires_at?: string
+          id?: string
+          invited_by?: string
+          restaurant_id?: string
+          role?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "restaurant_invites_restaurant_id_fkey"
+            columns: ["restaurant_id"]
+            isOneToOne: false
+            referencedRelation: "restaurants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       restaurant_members: {
         Row: {
           created_at: string
@@ -518,6 +556,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_member_emails: {
+        Args: { p_restaurant_id: string }
+        Returns: {
+          email: string
+          joined_at: string
+          member_id: string
+          role: string
+          user_id: string
+        }[]
+      }
       get_menu_by_qr_token: { Args: { p_qr_token: string }; Returns: Json }
       get_my_restaurant_ids: { Args: never; Returns: string[] }
       is_platform_admin: { Args: never; Returns: boolean }
