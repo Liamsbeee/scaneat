@@ -37,8 +37,8 @@ export default function ForgotPasswordPage() {
     return (
       <Card>
         <CardContent className="pt-6 text-center space-y-2">
-          <p className="text-lg font-medium text-fg">Check your inbox</p>
-          <p className="text-sm text-fg-muted">We sent a password reset link to your email.</p>
+          <p className="text-lg font-medium text-fg">{t('sentTitle')}</p>
+          <p className="text-sm text-fg-muted">{t('sentBody')}</p>
         </CardContent>
       </Card>
     )
@@ -51,7 +51,7 @@ export default function ForgotPasswordPage() {
         <CardDescription>{t('subtitle')}</CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
           <FormField label={t('email')} error={errors.email?.message}>
             <Input type="email" autoComplete="email" {...register('email')} error={!!errors.email} />
           </FormField>

@@ -1,11 +1,13 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { NextRequest, NextResponse } from 'next/server'
+import { routing } from '@/i18n/routing'
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url)
   const code = searchParams.get('code')
-  const next = searchParams.get('next') ?? '/fr/dashboard'
+  const rawNext = searchParams.get('next') ?? `/${routing.defaultLocale}/dashboard`
+  const next = rawNext.startsWith('/') && !rawNext.includes('://') ? rawNext : `/${routing.defaultLocale}/dashboard`
 
   if (code) {
     const cookieStore = await cookies()
@@ -30,5 +32,5 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  return NextResponse.redirect(`${origin}/fr/sign-in?error=auth_callback_failed`)
+  return NextResponse.redirect(`${origin}/${routing.defaultLocale}/sign-in?error=auth_callback_failed`)
 }

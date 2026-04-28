@@ -45,7 +45,7 @@ export default function SignUpPage() {
         <CardDescription>{t('subtitle')}</CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
           <FormField label={t('name')} error={errors.name?.message}>
             <Input autoComplete="name" {...register('name')} error={!!errors.name} />
           </FormField>

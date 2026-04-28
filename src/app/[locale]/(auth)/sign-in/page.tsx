@@ -38,7 +38,7 @@ export default function SignInPage() {
         <CardDescription>{t('subtitle')}</CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
           <FormField label={t('email')} error={errors.email?.message}>
             <Input type="email" autoComplete="email" {...register('email')} error={!!errors.email} />
           </FormField>
@@ -47,7 +47,7 @@ export default function SignInPage() {
             <Input type="password" autoComplete="current-password" {...register('password')} error={!!errors.password} />
           </FormField>
 
-          <div className="flex justify-end">
+          <div className="flex justify-end rtl:justify-start">
             <Link href={`/${locale}/forgot-password`} className="text-sm text-accent hover:underline">
               {t('forgotPassword')}
             </Link>

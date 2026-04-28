@@ -30,7 +30,9 @@
       "subtitle": "We'll send a reset link to your email",
       "email": "Email address",
       "submit": "Send reset link",
-      "back": "Back to sign in"
+      "back": "Back to sign in",
+      "sentTitle": "Check your inbox",
+      "sentBody": "We sent a password reset link to your email."
     }
   },
   "onboarding": {

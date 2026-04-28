@@ -30,7 +30,9 @@
       "subtitle": "Nous enverrons un lien à votre e-mail",
       "email": "Adresse e-mail",
       "submit": "Envoyer le lien",
-      "back": "Retour à la connexion"
+      "back": "Retour à la connexion",
+      "sentTitle": "Vérifiez votre boîte mail",
+      "sentBody": "Nous avons envoyé un lien de réinitialisation à votre adresse e-mail."
     }
   },
   "onboarding": {
