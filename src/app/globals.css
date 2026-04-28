@@ -69,6 +69,7 @@
 
     --color-border:        #2A2A26;
     --color-border-strong: #3A3A36;
+    --shadow-rgb: 0, 0, 0;
   }
 
   *, *::before, *::after {
