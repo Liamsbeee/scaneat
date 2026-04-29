@@ -1,0 +1,32 @@
+'use client'
+
+import { LayoutDashboard, UtensilsCrossed, Users, Settings } from 'lucide-react'
+import { NavLink } from './nav-link'
+import { UserMenu } from './user-menu'
+
+interface Props {
+  restaurant: { id: string; name: string }
+  userEmail: string
+  locale: string
+}
+
+export function Sidebar({ restaurant, userEmail, locale }: Props) {
+  const base = `/${locale}/dashboard`
+  return (
+    <aside className="flex w-60 shrink-0 flex-col border-e border-border bg-surface">
+      <div className="border-b border-border p-4">
+        <p className="text-lg font-semibold text-fg">
+          Scan<span className="text-accent">Eat</span>
+        </p>
+        <p className="mt-1 truncate text-sm text-fg-muted">{restaurant.name}</p>
+      </div>
+      <nav className="flex flex-1 flex-col gap-1 p-3">
+        <NavLink href={base}              icon={LayoutDashboard}  label="Overview" />
+        <NavLink href={`${base}/menu`}    icon={UtensilsCrossed}  label="Menu" />
+        <NavLink href={`${base}/staff`}   icon={Users}            label="Staff" />
+        <NavLink href={`${base}/settings`} icon={Settings}        label="Settings" />
+      </nav>
+      <UserMenu email={userEmail} locale={locale} />
+    </aside>
+  )
+}
