@@ -41,5 +41,5 @@ async function refreshSupabaseSession(
 }
 
 export const config = {
-  matcher: '/((?!api|trpc|_next|_vercel|.*\\..*).*)',
+  matcher: '/((?!api|trpc|menu|_next|_vercel|.*\\..*).*)',
 }
