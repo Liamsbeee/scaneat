@@ -1,6 +1,6 @@
 'use client'
 
-import { LayoutDashboard, UtensilsCrossed, Users, Settings } from 'lucide-react'
+import { LayoutDashboard, UtensilsCrossed, QrCode, Users, Settings } from 'lucide-react'
 import { NavLink } from './nav-link'
 import { UserMenu } from './user-menu'
 
@@ -23,6 +23,7 @@ export function Sidebar({ restaurant, userEmail, locale }: Props) {
       <nav className="flex flex-1 flex-col gap-1 p-3">
         <NavLink href={base}              icon={LayoutDashboard}  label="Overview" />
         <NavLink href={`${base}/menu`}    icon={UtensilsCrossed}  label="Menu" />
+        <NavLink href={`${base}/tables`}  icon={QrCode}           label="Tables" />
         <NavLink href={`${base}/staff`}   icon={Users}            label="Staff" />
         <NavLink href={`${base}/settings`} icon={Settings}        label="Settings" />
       </nav>
