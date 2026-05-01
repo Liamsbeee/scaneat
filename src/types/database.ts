@@ -556,6 +556,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_order: {
+        Args: { p_qr_token: string; p_items: Json; p_note?: string | null }
+        Returns: Json
+      }
+      create_service_request: {
+        Args: { p_qr_token: string; p_type: string; p_note?: string | null }
+        Returns: Json
+      }
       get_member_emails: {
         Args: { p_restaurant_id: string }
         Returns: {
@@ -568,6 +576,10 @@ export type Database = {
       }
       get_menu_by_qr_token: { Args: { p_qr_token: string }; Returns: Json }
       get_my_restaurant_ids: { Args: never; Returns: string[] }
+      get_order_status: {
+        Args: { p_order_id: string; p_qr_token: string }
+        Returns: Json
+      }
       is_platform_admin: { Args: never; Returns: boolean }
       is_restaurant_owner: {
         Args: { p_restaurant_id: string }
