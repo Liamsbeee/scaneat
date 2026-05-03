@@ -48,5 +48,43 @@
     "invalidEmail": "أدخل بريداً إلكترونياً صحيحاً",
     "passwordMin": "يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل",
     "generic": "حدث خطأ ما. حاول مرة أخرى."
+  },
+  "publicMenu": {
+    "table": "طاولة",
+    "addToCart": "أضف إلى السلة",
+    "viewCart": "عرض السلة",
+    "items": "عناصر",
+    "item": "عنصر",
+    "yourOrder": "طلبك",
+    "specialRequest": "طلب خاص (اختياري)",
+    "specialRequestPlaceholder": "حساسية، تعديلات، نظام غذائي؟",
+    "placeOrder": "إرسال الطلب",
+    "placing": "جاري الإرسال…",
+    "emptyCart": "سلتك فارغة",
+    "callWaiter": "نادي النادل",
+    "requestBill": "طلب الفاتورة",
+    "requestWater": "اطلب الماء",
+    "service": "خدمة",
+    "serviceTitle": "تحتاج مساعدة؟",
+    "noteOptional": "ملاحظة (اختياري)",
+    "send": "إرسال",
+    "sent": "تم إرسال الطلب",
+    "orderConfirmed": "تم تأكيد الطلب",
+    "orderNumber": "طلب رقم",
+    "total": "المجموع",
+    "remove": "إزالة",
+    "unavailable": "غير متوفر",
+    "description": "الوصف",
+    "back": "رجوع",
+    "switchLocale": "اللغة",
+    "status": "الحالة",
+    "orderStatus": {
+      "pending": "تم الإرسال للمطبخ",
+      "acknowledged": "مؤكد",
+      "preparing": "قيد التحضير",
+      "ready": "جاهز",
+      "served": "تم التقديم",
+      "cancelled": "ملغى"
+    }
   }
 }

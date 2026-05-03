@@ -48,5 +48,43 @@
     "invalidEmail": "Enter a valid email address",
     "passwordMin": "Password must be at least 8 characters",
     "generic": "Something went wrong. Please try again."
+  },
+  "publicMenu": {
+    "table": "Table",
+    "addToCart": "Add to cart",
+    "viewCart": "View cart",
+    "items": "items",
+    "item": "item",
+    "yourOrder": "Your order",
+    "specialRequest": "Special request (optional)",
+    "specialRequestPlaceholder": "Allergies, modifications, dietary requirements?",
+    "placeOrder": "Place order",
+    "placing": "Placing…",
+    "emptyCart": "Your cart is empty",
+    "callWaiter": "Call waiter",
+    "requestBill": "Request bill",
+    "requestWater": "Ask for water",
+    "service": "Service",
+    "serviceTitle": "Need something?",
+    "noteOptional": "Note (optional)",
+    "send": "Send",
+    "sent": "Request sent",
+    "orderConfirmed": "Order placed",
+    "orderNumber": "Order #",
+    "total": "Total",
+    "remove": "Remove",
+    "unavailable": "Unavailable",
+    "description": "Description",
+    "back": "Back",
+    "switchLocale": "Language",
+    "status": "Status",
+    "orderStatus": {
+      "pending": "Sent to kitchen",
+      "acknowledged": "Confirmed",
+      "preparing": "Preparing",
+      "ready": "Ready",
+      "served": "Served",
+      "cancelled": "Cancelled"
+    }
   }
 }

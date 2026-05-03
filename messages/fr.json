@@ -48,5 +48,43 @@
     "invalidEmail": "Entrez une adresse e-mail valide",
     "passwordMin": "Le mot de passe doit contenir au moins 8 caractères",
     "generic": "Une erreur s'est produite. Veuillez réessayer."
+  },
+  "publicMenu": {
+    "table": "Table",
+    "addToCart": "Ajouter",
+    "viewCart": "Voir le panier",
+    "items": "articles",
+    "item": "article",
+    "yourOrder": "Votre commande",
+    "specialRequest": "Demande spéciale (facultatif)",
+    "specialRequestPlaceholder": "Allergies, modifications, régime ?",
+    "placeOrder": "Passer la commande",
+    "placing": "Envoi…",
+    "emptyCart": "Votre panier est vide",
+    "callWaiter": "Appeler le serveur",
+    "requestBill": "Demander l'addition",
+    "requestWater": "Demander de l'eau",
+    "service": "Service",
+    "serviceTitle": "Besoin d'aide ?",
+    "noteOptional": "Note (facultatif)",
+    "send": "Envoyer",
+    "sent": "Demande envoyée",
+    "orderConfirmed": "Commande passée",
+    "orderNumber": "Commande n°",
+    "total": "Total",
+    "remove": "Retirer",
+    "unavailable": "Indisponible",
+    "description": "Description",
+    "back": "Retour",
+    "switchLocale": "Langue",
+    "status": "Statut",
+    "orderStatus": {
+      "pending": "Envoyée en cuisine",
+      "acknowledged": "Confirmée",
+      "preparing": "En préparation",
+      "ready": "Prête",
+      "served": "Servie",
+      "cancelled": "Annulée"
+    }
   }
 }
