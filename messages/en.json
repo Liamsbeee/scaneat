@@ -49,6 +49,59 @@
     "passwordMin": "Password must be at least 8 characters",
     "generic": "Something went wrong. Please try again."
   },
+  "kitchen": {
+    "title": "Kitchen",
+    "columns": {
+      "pending": "New",
+      "acknowledged": "Acknowledged",
+      "preparing": "Preparing",
+      "ready": "Ready"
+    },
+    "actions": {
+      "acknowledge": "Acknowledge",
+      "startPreparing": "Start preparing",
+      "markReady": "Mark ready",
+      "cancel": "Cancel order",
+      "waitingWaiter": "Waiting for waiter"
+    },
+    "card": {
+      "table": "Table",
+      "note": "Note",
+      "items": "items",
+      "item": "item"
+    },
+    "elapsed": {
+      "justNow": "Just now",
+      "minutesAgo": "{n}m ago"
+    },
+    "sound": {
+      "on": "Sound on",
+      "off": "Sound off"
+    },
+    "offline": "Offline — changes queued",
+    "noOrders": "No active orders"
+  },
+  "waiter": {
+    "title": "Service",
+    "serviceRequests": "Service requests",
+    "readyOrders": "Ready to serve",
+    "noRequests": "No pending requests",
+    "noReadyOrders": "No orders ready yet",
+    "requestTypes": {
+      "call_waiter": "Call waiter",
+      "request_bill": "Request bill",
+      "request_water": "Request water"
+    },
+    "actions": {
+      "acknowledge": "Acknowledge",
+      "done": "Done",
+      "markServed": "Mark served"
+    },
+    "status": {
+      "open": "New",
+      "acknowledged": "Acknowledged"
+    }
+  },
   "publicMenu": {
     "table": "Table",
     "addToCart": "Add to cart",

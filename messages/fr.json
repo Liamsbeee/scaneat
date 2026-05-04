@@ -49,6 +49,59 @@
     "passwordMin": "Le mot de passe doit contenir au moins 8 caractères",
     "generic": "Une erreur s'est produite. Veuillez réessayer."
   },
+  "kitchen": {
+    "title": "Cuisine",
+    "columns": {
+      "pending": "Nouveaux",
+      "acknowledged": "Confirmés",
+      "preparing": "En préparation",
+      "ready": "Prêts"
+    },
+    "actions": {
+      "acknowledge": "Confirmer",
+      "startPreparing": "Commencer",
+      "markReady": "Marquer prêt",
+      "cancel": "Annuler la commande",
+      "waitingWaiter": "En attente du serveur"
+    },
+    "card": {
+      "table": "Table",
+      "note": "Note",
+      "items": "articles",
+      "item": "article"
+    },
+    "elapsed": {
+      "justNow": "À l'instant",
+      "minutesAgo": "il y a {n}min"
+    },
+    "sound": {
+      "on": "Son activé",
+      "off": "Son désactivé"
+    },
+    "offline": "Hors ligne — modifications en attente",
+    "noOrders": "Aucune commande active"
+  },
+  "waiter": {
+    "title": "Service",
+    "serviceRequests": "Demandes de service",
+    "readyOrders": "Prêts à servir",
+    "noRequests": "Aucune demande en attente",
+    "noReadyOrders": "Aucune commande prête",
+    "requestTypes": {
+      "call_waiter": "Appel serveur",
+      "request_bill": "Demande d'addition",
+      "request_water": "Demande d'eau"
+    },
+    "actions": {
+      "acknowledge": "Prendre en charge",
+      "done": "Terminé",
+      "markServed": "Marquer servi"
+    },
+    "status": {
+      "open": "Nouveau",
+      "acknowledged": "Pris en charge"
+    }
+  },
   "publicMenu": {
     "table": "Table",
     "addToCart": "Ajouter",

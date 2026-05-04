@@ -49,6 +49,59 @@
     "passwordMin": "يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل",
     "generic": "حدث خطأ ما. حاول مرة أخرى."
   },
+  "kitchen": {
+    "title": "المطبخ",
+    "columns": {
+      "pending": "جديد",
+      "acknowledged": "مؤكد",
+      "preparing": "قيد التحضير",
+      "ready": "جاهز"
+    },
+    "actions": {
+      "acknowledge": "تأكيد",
+      "startPreparing": "بدء التحضير",
+      "markReady": "تحديد كجاهز",
+      "cancel": "إلغاء الطلب",
+      "waitingWaiter": "في انتظار النادل"
+    },
+    "card": {
+      "table": "طاولة",
+      "note": "ملاحظة",
+      "items": "عناصر",
+      "item": "عنصر"
+    },
+    "elapsed": {
+      "justNow": "الآن",
+      "minutesAgo": "منذ {n} دقيقة"
+    },
+    "sound": {
+      "on": "الصوت مفعّل",
+      "off": "الصوت مغلق"
+    },
+    "offline": "غير متصل — التغييرات في الانتظار",
+    "noOrders": "لا توجد طلبات نشطة"
+  },
+  "waiter": {
+    "title": "الخدمة",
+    "serviceRequests": "طلبات الخدمة",
+    "readyOrders": "جاهز للتقديم",
+    "noRequests": "لا توجد طلبات معلقة",
+    "noReadyOrders": "لا توجد طلبات جاهزة",
+    "requestTypes": {
+      "call_waiter": "استدعاء النادل",
+      "request_bill": "طلب الفاتورة",
+      "request_water": "طلب ماء"
+    },
+    "actions": {
+      "acknowledge": "استلام",
+      "done": "تم",
+      "markServed": "تحديد كمُقدَّم"
+    },
+    "status": {
+      "open": "جديد",
+      "acknowledged": "مستلم"
+    }
+  },
   "publicMenu": {
     "table": "طاولة",
     "addToCart": "أضف إلى السلة",
