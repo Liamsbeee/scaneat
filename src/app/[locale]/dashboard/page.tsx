@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/shared/page-header'
 import { StatCard } from '@/components/shared/stat-card'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { LiveCounters } from './_live-counters'
 
 export default async function DashboardOverview({
   params,
@@ -20,13 +21,15 @@ export default async function DashboardOverview({
     .limit(1)
   const restaurantId = restaurants?.[0]?.id
 
-  const [items, staff, tables] = restaurantId
+  const [items, staff, tables, pendingOrders, openRequests] = restaurantId
     ? await Promise.all([
         supabase.from('menu_items').select('id', { count: 'exact', head: true }).eq('restaurant_id', restaurantId),
         supabase.from('restaurant_members').select('id', { count: 'exact', head: true }).eq('restaurant_id', restaurantId),
         supabase.from('tables').select('id', { count: 'exact', head: true }).eq('restaurant_id', restaurantId),
+        supabase.from('orders').select('id', { count: 'exact', head: true }).eq('restaurant_id', restaurantId).eq('status', 'pending'),
+        supabase.from('service_requests').select('id', { count: 'exact', head: true }).eq('restaurant_id', restaurantId).in('status', ['open', 'acknowledged']),
       ])
-    : [{ count: 0 }, { count: 0 }, { count: 0 }]
+    : [{ count: 0 }, { count: 0 }, { count: 0 }, { count: 0 }, { count: 0 }]
 
   return (
     <div className="space-y-6">
@@ -37,6 +40,17 @@ export default async function DashboardOverview({
         <StatCard label="Staff" value={staff.count ?? 0} icon={Users} />
         <StatCard label="Tables" value={tables.count ?? 0} icon={ChefHat} />
       </div>
+
+      {restaurantId && (
+        <>
+          <p className="text-sm font-semibold text-fg">Live activity</p>
+          <LiveCounters
+            restaurantId={restaurantId}
+            initialPending={pendingOrders.count ?? 0}
+            initialOpenRequests={openRequests.count ?? 0}
+          />
+        </>
+      )}
 
       <Card>
         <CardContent className="flex flex-wrap gap-3 p-5">

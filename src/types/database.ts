@@ -557,11 +557,11 @@ export type Database = {
     }
     Functions: {
       create_order: {
-        Args: { p_qr_token: string; p_items: Json; p_note?: string | null }
+        Args: { p_items: Json; p_note?: string; p_qr_token: string }
         Returns: Json
       }
       create_service_request: {
-        Args: { p_qr_token: string; p_type: string; p_note?: string | null }
+        Args: { p_note?: string; p_qr_token: string; p_type: string }
         Returns: Json
       }
       get_member_emails: {
@@ -584,6 +584,38 @@ export type Database = {
       is_restaurant_owner: {
         Args: { p_restaurant_id: string }
         Returns: boolean
+      }
+      next_order_number: { Args: { p_restaurant_id: string }; Returns: number }
+      update_order_status: {
+        Args: { p_new_status: string; p_order_id: string }
+        Returns: {
+          acknowledged_at: string | null
+          cancelled_at: string | null
+          created_at: string
+          customer_note: string | null
+          id: string
+          order_number: number
+          ready_at: string | null
+          restaurant_id: string
+          served_at: string | null
+          status: string
+          table_id: string
+          total_amount: number
+        }
+      }
+      update_service_request_status: {
+        Args: { p_new_status: string; p_request_id: string }
+        Returns: {
+          acknowledged_at: string | null
+          created_at: string
+          id: string
+          note: string | null
+          resolved_at: string | null
+          restaurant_id: string
+          status: string
+          table_id: string
+          type: string
+        }
       }
     }
     Enums: {

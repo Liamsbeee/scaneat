@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { createBrowserClient } from '@/lib/supabase/client'
+import { createClient } from '@/lib/supabase/client'
 import {
   getOpenServiceRequests,
   putServiceRequests,
@@ -30,7 +30,7 @@ export function useServiceRequests(
   const knownIds = useRef(new Set(initialRequests.map(r => r.id)))
   const { playAlert } = useSoundAlert()
   const isOnline = useOnlineStatus()
-  const supabase = createBrowserClient()
+  const supabase = createClient()
 
   useEffect(() => {
     getOpenServiceRequests(restaurantId).then(cached => {

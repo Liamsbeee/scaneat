@@ -17,7 +17,6 @@ interface Props {
   restaurantId: string
   initialRequests: ServiceRequest[]
   initialReadyOrders: OrderWithItems[]
-  locale: string
   updateServiceRequestStatus: (id: string, status: string) => Promise<{ error?: string }>
   updateOrderStatus: (id: string, status: string) => Promise<{ error?: string }>
 }
@@ -26,7 +25,6 @@ export function WaiterBoard({
   restaurantId,
   initialRequests,
   initialReadyOrders,
-  locale,
   updateServiceRequestStatus,
   updateOrderStatus,
 }: Props) {
@@ -65,8 +63,8 @@ export function WaiterBoard({
         )}
         <Button
           variant="ghost"
-          size="icon"
-          className="h-8 w-8"
+          size="sm"
+          className="h-8 w-8 px-2"
           onClick={toggleSound}
           title={soundEnabled ? 'Mute alerts' : 'Enable alerts'}
         >

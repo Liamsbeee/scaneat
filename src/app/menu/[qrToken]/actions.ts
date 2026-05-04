@@ -12,7 +12,7 @@ export async function placeOrder(values: PlaceOrderValues) {
   const { data, error } = await supabase.rpc('create_order', {
     p_qr_token: parsed.data.qr_token,
     p_items:    parsed.data.items as never,
-    p_note:     parsed.data.note ?? null,
+    p_note:     parsed.data.note || undefined,
   })
 
   if (error) return { error: error.message }
@@ -31,7 +31,7 @@ export async function requestService(values: ServiceRequestValues) {
   const { error } = await supabase.rpc('create_service_request', {
     p_qr_token: parsed.data.qr_token,
     p_type:     parsed.data.type,
-    p_note:     parsed.data.note ?? null,
+    p_note:     parsed.data.note || undefined,
   })
 
   if (error) return { error: error.message }

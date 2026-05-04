@@ -47,8 +47,8 @@ export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatu
         )}
         <Button
           variant="ghost"
-          size="icon"
-          className="h-8 w-8"
+          size="sm"
+          className="h-8 w-8 px-2"
           onClick={toggleSound}
           title={soundEnabled ? 'Mute alerts' : 'Enable alerts'}
         >

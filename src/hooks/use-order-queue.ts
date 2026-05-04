@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { createBrowserClient } from '@/lib/supabase/client'
+import { createClient } from '@/lib/supabase/client'
 import {
   getActiveOrders,
   putOrders,
@@ -37,7 +37,7 @@ export function useOrderQueue(
   const knownIds = useRef(new Set(initialOrders.map(o => o.id)))
   const { playAlert } = useSoundAlert()
   const isOnline = useOnlineStatus()
-  const supabase = createBrowserClient()
+  const supabase = createClient()
 
   // Seed from idb on mount (renders stale cache instantly)
   useEffect(() => {

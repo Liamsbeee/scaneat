@@ -41,7 +41,6 @@ export default async function WaiterPage({
       restaurantId={ctx.restaurantId}
       initialRequests={(requests ?? []) as Tables<'service_requests'>[]}
       initialReadyOrders={(readyOrders ?? []) as OrderWithItems[]}
-      locale={locale}
       updateServiceRequestStatus={updateServiceRequestStatusAction}
       updateOrderStatus={updateOrderStatusForWaiterAction}
     />

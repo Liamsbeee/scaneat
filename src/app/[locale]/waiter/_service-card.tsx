@@ -66,7 +66,7 @@ export function ServiceCard({ request, onUpdate }: Props) {
         {request.status === 'open' && (
           <Button
             size="sm"
-            variant="outline"
+            variant="secondary"
             className="flex-1"
             onClick={() => onUpdate(request.id, 'acknowledged')}
           >
