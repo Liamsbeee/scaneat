@@ -1,0 +1,95 @@
+'use client'
+
+import { Bell, BellOff, Wifi, WifiOff } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { useOrderQueue } from '@/hooks/use-order-queue'
+import { useSoundAlert } from '@/hooks/use-sound-alert'
+import { useOnlineStatus } from '@/hooks/use-online-status'
+import { useTabFlash } from '@/hooks/use-tab-flash'
+import { OrderCard, type OrderWithItems } from './_order-card'
+
+const COLUMNS = [
+  { status: 'pending',      label: 'New' },
+  { status: 'acknowledged', label: 'Acknowledged' },
+  { status: 'preparing',    label: 'Preparing' },
+  { status: 'ready',        label: 'Ready' },
+] as const
+
+interface Props {
+  restaurantId: string
+  initialOrders: OrderWithItems[]
+  locale: string
+  updateOrderStatus: (orderId: string, newStatus: string) => Promise<{ error?: string }>
+}
+
+export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatus }: Props) {
+  const { orders, updateStatus } = useOrderQueue(restaurantId, initialOrders, updateOrderStatus)
+  const { soundEnabled, toggleSound } = useSoundAlert()
+  const isOnline = useOnlineStatus()
+
+  const pendingCount = orders.filter(o => o.status === 'pending').length
+  useTabFlash(`(${pendingCount}) New orders!`, pendingCount > 0)
+
+  return (
+    <div className="flex h-full flex-col">
+      {/* Sub-header: status indicators */}
+      <div className="flex shrink-0 items-center justify-end gap-3 border-b border-border bg-surface/50 px-4 py-2">
+        {isOnline ? (
+          <span className="flex items-center gap-1.5 text-xs font-medium text-success">
+            <Wifi className="h-3 w-3" />
+            Live
+          </span>
+        ) : (
+          <span className="flex items-center gap-1.5 rounded-md bg-warning-subtle px-2 py-1 text-xs font-medium text-warning">
+            <WifiOff className="h-3 w-3" />
+            Offline — changes queued
+          </span>
+        )}
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-8 w-8"
+          onClick={toggleSound}
+          title={soundEnabled ? 'Mute alerts' : 'Enable alerts'}
+        >
+          {soundEnabled ? <Bell className="h-4 w-4" /> : <BellOff className="h-4 w-4 text-fg-muted" />}
+        </Button>
+      </div>
+
+      {/* 4-column Kanban */}
+      <div className="grid flex-1 grid-cols-4 divide-x divide-border overflow-hidden">
+        {COLUMNS.map(col => {
+          const colOrders = orders.filter(o => o.status === col.status)
+          return (
+            <div key={col.status} className="flex flex-col overflow-hidden">
+              {/* Column header */}
+              <div className="flex shrink-0 items-center justify-between border-b border-border bg-surface px-3 py-2.5">
+                <span className="text-sm font-semibold text-fg">{col.label}</span>
+                {colOrders.length > 0 && (
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent text-xs font-bold text-white">
+                    {colOrders.length}
+                  </span>
+                )}
+              </div>
+              {/* Column body */}
+              <div className="flex-1 space-y-2 overflow-y-auto p-2">
+                {colOrders.length === 0 ? (
+                  <p className="py-10 text-center text-sm text-fg-muted">—</p>
+                ) : (
+                  colOrders.map(order => (
+                    <OrderCard
+                      key={order.id}
+                      order={order}
+                      onAction={updateStatus}
+                      locale={locale}
+                    />
+                  ))
+                )}
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
