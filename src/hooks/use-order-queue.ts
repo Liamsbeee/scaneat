@@ -31,7 +31,9 @@ function isActive(status: string): status is ActiveStatus {
 export function useOrderQueue(
   restaurantId: string,
   initialOrders: OrderWithItems[],
-  serverUpdateStatus: (orderId: string, newStatus: string) => Promise<{ error?: string }>
+  serverUpdateStatus: (orderId: string, newStatus: string) => Promise<{ error?: string }>,
+  sendPush?: (restaurantId: string, payload: { title: string; body: string; url: string }) => Promise<void>,
+  locale?: string,
 ) {
   const [orders, setOrders] = useState<OrderWithItems[]>(initialOrders)
   const knownIds = useRef(new Set(initialOrders.map(o => o.id)))
@@ -74,6 +76,13 @@ export function useOrderQueue(
           if (!knownIds.current.has(newOrder.id)) {
             knownIds.current.add(newOrder.id)
             playAlert()
+            if (sendPush) {
+              sendPush(restaurantId, {
+                title: `Commande #${String(newOrder.order_number).padStart(3, '0')}`,
+                body: `${(items ?? []).length} article${(items ?? []).length !== 1 ? 's' : ''}`,
+                url: `/${locale ?? 'fr'}/kitchen`,
+              }).catch(() => {})
+            }
           }
         }
       )
@@ -92,7 +101,7 @@ export function useOrderQueue(
       )
       .subscribe()
     return () => { supabase.removeChannel(channel) }
-  }, [restaurantId, supabase, playAlert])
+  }, [restaurantId, supabase, playAlert, sendPush, locale])
 
   // Replay pending actions when back online
   useEffect(() => {
