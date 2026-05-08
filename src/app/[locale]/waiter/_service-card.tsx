@@ -2,10 +2,13 @@
 
 import { useEffect, useState } from 'react'
 import { Bell, CreditCard, Droplets } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import type { Tables } from '@/types/database'
 
-type ServiceRequest = Tables<'service_requests'>
+type ServiceRequest = Tables<'service_requests'> & {
+  tables: { label: string | null; table_number: number } | null
+}
 
 const TYPE_ICONS = {
   call_waiter:   Bell,
@@ -13,26 +16,18 @@ const TYPE_ICONS = {
   request_water: Droplets,
 }
 
-const TYPE_LABELS: Record<string, string> = {
-  call_waiter:   'Call waiter',
-  request_bill:  'Request bill',
-  request_water: 'Request water',
-}
-
 const STATUS_COLORS: Record<string, string> = {
   open:         'border-warning bg-warning-subtle',
   acknowledged: 'border-border bg-surface',
 }
 
-function useElapsed(createdAt: string): string {
+function useElapsedMins(createdAt: string): number {
   const [, setTick] = useState(0)
   useEffect(() => {
-    const id = setInterval(() => setTick(t => t + 1), 30_000)
+    const id = setInterval(() => setTick(tick => tick + 1), 30_000)
     return () => clearInterval(id)
   }, [])
-  const mins = Math.floor((Date.now() - new Date(createdAt).getTime()) / 60_000)
-  if (mins < 1) return 'Just now'
-  return `${mins}m ago`
+  return Math.floor((Date.now() - new Date(createdAt).getTime()) / 60_000)
 }
 
 interface Props {
@@ -41,7 +36,16 @@ interface Props {
 }
 
 export function ServiceCard({ request, onUpdate }: Props) {
-  const elapsed = useElapsed(request.created_at)
+  const t = useTranslations('waiter')
+  const elapsedMins = useElapsedMins(request.created_at)
+  const elapsed = elapsedMins < 1 ? t('elapsed.justNow') : t('elapsed.minutesAgo', { n: elapsedMins })
+
+  const typeLabels: Record<string, string> = {
+    call_waiter:   t('requestTypes.call_waiter'),
+    request_bill:  t('requestTypes.request_bill'),
+    request_water: t('requestTypes.request_water'),
+  }
+
   const Icon = TYPE_ICONS[request.type as keyof typeof TYPE_ICONS] ?? Bell
 
   return (
@@ -52,10 +56,17 @@ export function ServiceCard({ request, onUpdate }: Props) {
         <div className="flex items-center gap-2">
           <Icon className="h-4 w-4 shrink-0 text-fg-muted" />
           <span className="text-sm font-semibold text-fg">
-            {TYPE_LABELS[request.type] ?? request.type}
+            {typeLabels[request.type] ?? request.type}
           </span>
         </div>
-        <span className="shrink-0 text-xs text-fg-muted">{elapsed}</span>
+        <div className="flex shrink-0 items-center gap-2">
+          {request.tables && (
+            <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-white">
+              {request.tables.label} {request.tables.table_number}
+            </span>
+          )}
+          <span className="text-xs text-fg-muted" suppressHydrationWarning>{elapsed}</span>
+        </div>
       </div>
 
       {request.note && (
@@ -70,7 +81,7 @@ export function ServiceCard({ request, onUpdate }: Props) {
             className="flex-1"
             onClick={() => onUpdate(request.id, 'acknowledged')}
           >
-            Acknowledge
+            {t('actions.acknowledge')}
           </Button>
         )}
         <Button
@@ -78,7 +89,7 @@ export function ServiceCard({ request, onUpdate }: Props) {
           className="flex-1"
           onClick={() => onUpdate(request.id, 'resolved')}
         >
-          Done ✓
+          {t('actions.done')} ✓
         </Button>
       </div>
     </div>
