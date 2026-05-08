@@ -284,6 +284,7 @@ export type Database = {
           id: string
           p256dh: string
           restaurant_id: string
+          role: string
           user_id: string
         }
         Insert: {
@@ -293,6 +294,7 @@ export type Database = {
           id?: string
           p256dh: string
           restaurant_id: string
+          role?: string
           user_id: string
         }
         Update: {
@@ -302,6 +304,7 @@ export type Database = {
           id?: string
           p256dh?: string
           restaurant_id?: string
+          role?: string
           user_id?: string
         }
         Relationships: [

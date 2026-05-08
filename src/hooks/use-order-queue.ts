@@ -19,7 +19,10 @@ import type { Tables } from '@/types/database'
 
 type Order = Tables<'orders'>
 type OrderItem = Tables<'order_items'>
-export type OrderWithItems = Order & { order_items: OrderItem[] }
+export type OrderWithItems = Order & {
+  order_items: OrderItem[]
+  tables: { label: string | null; table_number: number } | null
+}
 
 const ACTIVE = ['pending', 'acknowledged', 'preparing', 'ready'] as const
 type ActiveStatus = (typeof ACTIVE)[number]
@@ -41,11 +44,13 @@ export function useOrderQueue(
   const isOnline = useOnlineStatus()
   const supabase = createClient()
 
-  // Seed from idb on mount (renders stale cache instantly)
+  // Seed from idb on mount only when server provided no data
   useEffect(() => {
+    if (initialOrders.length > 0) return
     getActiveOrders(restaurantId).then(cached => {
-      if (cached.length > 0) setOrders(cached)
+      if (cached.length > 0) setOrders(cached as OrderWithItems[])
     })
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [restaurantId])
 
   // Keep idb in sync whenever state changes
@@ -55,20 +60,37 @@ export function useOrderQueue(
 
   // Realtime subscription
   useEffect(() => {
-    const filter = `restaurant_id=eq.${restaurantId}`
-    const channel = supabase
-      .channel(`kds:${restaurantId}`)
-      .on(
-        'postgres_changes',
-        { event: 'INSERT', schema: 'public', table: 'orders', filter },
-        async payload => {
+    let channel: ReturnType<typeof supabase.channel> | null = null
+    let cancelled = false
+
+    const setup = async () => {
+      // Force the auth session to load from cookies before subscribing.
+      // Without this, Realtime can open the websocket as anon, and WALRUS
+      // evaluates RLS with auth.uid() = null — orders never reach the client.
+      const { data: { session } } = await supabase.auth.getSession()
+      if (cancelled) return
+      if (session?.access_token) {
+        await supabase.realtime.setAuth(session.access_token)
+      }
+
+      const filter = `restaurant_id=eq.${restaurantId}`
+      channel = supabase
+        .channel(`kds:${restaurantId}`)
+        .on(
+          'postgres_changes',
+          { event: 'INSERT', schema: 'public', table: 'orders', filter },
+          async payload => {
           const newOrder = payload.new as Order
           if (!isActive(newOrder.status)) return
-          const { data: items } = await supabase
-            .from('order_items')
-            .select('*')
-            .eq('order_id', newOrder.id)
-          const orderWithItems: OrderWithItems = { ...newOrder, order_items: items ?? [] }
+          const [{ data: items }, { data: tableData }] = await Promise.all([
+            supabase.from('order_items').select('*').eq('order_id', newOrder.id),
+            supabase.from('tables').select('label, table_number').eq('id', newOrder.table_id).single(),
+          ])
+          const orderWithItems: OrderWithItems = {
+            ...newOrder,
+            order_items: items ?? [],
+            tables: tableData ?? null,
+          }
           setOrders(prev => {
             if (prev.find(o => o.id === newOrder.id)) return prev
             return [...prev, orderWithItems]
@@ -108,7 +130,13 @@ export function useOrderQueue(
         }
       )
       .subscribe()
-    return () => { supabase.removeChannel(channel) }
+    }
+
+    setup()
+    return () => {
+      cancelled = true
+      if (channel) supabase.removeChannel(channel)
+    }
   }, [restaurantId, supabase, playAlert, sendPush, locale])
 
   // Replay pending actions when back online
@@ -149,7 +177,7 @@ export function useOrderQueue(
         // Re-fetch to restore server truth on error
         const { data } = await supabase
           .from('orders')
-          .select('*, order_items(*)')
+          .select('*, order_items(*), tables(label, table_number)')
           .eq('restaurant_id', restaurantId)
           .in('status', [...ACTIVE])
           .order('created_at', { ascending: true })

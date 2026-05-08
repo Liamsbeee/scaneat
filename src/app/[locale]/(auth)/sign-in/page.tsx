@@ -3,10 +3,12 @@
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from 'next-intl'
+import { useLocale } from 'next-intl'
 import Link from 'next/link'
-import { useRouter, useParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import { signInSchema, type SignInValues } from '@/lib/validations/auth'
 import { createClient } from '@/lib/supabase/client'
+import { resolveAuthRoute } from '@/lib/auth-redirect'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { FormField } from '@/components/shared/form-field'
@@ -15,7 +17,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 export default function SignInPage() {
   const t = useTranslations('auth.signIn')
   const router = useRouter()
-  const { locale } = useParams<{ locale: string }>()
+  const locale = useLocale()
 
   const { register, handleSubmit, formState: { errors, isSubmitting }, setError } =
     useForm<SignInValues>({ resolver: zodResolver(signInSchema) })
@@ -27,7 +29,8 @@ export default function SignInPage() {
       setError('root', { message: error.message })
       return
     }
-    router.push(`/${locale}/dashboard`)
+    const route = await resolveAuthRoute(locale)
+    router.push(route)
     router.refresh()
   }
 

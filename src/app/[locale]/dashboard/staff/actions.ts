@@ -37,7 +37,9 @@ export async function inviteStaff(restaurantId: string, values: InviteValues) {
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
     { auth: { autoRefreshToken: false, persistSession: false } },
   )
-  const { error: inviteErr } = await admin.auth.admin.inviteUserByEmail(parsed.data.email)
+  const { error: inviteErr } = await admin.auth.admin.inviteUserByEmail(parsed.data.email, {
+    redirectTo: `${process.env.NEXT_PUBLIC_APP_URL}/api/auth/callback?next=/fr/${parsed.data.role}`,
+  })
   // If the user already exists, the invite row remains and the trigger fires on their next sign-in if they sign up via another path.
   // We swallow that specific error so the invite still gets stored.
   if (inviteErr && !/already.*registered/i.test(inviteErr.message)) {

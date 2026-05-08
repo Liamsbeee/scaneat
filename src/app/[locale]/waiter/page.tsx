@@ -8,7 +8,13 @@ import {
 } from './actions'
 import type { Tables } from '@/types/database'
 
-type OrderWithItems = Tables<'orders'> & { order_items: Tables<'order_items'>[] }
+type OrderWithItems = Tables<'orders'> & {
+  order_items: Tables<'order_items'>[]
+  tables: { label: string | null; table_number: number } | null
+}
+type ServiceRequestWithTable = Tables<'service_requests'> & {
+  tables: { label: string | null; table_number: number } | null
+}
 
 export default async function WaiterPage({
   params,
@@ -24,13 +30,13 @@ export default async function WaiterPage({
   const [{ data: requests }, { data: readyOrders }] = await Promise.all([
     supabase
       .from('service_requests')
-      .select('*')
+      .select('*, tables(label, table_number)')
       .eq('restaurant_id', ctx.restaurantId)
       .in('status', ['open', 'acknowledged'])
       .order('created_at', { ascending: true }),
     supabase
       .from('orders')
-      .select('*, order_items(*)')
+      .select('*, order_items(*), tables(label, table_number)')
       .eq('restaurant_id', ctx.restaurantId)
       .eq('status', 'ready')
       .order('ready_at', { ascending: true }),
@@ -39,7 +45,8 @@ export default async function WaiterPage({
   return (
     <WaiterBoard
       restaurantId={ctx.restaurantId}
-      initialRequests={(requests ?? []) as Tables<'service_requests'>[]}
+      locale={locale}
+      initialRequests={(requests ?? []) as ServiceRequestWithTable[]}
       initialReadyOrders={(readyOrders ?? []) as OrderWithItems[]}
       updateServiceRequestStatus={updateServiceRequestStatusAction}
       updateOrderStatus={updateOrderStatusForWaiterAction}

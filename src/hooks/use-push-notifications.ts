@@ -10,7 +10,7 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array {
   return Uint8Array.from(rawData.split('').map(c => c.charCodeAt(0)))
 }
 
-export function usePushNotifications(restaurantId: string) {
+export function usePushNotifications(restaurantId: string, role = 'kitchen') {
   const [isSubscribed, setIsSubscribed] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
 
@@ -47,7 +47,7 @@ export function usePushNotifications(restaurantId: string) {
       const rawAuth = sub.getKey('auth')
       if (!rawKey || !rawAuth) return
 
-      const result = await saveSubscription(restaurantId, {
+      const result = await saveSubscription(restaurantId, role, {
         endpoint: sub.endpoint,
         keys: {
           p256dh: btoa(String.fromCharCode(...Array.from(new Uint8Array(rawKey)))),
@@ -58,7 +58,7 @@ export function usePushNotifications(restaurantId: string) {
     } finally {
       setIsLoading(false)
     }
-  }, [isPushSupported, restaurantId])
+  }, [isPushSupported, restaurantId, role])
 
   const unsubscribe = useCallback(async () => {
     if (!isPushSupported) return

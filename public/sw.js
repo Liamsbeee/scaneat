@@ -20,7 +20,12 @@ self.addEventListener('notificationclick', event => {
       .matchAll({ type: 'window', includeUncontrolled: true })
       .then(clientList => {
         for (const client of clientList) {
-          if (client.url.includes('/kitchen') && 'focus' in client) {
+          if ((client.url.includes('/kitchen') || client.url.includes('/waiter')) && 'focus' in client) {
+            if (client.url.includes(targetUrl.split('/').pop())) return client.focus()
+          }
+        }
+        for (const client of clientList) {
+          if ((client.url.includes('/kitchen') || client.url.includes('/waiter')) && 'focus' in client) {
             return client.focus()
           }
         }

@@ -21,6 +21,7 @@ function serviceRole() {
 
 export async function saveSubscription(
   restaurantId: string,
+  role: string,
   sub: { endpoint: string; keys: { p256dh: string; auth: string } },
 ): Promise<{ error?: string }> {
   const supabase = await createServerClient()
@@ -37,6 +38,7 @@ export async function saveSubscription(
       {
         user_id: user.id,
         restaurant_id: restaurantId,
+        role,
         endpoint: sub.endpoint,
         p256dh: sub.keys.p256dh,
         auth_key: sub.keys.auth,
@@ -64,12 +66,14 @@ export async function removeSubscription(endpoint: string): Promise<{ error?: st
 export async function sendPushNotification(
   restaurantId: string,
   payload: { title: string; body: string; url: string },
+  role = 'kitchen',
 ): Promise<void> {
   const admin = serviceRole()
   const { data: subs } = await admin
     .from('push_subscriptions')
     .select('endpoint, p256dh, auth_key')
     .eq('restaurant_id', restaurantId)
+    .eq('role', role)
 
   if (!subs || subs.length === 0) return
 

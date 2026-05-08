@@ -15,27 +15,43 @@ export function LiveCounters({ restaurantId, initialPending, initialOpenRequests
   const supabase = createClient()
 
   useEffect(() => {
-    const filter = `restaurant_id=eq.${restaurantId}`
-    const channel = supabase
-      .channel(`dash-counters:${restaurantId}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'orders', filter }, async () => {
-        const { count } = await supabase
-          .from('orders')
-          .select('*', { count: 'exact', head: true })
-          .eq('restaurant_id', restaurantId)
-          .eq('status', 'pending')
-        setPending(count ?? 0)
-      })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'service_requests', filter }, async () => {
-        const { count } = await supabase
-          .from('service_requests')
-          .select('*', { count: 'exact', head: true })
-          .eq('restaurant_id', restaurantId)
-          .in('status', ['open', 'acknowledged'])
-        setOpenReqs(count ?? 0)
-      })
-      .subscribe()
-    return () => { supabase.removeChannel(channel) }
+    let channel: ReturnType<typeof supabase.channel> | null = null
+    let cancelled = false
+
+    const setup = async () => {
+      const { data: { session } } = await supabase.auth.getSession()
+      if (cancelled) return
+      if (session?.access_token) {
+        await supabase.realtime.setAuth(session.access_token)
+      }
+
+      const filter = `restaurant_id=eq.${restaurantId}`
+      channel = supabase
+        .channel(`dash-counters:${restaurantId}`)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'orders', filter }, async () => {
+          const { count } = await supabase
+            .from('orders')
+            .select('*', { count: 'exact', head: true })
+            .eq('restaurant_id', restaurantId)
+            .eq('status', 'pending')
+          setPending(count ?? 0)
+        })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'service_requests', filter }, async () => {
+          const { count } = await supabase
+            .from('service_requests')
+            .select('*', { count: 'exact', head: true })
+            .eq('restaurant_id', restaurantId)
+            .in('status', ['open', 'acknowledged'])
+          setOpenReqs(count ?? 0)
+        })
+        .subscribe()
+    }
+
+    setup()
+    return () => {
+      cancelled = true
+      if (channel) supabase.removeChannel(channel)
+    }
   }, [restaurantId, supabase])
 
   return (

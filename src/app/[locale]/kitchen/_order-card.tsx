@@ -6,7 +6,10 @@ import type { Tables } from '@/types/database'
 
 type Order = Tables<'orders'>
 type OrderItem = Tables<'order_items'>
-export type OrderWithItems = Order & { order_items: OrderItem[] }
+export type OrderWithItems = Order & {
+  order_items: OrderItem[]
+  tables: { label: string | null; table_number: number } | null
+}
 
 const STATUS_ACTIONS: Record<string, { label: string; next: string } | null> = {
   pending:      { label: 'Acknowledge',     next: 'acknowledged' },
@@ -67,10 +70,19 @@ export function OrderCard({ order, onAction, locale }: Props) {
       className={`rounded-lg border-2 p-3 transition-all ${STATUS_COLORS[order.status] ?? 'border-border bg-surface'}`}
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="text-lg font-bold text-fg">#{order.order_number}</span>
-        <span className={`text-xs font-medium ${warn ? 'text-danger' : 'text-fg-muted'}`}>
-          {elapsed}
-          {warn && ' ⚠'}
+        <div className="flex items-center gap-2">
+          <span className="text-lg font-bold text-fg">#{order.order_number}</span>
+          {order.tables && (
+            <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-white">
+              {order.tables.label} {order.tables.table_number}
+            </span>
+          )}
+        </div>
+        <span
+          className={`shrink-0 text-xs font-medium ${warn ? 'text-danger' : 'text-fg-muted'}`}
+          suppressHydrationWarning
+        >
+          {elapsed}{warn && ' ⚠'}
         </span>
       </div>
 
