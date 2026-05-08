@@ -1,7 +1,8 @@
 'use client'
 
-import { Bell, BellOff, Wifi, WifiOff } from 'lucide-react'
+import { Bell, BellOff, Maximize2, Minimize2, Wifi, WifiOff } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useFullscreen } from '@/hooks/use-fullscreen'
 import { useOrderQueue } from '@/hooks/use-order-queue'
 import { useSoundAlert } from '@/hooks/use-sound-alert'
 import { useOnlineStatus } from '@/hooks/use-online-status'
@@ -26,6 +27,7 @@ export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatu
   const { orders, updateStatus } = useOrderQueue(restaurantId, initialOrders, updateOrderStatus)
   const { soundEnabled, toggleSound } = useSoundAlert()
   const isOnline = useOnlineStatus()
+  const { isFullscreen, toggle: toggleFullscreen } = useFullscreen()
 
   const pendingCount = orders.filter(o => o.status === 'pending').length
   useTabFlash(`(${pendingCount}) New orders!`, pendingCount > 0)
@@ -53,6 +55,17 @@ export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatu
           title={soundEnabled ? 'Mute alerts' : 'Enable alerts'}
         >
           {soundEnabled ? <Bell className="h-4 w-4" /> : <BellOff className="h-4 w-4 text-fg-muted" />}
+        </Button>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="h-8 w-8 px-2"
+          onClick={toggleFullscreen}
+          title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+        >
+          {isFullscreen
+            ? <Minimize2 className="h-4 w-4" />
+            : <Maximize2 className="h-4 w-4" />}
         </Button>
       </div>
 
