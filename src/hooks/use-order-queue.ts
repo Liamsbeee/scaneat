@@ -77,10 +77,18 @@ export function useOrderQueue(
             knownIds.current.add(newOrder.id)
             playAlert()
             if (sendPush) {
+              const L = locale ?? 'fr'
+              const pushStrings: Record<string, { title: (n: number) => string; body: (c: number) => string }> = {
+                fr:    { title: n => `Commande #${String(n).padStart(3, '0')}`, body: c => `${c} article${c !== 1 ? 's' : ''}` },
+                en:    { title: n => `Order #${String(n).padStart(3, '0')}`,    body: c => `${c} item${c !== 1 ? 's' : ''}` },
+                'ar-MA': { title: n => `طلب #${String(n).padStart(3, '0')}`,   body: c => `${c} عنصر` },
+              }
+              const s = pushStrings[L] ?? pushStrings['fr']
+              const itemCount = (items ?? []).length
               sendPush(restaurantId, {
-                title: `Commande #${String(newOrder.order_number).padStart(3, '0')}`,
-                body: `${(items ?? []).length} article${(items ?? []).length !== 1 ? 's' : ''}`,
-                url: `/${locale ?? 'fr'}/kitchen`,
+                title: s.title(newOrder.order_number),
+                body: s.body(itemCount),
+                url: `/${L}/kitchen`,
               }).catch(() => {})
             }
           }

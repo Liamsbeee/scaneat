@@ -27,6 +27,10 @@ export async function saveSubscription(
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { error: 'Not authenticated' }
 
+  // Verify the caller belongs to this restaurant
+  const { data: myRestaurantIds } = await supabase.rpc('get_my_restaurant_ids')
+  if (!myRestaurantIds?.includes(restaurantId)) return { error: 'Forbidden' }
+
   const { error } = await supabase
     .from('push_subscriptions')
     .upsert(
