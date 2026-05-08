@@ -35,8 +35,6 @@ export function useOrderQueue(
   restaurantId: string,
   initialOrders: OrderWithItems[],
   serverUpdateStatus: (orderId: string, newStatus: string) => Promise<{ error?: string }>,
-  sendPush?: (restaurantId: string, payload: { title: string; body: string; url: string }) => Promise<void>,
-  locale?: string,
 ) {
   const [orders, setOrders] = useState<OrderWithItems[]>(initialOrders)
   const knownIds = useRef(new Set(initialOrders.map(o => o.id)))
@@ -98,21 +96,6 @@ export function useOrderQueue(
           if (!knownIds.current.has(newOrder.id)) {
             knownIds.current.add(newOrder.id)
             playAlert()
-            if (sendPush) {
-              const L = locale ?? 'fr'
-              const pushStrings: Record<string, { title: (n: number) => string; body: (c: number) => string }> = {
-                fr:    { title: n => `Commande #${String(n).padStart(3, '0')}`, body: c => `${c} article${c !== 1 ? 's' : ''}` },
-                en:    { title: n => `Order #${String(n).padStart(3, '0')}`,    body: c => `${c} item${c !== 1 ? 's' : ''}` },
-                'ar-MA': { title: n => `طلب #${String(n).padStart(3, '0')}`,   body: c => `${c} عنصر` },
-              }
-              const s = pushStrings[L] ?? pushStrings['fr']
-              const itemCount = (items ?? []).length
-              sendPush(restaurantId, {
-                title: s.title(newOrder.order_number),
-                body: s.body(itemCount),
-                url: `/${L}/kitchen`,
-              }).catch(() => {})
-            }
           }
         }
       )
@@ -137,7 +120,7 @@ export function useOrderQueue(
       cancelled = true
       if (channel) supabase.removeChannel(channel)
     }
-  }, [restaurantId, supabase, playAlert, sendPush, locale])
+  }, [restaurantId, supabase, playAlert])
 
   // Replay pending actions when back online
   useEffect(() => {

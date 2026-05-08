@@ -24,18 +24,10 @@ type Order = Tables<'orders'>
 const OPEN = ['open', 'acknowledged'] as const
 const SELECT_WITH_TABLE = '*, tables(label, table_number)' as const
 
-const TYPE_LABELS: Record<string, Record<string, string>> = {
-  fr:      { call_waiter: 'Appel serveur', request_bill: 'Addition', request_water: 'Eau' },
-  en:      { call_waiter: 'Call waiter',   request_bill: 'Bill',     request_water: 'Water' },
-  'ar-MA': { call_waiter: 'استدعاء نادل',  request_bill: 'الفاتورة', request_water: 'ماء' },
-}
-
 export function useServiceRequests(
   restaurantId: string,
   initialRequests: ServiceRequestWithTable[],
   serverUpdateStatus: (requestId: string, newStatus: string) => Promise<{ error?: string }>,
-  sendPush?: (restaurantId: string, payload: { title: string; body: string; url: string }) => Promise<void>,
-  locale?: string,
 ) {
   const [requests, setRequests] = useState<ServiceRequestWithTable[]>(initialRequests)
   const knownIds = useRef(new Set(initialRequests.map(r => r.id)))
@@ -87,17 +79,6 @@ export function useServiceRequests(
           const req = (data ?? raw) as ServiceRequestWithTable
           setRequests(prev => prev.find(r => r.id === req.id) ? prev : [...prev, req])
           playAlert()
-          if (sendPush) {
-            const L = locale ?? 'fr'
-            const labels = TYPE_LABELS[L] ?? TYPE_LABELS['fr']
-            const typeLabel = labels[req.type] ?? req.type
-            const tableStr = req.tables ? ` — ${req.tables.label} ${req.tables.table_number}` : ''
-            sendPush(restaurantId, {
-              title: `${typeLabel}${tableStr}`,
-              body: req.note ?? '',
-              url: `/${L}/waiter`,
-            }).catch(() => {})
-          }
         }
       )
       .on(
@@ -123,19 +104,6 @@ export function useServiceRequests(
           if (updated.status === 'ready' && !knownIds.current.has(alertKey)) {
             knownIds.current.add(alertKey)
             playAlert()
-            if (sendPush) {
-              const L = locale ?? 'fr'
-              const orderLabels: Record<string, string> = {
-                fr: `Commande #${String(updated.order_number).padStart(3, '0')} prête`,
-                en: `Order #${String(updated.order_number).padStart(3, '0')} ready`,
-                'ar-MA': `طلب #${String(updated.order_number).padStart(3, '0')} جاهز`,
-              }
-              sendPush(restaurantId, {
-                title: orderLabels[L] ?? orderLabels['fr'],
-                body: '',
-                url: `/${L}/waiter`,
-              }).catch(() => {})
-            }
           }
         }
       )
@@ -147,7 +115,7 @@ export function useServiceRequests(
       cancelled = true
       if (channel) supabase.removeChannel(channel)
     }
-  }, [restaurantId, supabase, playAlert, sendPush, locale])
+  }, [restaurantId, supabase, playAlert])
 
   useEffect(() => {
     if (!isOnline) return

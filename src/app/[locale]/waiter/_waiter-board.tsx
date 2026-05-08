@@ -10,7 +10,6 @@ import { useOnlineStatus } from '@/hooks/use-online-status'
 import { useTabFlash } from '@/hooks/use-tab-flash'
 import { useServiceWorker } from '@/hooks/use-service-worker'
 import { usePushNotifications } from '@/hooks/use-push-notifications'
-import { sendWaiterPush } from './push-actions'
 import { ServiceCard } from './_service-card'
 import { ReadyCard, type OrderWithItems } from './_ready-card'
 import type { Tables } from '@/types/database'
@@ -21,7 +20,6 @@ type ServiceRequestWithTable = Tables<'service_requests'> & {
 
 interface Props {
   restaurantId: string
-  locale: string
   initialRequests: ServiceRequestWithTable[]
   initialReadyOrders: OrderWithItems[]
   updateServiceRequestStatus: (id: string, status: string) => Promise<{ error?: string }>
@@ -30,7 +28,6 @@ interface Props {
 
 export function WaiterBoard({
   restaurantId,
-  locale,
   initialRequests,
   initialReadyOrders,
   updateServiceRequestStatus,
@@ -43,8 +40,6 @@ export function WaiterBoard({
     restaurantId,
     initialRequests,
     updateServiceRequestStatus,
-    sendWaiterPush,
-    locale,
   )
   const { orders, updateStatus: updateOrder } = useOrderQueue(
     restaurantId,

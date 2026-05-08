@@ -9,7 +9,6 @@ import { useOnlineStatus } from '@/hooks/use-online-status'
 import { useTabFlash } from '@/hooks/use-tab-flash'
 import { usePushNotifications } from '@/hooks/use-push-notifications'
 import { useServiceWorker } from '@/hooks/use-service-worker'
-import { sendPushNotification } from './push-actions'
 import { OrderCard, type OrderWithItems } from './_order-card'
 
 const COLUMNS = [
@@ -33,8 +32,6 @@ export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatu
     restaurantId,
     initialOrders,
     updateOrderStatus,
-    sendPushNotification,
-    locale,
   )
   const { soundEnabled, toggleSound } = useSoundAlert()
   const isOnline = useOnlineStatus()
