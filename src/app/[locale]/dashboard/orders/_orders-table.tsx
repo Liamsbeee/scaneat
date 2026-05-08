@@ -85,7 +85,16 @@ export function OrdersTable({ orders, locale, currency }: Props) {
                     }
                   </td>
                   <td className="px-3 py-3 font-medium text-fg">#{order.order_number}</td>
-                  <td className="px-3 py-3 text-fg-muted">{order.tables?.label ?? '—'}</td>
+                  <td className="px-3 py-3">
+                    {order.tables
+                      ? (
+                          <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-white">
+                            {order.tables.label} {order.tables.table_number}
+                          </span>
+                        )
+                      : <span className="text-fg-muted">—</span>
+                    }
+                  </td>
                   <td className="px-3 py-3 text-fg-muted">
                     {fmt(order.created_at, 'date', locale)}
                     <span className="ms-1.5 text-xs">{fmt(order.created_at, 'time', locale)}</span>

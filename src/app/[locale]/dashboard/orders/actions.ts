@@ -22,7 +22,7 @@ export interface OrderRow {
   ready_at: string | null
   served_at: string | null
   cancelled_at: string | null
-  tables: { label: string | null } | null
+  tables: { label: string | null; table_number: number } | null
   order_items: OrderItem[]
 }
 
@@ -69,7 +69,7 @@ export async function listOrders({
     .select(
       `id, order_number, status, total_amount, customer_note,
        created_at, acknowledged_at, ready_at, served_at, cancelled_at,
-       tables(label),
+       tables(label, table_number),
        order_items(id, name, quantity, price, note)`,
       { count: 'exact' }
     )
