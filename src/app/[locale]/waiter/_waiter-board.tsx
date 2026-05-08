@@ -1,21 +1,28 @@
 'use client'
 
-import { Bell, BellOff, Wifi, WifiOff } from 'lucide-react'
+import { Bell, BellDot, BellOff, Wifi, WifiOff } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { useServiceRequests } from '@/hooks/use-service-requests'
 import { useOrderQueue } from '@/hooks/use-order-queue'
 import { useSoundAlert } from '@/hooks/use-sound-alert'
 import { useOnlineStatus } from '@/hooks/use-online-status'
 import { useTabFlash } from '@/hooks/use-tab-flash'
+import { useServiceWorker } from '@/hooks/use-service-worker'
+import { usePushNotifications } from '@/hooks/use-push-notifications'
+import { sendWaiterPush } from './push-actions'
 import { ServiceCard } from './_service-card'
 import { ReadyCard, type OrderWithItems } from './_ready-card'
 import type { Tables } from '@/types/database'
 
-type ServiceRequest = Tables<'service_requests'>
+type ServiceRequestWithTable = Tables<'service_requests'> & {
+  tables: { label: string | null; table_number: number } | null
+}
 
 interface Props {
   restaurantId: string
-  initialRequests: ServiceRequest[]
+  locale: string
+  initialRequests: ServiceRequestWithTable[]
   initialReadyOrders: OrderWithItems[]
   updateServiceRequestStatus: (id: string, status: string) => Promise<{ error?: string }>
   updateOrderStatus: (id: string, status: string) => Promise<{ error?: string }>
@@ -23,15 +30,21 @@ interface Props {
 
 export function WaiterBoard({
   restaurantId,
+  locale,
   initialRequests,
   initialReadyOrders,
   updateServiceRequestStatus,
   updateOrderStatus,
 }: Props) {
+  useServiceWorker()
+  const t = useTranslations('waiter')
+
   const { requests, updateStatus: updateRequest } = useServiceRequests(
     restaurantId,
     initialRequests,
-    updateServiceRequestStatus
+    updateServiceRequestStatus,
+    sendWaiterPush,
+    locale,
   )
   const { orders, updateStatus: updateOrder } = useOrderQueue(
     restaurantId,
@@ -40,6 +53,13 @@ export function WaiterBoard({
   )
   const { soundEnabled, toggleSound } = useSoundAlert()
   const isOnline = useOnlineStatus()
+  const {
+    isPushSupported,
+    isSubscribed,
+    isLoading: isPushLoading,
+    subscribe,
+    unsubscribe,
+  } = usePushNotifications(restaurantId, 'waiter')
 
   const readyOrders = orders.filter(o => o.status === 'ready')
   const openRequests = requests.filter(r => r.status === 'open')
@@ -53,12 +73,12 @@ export function WaiterBoard({
         {isOnline ? (
           <span className="flex items-center gap-1.5 text-xs font-medium text-success">
             <Wifi className="h-3 w-3" />
-            Live
+            {t('live')}
           </span>
         ) : (
           <span className="flex items-center gap-1.5 rounded-md bg-warning-subtle px-2 py-1 text-xs font-medium text-warning">
             <WifiOff className="h-3 w-3" />
-            Offline — changes queued
+            {t('offline')}
           </span>
         )}
         <Button
@@ -66,10 +86,23 @@ export function WaiterBoard({
           size="sm"
           className="h-8 w-8 px-2"
           onClick={toggleSound}
-          title={soundEnabled ? 'Mute alerts' : 'Enable alerts'}
+          title={soundEnabled ? t('sound.mute') : t('sound.enable')}
         >
           {soundEnabled ? <Bell className="h-4 w-4" /> : <BellOff className="h-4 w-4 text-fg-muted" />}
         </Button>
+
+        {isPushSupported && (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-8 w-8 px-2"
+            onClick={isSubscribed ? unsubscribe : subscribe}
+            disabled={isPushLoading}
+            title={isSubscribed ? t('push.disable') : t('push.enable')}
+          >
+            <BellDot className={`h-4 w-4 ${isSubscribed ? 'text-accent' : 'text-fg-muted'}`} />
+          </Button>
+        )}
       </div>
 
       {/* Two-panel layout */}
@@ -77,7 +110,7 @@ export function WaiterBoard({
         {/* Left: Service requests */}
         <div className="flex flex-col overflow-hidden">
           <div className="flex shrink-0 items-center justify-between border-b border-border bg-surface px-3 py-2.5">
-            <span className="text-sm font-semibold text-fg">Service Requests</span>
+            <span className="text-sm font-semibold text-fg">{t('serviceRequests')}</span>
             {requests.length > 0 && (
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-warning text-xs font-bold text-white">
                 {requests.length}
@@ -86,7 +119,7 @@ export function WaiterBoard({
           </div>
           <div className="flex-1 space-y-2 overflow-y-auto p-2">
             {requests.length === 0 ? (
-              <p className="py-10 text-center text-sm text-fg-muted">No pending requests</p>
+              <p className="py-10 text-center text-sm text-fg-muted">{t('noRequests')}</p>
             ) : (
               requests.map(r => (
                 <ServiceCard key={r.id} request={r} onUpdate={updateRequest} />
@@ -98,7 +131,7 @@ export function WaiterBoard({
         {/* Right: Ready to serve */}
         <div className="flex flex-col overflow-hidden">
           <div className="flex shrink-0 items-center justify-between border-b border-border bg-surface px-3 py-2.5">
-            <span className="text-sm font-semibold text-fg">Ready to Serve</span>
+            <span className="text-sm font-semibold text-fg">{t('readyOrders')}</span>
             {readyOrders.length > 0 && (
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-success text-xs font-bold text-white">
                 {readyOrders.length}
@@ -107,7 +140,7 @@ export function WaiterBoard({
           </div>
           <div className="flex-1 space-y-2 overflow-y-auto p-2">
             {readyOrders.length === 0 ? (
-              <p className="py-10 text-center text-sm text-fg-muted">No orders ready yet</p>
+              <p className="py-10 text-center text-sm text-fg-muted">{t('noReadyOrders')}</p>
             ) : (
               readyOrders.map(o => (
                 <ReadyCard
