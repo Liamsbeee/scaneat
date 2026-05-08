@@ -47,8 +47,8 @@ export default async function OrdersPage({
   const displayLocale = restaurant.default_locale ?? locale
 
   const makePageUrl = (p: number) => {
-    const params = new URLSearchParams({ status, period, page: String(p) })
-    return `/${locale}/dashboard/orders?${params.toString()}`
+    const qs = new URLSearchParams({ status, period, page: String(p) })
+    return `/${locale}/dashboard/orders?${qs.toString()}`
   }
 
   return (
