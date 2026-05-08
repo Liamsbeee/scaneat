@@ -1,12 +1,15 @@
 'use client'
 
-import { Bell, BellOff, Maximize2, Minimize2, Wifi, WifiOff } from 'lucide-react'
+import { Bell, BellDot, BellOff, Maximize2, Minimize2, Wifi, WifiOff } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useFullscreen } from '@/hooks/use-fullscreen'
 import { useOrderQueue } from '@/hooks/use-order-queue'
 import { useSoundAlert } from '@/hooks/use-sound-alert'
 import { useOnlineStatus } from '@/hooks/use-online-status'
 import { useTabFlash } from '@/hooks/use-tab-flash'
+import { usePushNotifications } from '@/hooks/use-push-notifications'
+import { useServiceWorker } from '@/hooks/use-service-worker'
+import { sendPushNotification } from './push-actions'
 import { OrderCard, type OrderWithItems } from './_order-card'
 
 const COLUMNS = [
@@ -24,10 +27,25 @@ interface Props {
 }
 
 export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatus }: Props) {
-  const { orders, updateStatus } = useOrderQueue(restaurantId, initialOrders, updateOrderStatus)
+  useServiceWorker()
+
+  const { orders, updateStatus } = useOrderQueue(
+    restaurantId,
+    initialOrders,
+    updateOrderStatus,
+    sendPushNotification,
+    locale,
+  )
   const { soundEnabled, toggleSound } = useSoundAlert()
   const isOnline = useOnlineStatus()
   const { isFullscreen, toggle: toggleFullscreen } = useFullscreen()
+  const {
+    isPushSupported,
+    isSubscribed,
+    isLoading: isPushLoading,
+    subscribe,
+    unsubscribe,
+  } = usePushNotifications(restaurantId)
 
   const pendingCount = orders.filter(o => o.status === 'pending').length
   useTabFlash(`(${pendingCount}) New orders!`, pendingCount > 0)
@@ -47,6 +65,8 @@ export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatu
             Offline — changes queued
           </span>
         )}
+
+        {/* Sound toggle */}
         <Button
           variant="ghost"
           size="sm"
@@ -54,8 +74,28 @@ export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatu
           onClick={toggleSound}
           title={soundEnabled ? 'Mute alerts' : 'Enable alerts'}
         >
-          {soundEnabled ? <Bell className="h-4 w-4" /> : <BellOff className="h-4 w-4 text-fg-muted" />}
+          {soundEnabled
+            ? <Bell className="h-4 w-4" />
+            : <BellOff className="h-4 w-4 text-fg-muted" />}
         </Button>
+
+        {/* Push notifications toggle (hidden on unsupported browsers) */}
+        {isPushSupported && (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-8 w-8 px-2"
+            onClick={isSubscribed ? unsubscribe : subscribe}
+            disabled={isPushLoading}
+            title={isSubscribed ? 'Disable push notifications' : 'Enable push notifications'}
+          >
+            <BellDot
+              className={`h-4 w-4 ${isSubscribed ? 'text-accent' : 'text-fg-muted'}`}
+            />
+          </Button>
+        )}
+
+        {/* Fullscreen toggle */}
         <Button
           variant="ghost"
           size="sm"
@@ -75,7 +115,6 @@ export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatu
           const colOrders = orders.filter(o => o.status === col.status)
           return (
             <div key={col.status} className="flex flex-col overflow-hidden">
-              {/* Column header */}
               <div className="flex shrink-0 items-center justify-between border-b border-border bg-surface px-3 py-2.5">
                 <span className="text-sm font-semibold text-fg">{col.label}</span>
                 {colOrders.length > 0 && (
@@ -84,7 +123,6 @@ export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatu
                   </span>
                 )}
               </div>
-              {/* Column body */}
               <div className="flex-1 space-y-2 overflow-y-auto p-2">
                 {colOrders.length === 0 ? (
                   <p className="py-10 text-center text-sm text-fg-muted">—</p>
