@@ -276,6 +276,51 @@ export type Database = {
         }
         Relationships: []
       }
+      push_subscriptions: {
+        Row: {
+          auth_key: string
+          created_at: string
+          endpoint: string
+          id: string
+          p256dh: string
+          restaurant_id: string
+          user_id: string
+        }
+        Insert: {
+          auth_key: string
+          created_at?: string
+          endpoint: string
+          id?: string
+          p256dh: string
+          restaurant_id: string
+          user_id: string
+        }
+        Update: {
+          auth_key?: string
+          created_at?: string
+          endpoint?: string
+          id?: string
+          p256dh?: string
+          restaurant_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "push_subscriptions_restaurant_id_fkey"
+            columns: ["restaurant_id"]
+            isOneToOne: false
+            referencedRelation: "restaurants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "push_subscriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       restaurant_invites: {
         Row: {
           created_at: string
@@ -575,6 +620,10 @@ export type Database = {
         }[]
       }
       get_menu_by_qr_token: { Args: { p_qr_token: string }; Returns: Json }
+      get_restaurant_analytics: {
+        Args: { p_restaurant_id: string; p_days?: number }
+        Returns: Json
+      }
       get_my_restaurant_ids: { Args: never; Returns: string[] }
       get_order_status: {
         Args: { p_order_id: string; p_qr_token: string }

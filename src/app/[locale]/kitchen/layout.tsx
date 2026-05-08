@@ -1,5 +1,16 @@
 import { redirect } from 'next/navigation'
+import type { Metadata } from 'next'
 import { getStaffContext } from '@/lib/staff-context'
+
+export const metadata: Metadata = {
+  manifest: '/manifest.json',
+  themeColor: '#C9501C',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'ScanEat Kitchen',
+  },
+}
 
 export default async function KitchenLayout({
   children,
