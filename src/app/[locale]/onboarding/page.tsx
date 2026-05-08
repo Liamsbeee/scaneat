@@ -60,7 +60,7 @@ export default function OnboardingPage() {
       return
     }
 
-    router.push(`/${locale}/dashboard`)
+    router.push(`/${locale}/onboarding/menu`)
     router.refresh()
   }
 

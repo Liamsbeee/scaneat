@@ -110,6 +110,7 @@ export type Database = {
           price: number
           restaurant_id: string
           updated_at: string
+          video_url: string | null
         }
         Insert: {
           category_id?: string | null
@@ -124,6 +125,7 @@ export type Database = {
           price: number
           restaurant_id: string
           updated_at?: string
+          video_url?: string | null
         }
         Update: {
           category_id?: string | null
@@ -138,6 +140,7 @@ export type Database = {
           price?: number
           restaurant_id?: string
           updated_at?: string
+          video_url?: string | null
         }
         Relationships: [
           {
@@ -313,13 +316,6 @@ export type Database = {
             columns: ["restaurant_id"]
             isOneToOne: false
             referencedRelation: "restaurants"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "push_subscriptions_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "users"
             referencedColumns: ["id"]
           },
         ]
@@ -575,7 +571,7 @@ export type Database = {
           label?: string | null
           qr_token?: string
           restaurant_id: string
-          table_number: number
+          table_number?: number
           updated_at?: string
         }
         Update: {
@@ -623,13 +619,13 @@ export type Database = {
         }[]
       }
       get_menu_by_qr_token: { Args: { p_qr_token: string }; Returns: Json }
-      get_restaurant_analytics: {
-        Args: { p_restaurant_id: string; p_days?: number }
-        Returns: Json
-      }
       get_my_restaurant_ids: { Args: never; Returns: string[] }
       get_order_status: {
         Args: { p_order_id: string; p_qr_token: string }
+        Returns: Json
+      }
+      get_restaurant_analytics: {
+        Args: { p_days?: number; p_restaurant_id: string }
         Returns: Json
       }
       is_platform_admin: { Args: never; Returns: boolean }
@@ -654,6 +650,12 @@ export type Database = {
           table_id: string
           total_amount: number
         }
+        SetofOptions: {
+          from: "*"
+          to: "orders"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       update_service_request_status: {
         Args: { p_new_status: string; p_request_id: string }
@@ -667,6 +669,12 @@ export type Database = {
           status: string
           table_id: string
           type: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "service_requests"
+          isOneToOne: true
+          isSetofReturn: false
         }
       }
     }
