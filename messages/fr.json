@@ -83,6 +83,23 @@
   },
   "waiter": {
     "title": "Service",
+    "live": "En direct",
+    "offline": "Hors ligne — modifications en attente",
+    "sound": {
+      "mute": "Désactiver les alertes",
+      "enable": "Activer les alertes"
+    },
+    "push": {
+      "enable": "Activer les notifications push",
+      "disable": "Désactiver les notifications push"
+    },
+    "elapsed": {
+      "justNow": "À l'instant",
+      "minutesAgo": "il y a {n}min",
+      "readyMinutesAgo": "Prêt il y a {n}min"
+    },
+    "item": "article",
+    "items": "articles",
     "serviceRequests": "Demandes de service",
     "readyOrders": "Prêts à servir",
     "noRequests": "Aucune demande en attente",

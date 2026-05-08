@@ -83,6 +83,23 @@
   },
   "waiter": {
     "title": "Service",
+    "live": "Live",
+    "offline": "Offline — changes queued",
+    "sound": {
+      "mute": "Mute alerts",
+      "enable": "Enable alerts"
+    },
+    "push": {
+      "enable": "Enable push notifications",
+      "disable": "Disable push notifications"
+    },
+    "elapsed": {
+      "justNow": "Just now",
+      "minutesAgo": "{n}m ago",
+      "readyMinutesAgo": "Ready {n}m ago"
+    },
+    "item": "item",
+    "items": "items",
     "serviceRequests": "Service requests",
     "readyOrders": "Ready to serve",
     "noRequests": "No pending requests",

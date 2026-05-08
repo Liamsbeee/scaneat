@@ -83,6 +83,23 @@
   },
   "waiter": {
     "title": "الخدمة",
+    "live": "مباشر",
+    "offline": "غير متصل — التغييرات في الانتظار",
+    "sound": {
+      "mute": "كتم التنبيهات",
+      "enable": "تفعيل التنبيهات"
+    },
+    "push": {
+      "enable": "تفعيل الإشعارات",
+      "disable": "تعطيل الإشعارات"
+    },
+    "elapsed": {
+      "justNow": "الآن",
+      "minutesAgo": "منذ {n}د",
+      "readyMinutesAgo": "جاهز منذ {n}د"
+    },
+    "item": "عنصر",
+    "items": "عناصر",
     "serviceRequests": "طلبات الخدمة",
     "readyOrders": "جاهز للتقديم",
     "noRequests": "لا توجد طلبات معلقة",
