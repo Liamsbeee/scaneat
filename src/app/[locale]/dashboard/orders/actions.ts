@@ -1,5 +1,3 @@
-'use server'
-
 import { createClient } from '@/lib/supabase/server'
 
 export type OrderStatus = 'all' | 'active' | 'completed' | 'cancelled'
@@ -7,7 +5,7 @@ export type OrderPeriod = 'today' | '7' | '30'
 
 export interface OrderItem {
   id: string
-  name: Record<string, string>
+  name: Record<string, string> | null
   quantity: number
   price: number
   note: string | null

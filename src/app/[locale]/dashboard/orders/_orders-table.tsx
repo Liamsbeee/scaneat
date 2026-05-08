@@ -19,7 +19,8 @@ function fmt(iso: string, type: 'date' | 'time', locale: string) {
     : d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })
 }
 
-function localeName(name: Record<string, string>, locale: string): string {
+function localeName(name: Record<string, string> | null | undefined, locale: string): string {
+  if (!name || typeof name !== 'object') return '—'
   return name[locale] ?? name['fr'] ?? Object.values(name)[0] ?? '—'
 }
 
@@ -130,16 +131,16 @@ export function OrdersTable({ orders, locale, currency }: Props) {
                       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-fg-muted">
                         <span>Placed: {fmt(order.created_at, 'time', locale)}</span>
                         {order.acknowledged_at && (
-                          <span>Acked: {fmt(order.acknowledged_at!, 'time', locale)}</span>
+                          <span>Acked: {fmt(order.acknowledged_at, 'time', locale)}</span>
                         )}
                         {order.ready_at && (
-                          <span>Ready: {fmt(order.ready_at!, 'time', locale)}</span>
+                          <span>Ready: {fmt(order.ready_at, 'time', locale)}</span>
                         )}
                         {order.served_at && (
-                          <span>Served: {fmt(order.served_at!, 'time', locale)}</span>
+                          <span>Served: {fmt(order.served_at, 'time', locale)}</span>
                         )}
                         {order.cancelled_at && (
-                          <span>Cancelled: {fmt(order.cancelled_at!, 'time', locale)}</span>
+                          <span>Cancelled: {fmt(order.cancelled_at, 'time', locale)}</span>
                         )}
                       </div>
                     </td>
