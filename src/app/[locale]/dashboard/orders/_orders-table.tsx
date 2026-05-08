@@ -12,11 +12,11 @@ const STATUS_BADGE: Record<string, { label: string; className: string }> = {
   cancelled:    { label: 'Cancelled',  className: 'bg-danger-subtle text-danger' },
 }
 
-function fmt(iso: string, type: 'date' | 'time') {
+function fmt(iso: string, type: 'date' | 'time', locale: string) {
   const d = new Date(iso)
   return type === 'date'
-    ? d.toLocaleDateString([], { day: '2-digit', month: 'short' })
-    : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    ? d.toLocaleDateString(locale, { day: '2-digit', month: 'short' })
+    : d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })
 }
 
 function localeName(name: Record<string, string>, locale: string): string {
@@ -86,8 +86,8 @@ export function OrdersTable({ orders, locale, currency }: Props) {
                   <td className="px-3 py-3 font-medium text-fg">#{order.order_number}</td>
                   <td className="px-3 py-3 text-fg-muted">{order.tables?.label ?? '—'}</td>
                   <td className="px-3 py-3 text-fg-muted">
-                    {fmt(order.created_at, 'date')}
-                    <span className="ms-1.5 text-xs">{fmt(order.created_at, 'time')}</span>
+                    {fmt(order.created_at, 'date', locale)}
+                    <span className="ms-1.5 text-xs">{fmt(order.created_at, 'time', locale)}</span>
                   </td>
                   <td className="px-3 py-3 text-fg-muted">{order.order_items.length}</td>
                   <td className="px-3 py-3 text-end font-medium text-fg">
@@ -128,18 +128,18 @@ export function OrdersTable({ orders, locale, currency }: Props) {
                       )}
 
                       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-fg-muted">
-                        <span>Placed: {fmt(order.created_at, 'time')}</span>
+                        <span>Placed: {fmt(order.created_at, 'time', locale)}</span>
                         {order.acknowledged_at && (
-                          <span>Acked: {fmt(order.acknowledged_at, 'time')}</span>
+                          <span>Acked: {fmt(order.acknowledged_at!, 'time', locale)}</span>
                         )}
                         {order.ready_at && (
-                          <span>Ready: {fmt(order.ready_at, 'time')}</span>
+                          <span>Ready: {fmt(order.ready_at!, 'time', locale)}</span>
                         )}
                         {order.served_at && (
-                          <span>Served: {fmt(order.served_at, 'time')}</span>
+                          <span>Served: {fmt(order.served_at!, 'time', locale)}</span>
                         )}
                         {order.cancelled_at && (
-                          <span>Cancelled: {fmt(order.cancelled_at, 'time')}</span>
+                          <span>Cancelled: {fmt(order.cancelled_at!, 'time', locale)}</span>
                         )}
                       </div>
                     </td>
