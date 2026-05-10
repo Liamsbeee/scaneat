@@ -1,5 +1,6 @@
+import Link from 'next/link'
 import { redirect } from 'next/navigation'
-import { Plus } from 'lucide-react'
+import { Plus, Sparkles } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { PageHeader } from '@/components/shared/page-header'
 import { Button } from '@/components/ui/button'
@@ -41,11 +42,18 @@ export default async function MenuPage({
         title="Menu"
         description="Organize your menu by category. Drag to reorder."
         actions={
-          <CategoryDialog
-            restaurantId={restaurant.id}
-            defaultLocale={defaultLocale}
-            trigger={<Button><Plus className="h-4 w-4" /> New category</Button>}
-          />
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="secondary">
+              <Link href={`/${locale}/dashboard/menu/templates`}>
+                <Sparkles className="h-4 w-4" /> Browse templates
+              </Link>
+            </Button>
+            <CategoryDialog
+              restaurantId={restaurant.id}
+              defaultLocale={defaultLocale}
+              trigger={<Button><Plus className="h-4 w-4" /> New category</Button>}
+            />
+          </div>
         }
       />
       <CategoriesBoard

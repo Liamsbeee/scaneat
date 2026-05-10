@@ -13,6 +13,10 @@ interface Props {
   locale: string
   restaurantLocale: string
   template: TemplateCategory[]
+  /** Where to land after a successful (or skipped) import. Defaults to /[locale]/dashboard. */
+  redirectTo?: string
+  /** Label for the secondary "back/skip" link. */
+  cancelLabel?: { fr: string; 'ar-MA': string }
 }
 
 function pickName(name: { fr: string; 'ar-MA': string }, prefer: string) {
@@ -20,11 +24,18 @@ function pickName(name: { fr: string; 'ar-MA': string }, prefer: string) {
   return name.fr
 }
 
-export function TemplatePicker({ locale, restaurantLocale, template }: Props) {
+export function TemplatePicker({
+  locale,
+  restaurantLocale,
+  template,
+  redirectTo,
+  cancelLabel,
+}: Props) {
   const router = useRouter()
   const [activeKey, setActiveKey] = useState(template[0]?.key ?? '')
   const [selected, setSelected] = useState<Set<string>>(new Set())
   const [pending, startTransition] = useTransition()
+  const target = redirectTo ?? `/${locale}/dashboard`
 
   const activeCategory = template.find(c => c.key === activeKey) ?? template[0]
   const total = selected.size
@@ -49,7 +60,7 @@ export function TemplatePicker({ locale, restaurantLocale, template }: Props) {
 
   function submit() {
     if (total === 0) {
-      router.push(`/${locale}/dashboard`)
+      router.push(target)
       return
     }
     startTransition(async () => {
@@ -59,7 +70,7 @@ export function TemplatePicker({ locale, restaurantLocale, template }: Props) {
         return
       }
       toast.success(`${total} item${total !== 1 ? 's' : ''} added to your menu`)
-      router.push(`/${locale}/dashboard`)
+      router.push(target)
       router.refresh()
     })
   }
@@ -71,7 +82,9 @@ export function TemplatePicker({ locale, restaurantLocale, template }: Props) {
       {/* Header */}
       <div className="border-b border-border bg-surface px-4 py-4">
         <div className="mx-auto max-w-5xl">
-          <p className="text-xs font-medium text-fg-muted">Step 2 of 2</p>
+          {redirectTo == null && (
+            <p className="text-xs font-medium text-fg-muted">Step 2 of 2</p>
+          )}
           <h1 className="mt-1 text-xl font-semibold text-fg">
             {isRTL ? 'اختر أطباق قائمتك' : 'Choisissez vos plats'}
           </h1>
@@ -179,10 +192,12 @@ export function TemplatePicker({ locale, restaurantLocale, template }: Props) {
       <div className="sticky bottom-0 border-t border-border bg-surface px-4 py-3 shadow-lg">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
           <Link
-            href={`/${locale}/dashboard`}
+            href={target}
             className="text-sm font-medium text-fg-muted hover:text-fg"
           >
-            {isRTL ? 'تخطي الآن' : 'Passer'}
+            {cancelLabel
+              ? (isRTL ? cancelLabel['ar-MA'] : cancelLabel.fr)
+              : (isRTL ? 'تخطي الآن' : 'Passer')}
           </Link>
           <Button
             onClick={submit}
