@@ -9,6 +9,12 @@
 // the bottom of this module.
 
 import videos from './morocco.videos.json'
+import uploadedPhotos from './morocco.photos.json'
+
+// Public Supabase Storage bucket — items whose slug appears in
+// morocco.photos.json get their image_url overridden to use this CDN.
+// Everything else falls back to the Unsplash placeholders below.
+const PHOTO_CDN = 'https://rgehwmaqzcghufkbzgia.supabase.co/storage/v1/object/public/menu-template-media'
 
 export interface TemplateItem {
   slug: string
@@ -310,12 +316,19 @@ const RAW: TemplateCategory[] = [
   },
 ]
 
-// Merge phase-2 video URLs (keyed by slug) into the raw template.
+// Merge AI-generated photo overrides + phase-2 video URLs (both keyed by slug)
+// into the raw template. Photos: if the slug is listed in morocco.photos.json,
+// swap the Unsplash placeholder for the Supabase CDN URL.
 const videoMap = videos as Record<string, string>
+const photoSlugs = new Set(uploadedPhotos as string[])
 
 export const MOROCCO_TEMPLATE: TemplateCategory[] = RAW.map(c => ({
   ...c,
-  items: c.items.map(i => ({ ...i, video_url: videoMap[i.slug] ?? null })),
+  items: c.items.map(i => ({
+    ...i,
+    image_url: photoSlugs.has(i.slug) ? `${PHOTO_CDN}/${i.slug}.png` : i.image_url,
+    video_url: videoMap[i.slug] ?? null,
+  })),
 }))
 
 export type TemplateItemWithVideo = TemplateItem & { video_url: string | null }
