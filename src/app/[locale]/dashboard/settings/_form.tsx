@@ -4,7 +4,7 @@ import { useTransition } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from 'next-intl'
-import { Globe } from 'lucide-react'
+import { Check, Globe } from 'lucide-react'
 import { toast } from 'sonner'
 import { restaurantSettingsSchema, type RestaurantSettingsValues } from '@/lib/validations/restaurant'
 import { updateRestaurant } from './actions'
@@ -30,6 +30,20 @@ const LOCALE_OPTIONS: { value: 'ar-MA' | 'fr' | 'en'; label: string }[] = [
   { value: 'fr',    label: 'Français' },
   { value: 'en',    label: 'English' },
 ]
+
+/** Curated accent palette. First entry is the platform default (terracotta);
+ *  remaining are tasteful brand-appropriate options for restaurants. Owners
+ *  can still type a custom hex into the input underneath. */
+const ACCENT_PRESETS = [
+  { hex: '#C9501C', name: 'Terracotta' },
+  { hex: '#D97706', name: 'Amber' },
+  { hex: '#65713D', name: 'Olive' },
+  { hex: '#0F4C5C', name: 'Teal' },
+  { hex: '#1E40AF', name: 'Royal blue' },
+  { hex: '#8B1E3F', name: 'Wine' },
+  { hex: '#2D5A2D', name: 'Forest' },
+  { hex: '#6B4423', name: 'Mocha' },
+] as const
 
 export function SettingsForm({ restaurant }: Props) {
   const t = useTranslations('dashboard.settings')
@@ -150,7 +164,57 @@ export function SettingsForm({ restaurant }: Props) {
               <p className="mt-0.5 text-sm text-fg-muted">{t('themeHint')}</p>
             </div>
 
-            <FormField label={t('themeAccent')} hint={t('themeAccentHint')} error={errors.theme_accent?.message}>
+            <FormField label={t('themePresets')}>
+              <div className="flex flex-wrap items-center gap-2.5">
+                {/* Default / reset chip */}
+                <button
+                  type="button"
+                  onClick={() => setValue('theme_accent', '', { shouldDirty: true })}
+                  title={t('themeReset')}
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-dashed transition-all ${
+                    !watchedAccent
+                      ? 'border-fg ring-2 ring-fg ring-offset-2 ring-offset-surface'
+                      : 'border-border hover:border-border-strong'
+                  }`}
+                  aria-label={t('themeReset')}
+                  aria-pressed={!watchedAccent}
+                >
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-fg-muted">
+                    {t('themeReset').slice(0, 1)}
+                  </span>
+                </button>
+
+                {ACCENT_PRESETS.map((preset) => {
+                  const isActive =
+                    watchedAccent?.toLowerCase() === preset.hex.toLowerCase()
+                  return (
+                    <button
+                      key={preset.hex}
+                      type="button"
+                      onClick={() =>
+                        setValue('theme_accent', preset.hex, { shouldDirty: true })
+                      }
+                      title={`${preset.name} (${preset.hex})`}
+                      className={`group relative h-10 w-10 shrink-0 rounded-full ring-offset-2 ring-offset-surface transition-all hover:scale-110 ${
+                        isActive ? 'ring-2 ring-fg' : 'ring-1 ring-border-strong'
+                      }`}
+                      style={{ background: preset.hex }}
+                      aria-label={preset.name}
+                      aria-pressed={isActive}
+                    >
+                      {isActive && (
+                        <Check
+                          className="absolute inset-0 m-auto h-4 w-4 text-white drop-shadow"
+                          strokeWidth={3}
+                        />
+                      )}
+                    </button>
+                  )
+                })}
+              </div>
+            </FormField>
+
+            <FormField label={t('themeCustom')} error={errors.theme_accent?.message}>
               <div className="flex items-center gap-3">
                 <Input
                   {...register('theme_accent')}
