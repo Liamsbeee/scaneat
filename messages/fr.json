@@ -31,6 +31,32 @@
       "manageMenu": "Gérer le menu",
       "inviteStaff": "Inviter l'équipe",
       "restaurantSettings": "Paramètres du restaurant"
+    },
+    "settings": {
+      "title": "Paramètres",
+      "description": "Personnalisez l'identité, la langue et la devise de votre restaurant.",
+      "brand": "Identité",
+      "brandHint": "Nom et logo de votre restaurant. Visibles en haut de la carte quand un client scanne le QR.",
+      "logo": "Logo du restaurant",
+      "logoHint": "Image carrée, fond transparent recommandé. JPG/PNG/WebP, max 5 Mo.",
+      "logoUpload": "Téléverser un logo",
+      "logoRemove": "Retirer",
+      "restaurantName": "Nom du restaurant",
+      "localization": "Langue & devise",
+      "localizationHint": "Langue par défaut de votre carte, et devise affichée à côté de chaque prix.",
+      "menuLanguage": "Langue par défaut de la carte",
+      "currency": "Devise",
+      "currencyHint": "Code ISO 4217, par exemple MAD ou EUR",
+      "themeTitle": "Thème",
+      "themeHint": "Facultatif. Changez la couleur d'accent pour correspondre à votre identité.",
+      "themeAccent": "Couleur d'accent",
+      "themeAccentHint": "Code hex comme #C9501C. Laissez vide pour la couleur par défaut.",
+      "preview": "Aperçu côté client",
+      "previewHint": "Voilà ce qui s'affiche en haut de la carte quand on scanne le QR.",
+      "previewTablePlaceholder": "Table 1",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "saved": "Paramètres enregistrés"
     }
   },
   "auth": {

@@ -1,8 +1,10 @@
 'use client'
 
 import { useTransition } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useTranslations } from 'next-intl'
+import { Globe } from 'lucide-react'
 import { toast } from 'sonner'
 import { restaurantSettingsSchema, type RestaurantSettingsValues } from '@/lib/validations/restaurant'
 import { updateRestaurant } from './actions'
@@ -10,6 +12,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { FormField } from '@/components/shared/form-field'
+import { ImageUpload } from '@/components/shared/image-upload'
 
 interface Props {
   restaurant: {
@@ -22,66 +25,209 @@ interface Props {
   }
 }
 
+const LOCALE_OPTIONS: { value: 'ar-MA' | 'fr' | 'en'; label: string }[] = [
+  { value: 'ar-MA', label: 'العربية' },
+  { value: 'fr',    label: 'Français' },
+  { value: 'en',    label: 'English' },
+]
+
 export function SettingsForm({ restaurant }: Props) {
+  const t = useTranslations('dashboard.settings')
   const [pending, startTransition] = useTransition()
 
-  const { register, handleSubmit, formState: { errors } } = useForm<RestaurantSettingsValues>({
+  const {
+    register,
+    handleSubmit,
+    watch,
+    control,
+    setValue,
+    formState: { errors, isDirty },
+  } = useForm<RestaurantSettingsValues>({
     resolver: zodResolver(restaurantSettingsSchema),
     defaultValues: {
-      name: restaurant.name,
+      name:           restaurant.name,
       default_locale: restaurant.default_locale,
-      currency: restaurant.currency,
-      theme_accent: restaurant.theme_accent ?? '',
-      logo_url: restaurant.logo_url ?? '',
+      currency:       restaurant.currency,
+      theme_accent:   restaurant.theme_accent ?? '',
+      logo_url:       restaurant.logo_url ?? '',
     },
   })
+
+  // Watch values for the live preview
+  const watchedName    = watch('name')
+  const watchedLogoUrl = watch('logo_url')
+  const watchedLocale  = watch('default_locale')
+  const watchedAccent  = watch('theme_accent')
 
   function onSubmit(values: RestaurantSettingsValues) {
     startTransition(async () => {
       const result = await updateRestaurant(restaurant.id, values)
       if (result.error) toast.error(result.error)
-      else toast.success('Settings saved')
+      else toast.success(t('saved'))
     })
   }
 
+  const previewIsRTL = watchedLocale === 'ar-MA'
+  const accentStyle = watchedAccent && /^#[0-9a-fA-F]{6}$/.test(watchedAccent)
+    ? { color: watchedAccent, borderColor: watchedAccent }
+    : undefined
+
   return (
-    <Card>
-      <CardContent className="p-6">
-        <form onSubmit={handleSubmit(onSubmit)} className="grid max-w-md gap-4" noValidate>
-          <FormField label="Restaurant name" error={errors.name?.message}>
-            <Input {...register('name')} error={!!errors.name} />
-          </FormField>
+    <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
+        {/* Brand */}
+        <Card>
+          <CardContent className="space-y-5 p-6">
+            <div>
+              <h2 className="text-base font-semibold text-fg">{t('brand')}</h2>
+              <p className="mt-0.5 text-sm text-fg-muted">{t('brandHint')}</p>
+            </div>
 
-          <FormField label="Default menu language" error={errors.default_locale?.message}>
-            <select
-              {...register('default_locale')}
-              className="flex h-11 w-full rounded-xs border border-border bg-surface px-3 text-sm text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              <option value="ar-MA">العربية</option>
-              <option value="fr">Français</option>
-              <option value="en">English</option>
-            </select>
-          </FormField>
+            <FormField label={t('logo')} hint={t('logoHint')}>
+              <Controller
+                name="logo_url"
+                control={control}
+                render={({ field }) => (
+                  <ImageUpload
+                    restaurantId={restaurant.id}
+                    value={field.value || null}
+                    path={null}
+                    onChange={(url) => field.onChange(url ?? '')}
+                    className="h-28 w-28 rounded-full"
+                  />
+                )}
+              />
+            </FormField>
 
-          <FormField label="Currency" hint="ISO 4217 code, e.g. MAD" error={errors.currency?.message}>
-            <Input {...register('currency')} error={!!errors.currency} />
-          </FormField>
+            <FormField label={t('restaurantName')} error={errors.name?.message}>
+              <Input {...register('name')} error={!!errors.name} />
+            </FormField>
+          </CardContent>
+        </Card>
 
-          <FormField label="Theme accent (hex)" hint="Override the default terracotta — e.g. #C9501C" error={errors.theme_accent?.message}>
-            <Input {...register('theme_accent')} placeholder="#C9501C" error={!!errors.theme_accent} />
-          </FormField>
+        {/* Localization */}
+        <Card>
+          <CardContent className="space-y-5 p-6">
+            <div>
+              <h2 className="text-base font-semibold text-fg">{t('localization')}</h2>
+              <p className="mt-0.5 text-sm text-fg-muted">{t('localizationHint')}</p>
+            </div>
 
-          <FormField label="Logo URL" hint="Public URL of your logo. Direct upload arrives in a later phase." error={errors.logo_url?.message}>
-            <Input {...register('logo_url')} type="url" error={!!errors.logo_url} />
-          </FormField>
+            <FormField label={t('menuLanguage')} error={errors.default_locale?.message}>
+              <div className="grid grid-cols-3 gap-2">
+                {LOCALE_OPTIONS.map((opt) => {
+                  const isActive = watchedLocale === opt.value
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => setValue('default_locale', opt.value, { shouldDirty: true })}
+                      className={`flex h-11 items-center justify-center rounded-xs border text-sm font-medium transition-colors ${
+                        isActive
+                          ? 'border-accent bg-accent-subtle text-accent'
+                          : 'border-border bg-surface text-fg-muted hover:border-border-strong hover:text-fg'
+                      }`}
+                      dir={opt.value === 'ar-MA' ? 'rtl' : 'ltr'}
+                    >
+                      {opt.label}
+                    </button>
+                  )
+                })}
+              </div>
+            </FormField>
 
-          <div>
-            <Button type="submit" disabled={pending}>
-              {pending ? 'Saving…' : 'Save changes'}
+            <FormField label={t('currency')} hint={t('currencyHint')} error={errors.currency?.message}>
+              <Input {...register('currency')} error={!!errors.currency} className="max-w-[10rem]" />
+            </FormField>
+          </CardContent>
+        </Card>
+
+        {/* Theme */}
+        <Card>
+          <CardContent className="space-y-5 p-6">
+            <div>
+              <h2 className="text-base font-semibold text-fg">{t('themeTitle')}</h2>
+              <p className="mt-0.5 text-sm text-fg-muted">{t('themeHint')}</p>
+            </div>
+
+            <FormField label={t('themeAccent')} hint={t('themeAccentHint')} error={errors.theme_accent?.message}>
+              <div className="flex items-center gap-3">
+                <Input
+                  {...register('theme_accent')}
+                  placeholder="#C9501C"
+                  error={!!errors.theme_accent}
+                  className="max-w-[12rem] font-mono"
+                />
+                {watchedAccent && /^#[0-9a-fA-F]{6}$/.test(watchedAccent) && (
+                  <span
+                    aria-hidden
+                    className="h-9 w-9 shrink-0 rounded-full border border-border"
+                    style={{ background: watchedAccent }}
+                  />
+                )}
+              </div>
+            </FormField>
+          </CardContent>
+        </Card>
+
+        <div className="sticky bottom-3 z-10">
+          <div className="flex items-center justify-end rounded-lg border border-border bg-surface/95 px-4 py-3 shadow-md backdrop-blur">
+            <Button type="submit" disabled={pending || !isDirty}>
+              {pending ? t('saving') : t('save')}
             </Button>
           </div>
-        </form>
-      </CardContent>
-    </Card>
+        </div>
+      </form>
+
+      {/* Live preview */}
+      <div className="lg:sticky lg:top-6 lg:self-start">
+        <Card>
+          <CardContent className="p-5">
+            <h3 className="text-sm font-semibold text-fg">{t('preview')}</h3>
+            <p className="mt-1 text-xs text-fg-muted">{t('previewHint')}</p>
+
+            <div className="mt-4 overflow-hidden rounded-md border border-border bg-bg">
+              <div
+                className="flex items-center justify-between gap-3 border-b border-border bg-bg/85 px-4 py-3 backdrop-blur-md"
+                dir={previewIsRTL ? 'rtl' : 'ltr'}
+              >
+                <div className="flex min-w-0 items-center gap-2.5">
+                  {watchedLogoUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={watchedLogoUrl}
+                      alt=""
+                      className="h-8 w-8 shrink-0 rounded-full object-cover ring-1 ring-border-strong"
+                    />
+                  ) : (
+                    <span
+                      aria-hidden
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-subtle text-xs font-semibold text-accent"
+                    >
+                      {(watchedName || '?').slice(0, 1).toUpperCase()}
+                    </span>
+                  )}
+                  <p className={`truncate font-medium text-fg ${previewIsRTL ? 'text-lg' : 'font-display text-xl tracking-tight'}`}>
+                    {watchedName || '—'}
+                  </p>
+                </div>
+                <span
+                  className="rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-fg-muted"
+                  style={accentStyle}
+                >
+                  {t('previewTablePlaceholder')}
+                </span>
+              </div>
+              <div className="space-y-2 px-4 py-3 text-xs text-fg-subtle">
+                <div className="flex items-center gap-1.5">
+                  <Globe className="h-3 w-3" />
+                  <span>{LOCALE_OPTIONS.find(o => o.value === watchedLocale)?.label}</span>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
   )
 }

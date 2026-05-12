@@ -31,6 +31,32 @@
       "manageMenu": "إدارة القائمة",
       "inviteStaff": "دعوة الفريق",
       "restaurantSettings": "إعدادات المطعم"
+    },
+    "settings": {
+      "title": "الإعدادات",
+      "description": "قم بتخصيص هوية مطعمك ولغته وعملته.",
+      "brand": "العلامة",
+      "brandHint": "اسم مطعمك وشعاره. سيظهر للزبائن في الجزء العلوي من القائمة عند مسح رمز QR.",
+      "logo": "شعار المطعم",
+      "logoHint": "صورة مربعة، PNG شفاف أفضل. أقل من 5 ميغابايت.",
+      "logoUpload": "تحميل الشعار",
+      "logoRemove": "إزالة",
+      "restaurantName": "اسم المطعم",
+      "localization": "اللغة والعملة",
+      "localizationHint": "اللغة الافتراضية لقائمتك، والعملة المعروضة بجانب كل سعر.",
+      "menuLanguage": "اللغة الافتراضية للقائمة",
+      "currency": "العملة",
+      "currencyHint": "رمز ISO 4217، مثل MAD أو EUR",
+      "themeTitle": "المظهر",
+      "themeHint": "اختياري. غيّر اللون الأساسي ليطابق علامتك.",
+      "themeAccent": "لون التمييز",
+      "themeAccentHint": "رمز هيكس مثل #C9501C. اتركه فارغاً للون الافتراضي.",
+      "preview": "كما يراه الزبائن",
+      "previewHint": "هذا هو ما يظهر في أعلى القائمة عند مسح رمز QR.",
+      "previewTablePlaceholder": "طاولة 1",
+      "save": "حفظ التغييرات",
+      "saving": "جارٍ الحفظ…",
+      "saved": "تم حفظ الإعدادات"
     }
   },
   "auth": {

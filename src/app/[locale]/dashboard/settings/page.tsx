@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation'
+import { getTranslations } from 'next-intl/server'
 import { createClient } from '@/lib/supabase/server'
 import { PageHeader } from '@/components/shared/page-header'
 import { SettingsForm } from './_form'
@@ -9,6 +10,7 @@ export default async function SettingsPage({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
+  const t = await getTranslations('dashboard.settings')
   const supabase = await createClient()
   const { data: restaurant } = await supabase
     .from('restaurants')
@@ -19,7 +21,6 @@ export default async function SettingsPage({
 
   if (!restaurant) redirect(`/${locale}/onboarding`)
 
-  // Narrow default_locale to the union the form expects
   const narrowed = {
     ...restaurant,
     default_locale: (['ar-MA', 'fr', 'en'] as const).includes(
@@ -31,7 +32,7 @@ export default async function SettingsPage({
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Settings" description="Configure your restaurant." />
+      <PageHeader title={t('title')} description={t('description')} />
       <SettingsForm restaurant={narrowed} />
     </div>
   )

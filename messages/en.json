@@ -31,6 +31,32 @@
       "manageMenu": "Manage menu",
       "inviteStaff": "Invite staff",
       "restaurantSettings": "Restaurant settings"
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Customize your restaurant's identity, language, and currency.",
+      "brand": "Brand",
+      "brandHint": "Your restaurant's name and logo. Shown at the top of the menu when a customer scans the QR code.",
+      "logo": "Restaurant logo",
+      "logoHint": "Square image, transparent background works best. JPG/PNG/WebP, under 5 MB.",
+      "logoUpload": "Upload logo",
+      "logoRemove": "Remove",
+      "restaurantName": "Restaurant name",
+      "localization": "Language & currency",
+      "localizationHint": "Default language for your menu and the currency shown next to every price.",
+      "menuLanguage": "Default menu language",
+      "currency": "Currency",
+      "currencyHint": "ISO 4217 code, e.g. MAD or EUR",
+      "themeTitle": "Theme",
+      "themeHint": "Optional. Override the accent color to match your branding.",
+      "themeAccent": "Accent color",
+      "themeAccentHint": "Hex code like #C9501C. Leave blank for the default.",
+      "preview": "How customers see it",
+      "previewHint": "This is what appears at the top of your menu when someone scans your QR.",
+      "previewTablePlaceholder": "Table 1",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "saved": "Settings saved"
     }
   },
   "auth": {
