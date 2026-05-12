@@ -50,7 +50,13 @@
     },
     "preview": {
       "title": "This is what your customers see",
-      "subtitle": "A menu that breathes, photos that come alive, and one-tap ordering that everyone understands."
+      "subtitle": "A menu that breathes, photos that come alive, and one-tap ordering that everyone understands.",
+      "callout1Strong": "Photos that breathe.",
+      "callout1Body": "Every dish gently animates — the eye is drawn in, hunger follows.",
+      "callout2Strong": "One tap on “+”, it’s in the cart.",
+      "callout2Body": "No add-to-cart funnel — the item shoots straight into the bar at the bottom.",
+      "callout3Strong": "Language switches with the globe.",
+      "callout3Body": "A tourist customer reads in English, a Moroccan one in Arabic. No work on your end."
     },
     "pricingSaas": {
       "title": "Simple pricing, no surprises",

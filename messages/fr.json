@@ -50,7 +50,13 @@
     },
     "preview": {
       "title": "Voilà ce que voient vos clients",
-      "subtitle": "Une carte qui respire, des photos qui vivent, et le tap-pour-commander que tout le monde comprend."
+      "subtitle": "Une carte qui respire, des photos qui vivent, et le tap-pour-commander que tout le monde comprend.",
+      "callout1Strong": "Photos qui respirent.",
+      "callout1Body": "Chaque plat s’anime doucement — l’œil est attiré, l’envie monte.",
+      "callout2Strong": "Un tap sur « + », c’est dans le panier.",
+      "callout2Body": "Pas de tunnel d’ajout — l’item file directement au panier en bas.",
+      "callout3Strong": "La langue change avec le globe.",
+      "callout3Body": "Un client touriste lit l’anglais, un client marocain l’arabe. Sans rien faire de votre côté."
     },
     "pricingSaas": {
       "title": "Tarifs simples, sans surprise",

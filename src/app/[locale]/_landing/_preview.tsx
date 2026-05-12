@@ -79,18 +79,14 @@ export function Preview() {
 
           {/* Annotations */}
           <ul className="space-y-5">
-            {[
-              { strong: 'Photos qui respirent.',                       body: 'Chaque plat s’anime doucement — l’œil est attiré, l’envie monte.' },
-              { strong: 'Un tap sur « + », c’est dans le panier.', body: 'Pas de tunnel d’ajout — l’item file directement au panier en bas.' },
-              { strong: 'La langue change avec le globe.',              body: 'Un client touriste lit l’anglais, un client marocain l’arabe. Sans rien faire de votre côté.' },
-            ].map((row, idx) => (
-              <li key={idx} className="flex items-start gap-3">
+            {[1, 2, 3].map((n) => (
+              <li key={n} className="flex items-start gap-3">
                 <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-white">
-                  {idx + 1}
+                  {n}
                 </span>
                 <p className="text-sm leading-relaxed text-fg">
-                  <strong className="font-semibold">{row.strong}</strong>{' '}
-                  <span className="text-fg-muted">{row.body}</span>
+                  <strong className="font-semibold">{t(`callout${n}Strong`)}</strong>{' '}
+                  <span className="text-fg-muted">{t(`callout${n}Body`)}</span>
                 </p>
               </li>
             ))}
