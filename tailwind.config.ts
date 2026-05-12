@@ -79,11 +79,29 @@ const config: Config = {
         'fade-in':   { '0%': { opacity: '0', transform: 'translateY(8px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
         'scale-in':  { '0%': { opacity: '0', transform: 'scale(0.97)' }, '100%': { opacity: '1', transform: 'scale(1)' } },
         'pulse-badge': { '0%, 100%': { opacity: '1' }, '50%': { opacity: '0.6' } },
+        // Three Ken Burns variants — slow zoom + pan to make item photos
+        // feel "alive". Variants offset duration + direction so cards on
+        // the same screen don't breathe in sync.
+        'ken-a': {
+          '0%, 100%': { transform: 'scale(1) translate3d(0, 0, 0)' },
+          '50%':      { transform: 'scale(1.08) translate3d(0, -2%, 0)' },
+        },
+        'ken-b': {
+          '0%, 100%': { transform: 'scale(1.06) translate3d(2%, 0, 0)' },
+          '50%':      { transform: 'scale(1.10) translate3d(-2%, -1%, 0)' },
+        },
+        'ken-c': {
+          '0%, 100%': { transform: 'scale(1.04) translate3d(-1%, 1%, 0)' },
+          '50%':      { transform: 'scale(1.09) translate3d(1%, -2%, 0)' },
+        },
       },
       animation: {
         'fade-in':     'fade-in 200ms cubic-bezier(0.16, 1, 0.3, 1)',
         'scale-in':    'scale-in 200ms cubic-bezier(0.16, 1, 0.3, 1)',
         'pulse-badge': 'pulse-badge 2s ease-in-out infinite',
+        'ken-a':       'ken-a 11s ease-in-out infinite',
+        'ken-b':       'ken-b 13s ease-in-out infinite',
+        'ken-c':       'ken-c 15s ease-in-out infinite',
       },
     },
   },

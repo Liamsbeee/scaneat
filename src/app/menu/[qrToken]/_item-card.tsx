@@ -1,12 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Plus } from 'lucide-react'
 import { motion } from 'motion/react'
 import { pickLocalized } from '@/lib/menu-locale'
 import { formatPrice, cn } from '@/lib/utils'
 import { useMenuLocale } from './locale-context'
 import { useCart } from './cart-context'
+import { useFlyToCart } from './_fly-to-cart'
 import { ItemSheet } from './_item-sheet'
 
 interface Item {
@@ -23,18 +24,36 @@ interface Props {
   currency: string
 }
 
+const KEN_BURNS_VARIANTS = ['animate-ken-a', 'animate-ken-b', 'animate-ken-c'] as const
+
+/** Hash the item id into a stable Ken Burns variant so the same item always
+ *  gets the same motion, but visible cards have varied phases — no synced
+ *  "all photos breathing together" look. */
+function pickKenBurns(id: string): string {
+  let sum = 0
+  for (let i = 0; i < id.length; i++) sum += id.charCodeAt(i)
+  return KEN_BURNS_VARIANTS[sum % KEN_BURNS_VARIANTS.length]
+}
+
 export function ItemCard({ item, currency }: Props) {
   const { locale, t } = useMenuLocale()
   const { state, dispatch } = useCart()
+  const fly = useFlyToCart()
+  const photoRef = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
 
   const name = pickLocalized(item.name, locale, 'fr')
   const description = pickLocalized(item.description, locale, 'fr')
   const cartLine = state.lines.find((l) => l.menu_item_id === item.id)
   const inCart = cartLine?.quantity ?? 0
+  const kenBurns = pickKenBurns(item.id)
 
   function quickAdd(e: React.MouseEvent) {
     e.stopPropagation()
+    // Fly a ghost of the photo into the cart bar before mutating state.
+    if (item.image_url && photoRef.current && fly) {
+      fly.launch(photoRef.current.getBoundingClientRect(), item.image_url)
+    }
     dispatch({
       type: 'ADD',
       line: {
@@ -66,14 +85,17 @@ export function ItemCard({ item, currency }: Props) {
           aria-label={name || ''}
         >
           {item.image_url ? (
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-bg">
+            <div ref={photoRef} className="relative aspect-[4/3] w-full overflow-hidden bg-bg">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.image_url}
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className={cn(
+                  'h-full w-full object-cover will-change-transform motion-reduce:!animate-none',
+                  kenBurns,
+                )}
               />
               {!item.is_available && (
                 <span className="absolute end-3 top-3 rounded-full bg-fg/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-white">

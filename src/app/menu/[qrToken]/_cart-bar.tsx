@@ -32,6 +32,7 @@ export function CartBar({ qrToken, currency }: Props) {
             <div className="mx-auto max-w-md">
               <button
                 type="button"
+                data-cart-bar
                 onClick={() => setOpen(true)}
                 className="flex w-full items-center justify-between gap-3 rounded-full bg-gradient-to-r from-accent to-accent-hover px-5 py-4 text-white shadow-lg transition-shadow hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
               >
