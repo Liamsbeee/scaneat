@@ -1,4 +1,4 @@
-import { Inter, IBM_Plex_Sans_Arabic } from 'next/font/google'
+import { Inter, IBM_Plex_Sans_Arabic, Cormorant_Garamond } from 'next/font/google'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { setRequestLocale, getMessages } from 'next-intl/server'
 import { notFound } from 'next/navigation'
@@ -15,6 +15,13 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
   weight: ['300', '400', '500', '600', '700'],
   subsets: ['arabic', 'latin'],
   variable: '--font-ibm-plex-arabic',
+  display: 'swap',
+})
+
+const cormorant = Cormorant_Garamond({
+  weight: ['400', '500', '600'],
+  subsets: ['latin'],
+  variable: '--font-display',
   display: 'swap',
 })
 
@@ -44,7 +51,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html
       lang={locale}
       dir={dir}
-      className={`${inter.variable} ${ibmPlexSansArabic.variable}`}
+      className={`${inter.variable} ${ibmPlexSansArabic.variable} ${cormorant.variable}`}
       suppressHydrationWarning
     >
       <body>

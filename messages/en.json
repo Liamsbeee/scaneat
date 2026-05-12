@@ -4,6 +4,131 @@
     "signUp": "Sign up",
     "dashboard": "Dashboard"
   },
+  "landing": {
+    "topbar": {
+      "navHow": "How it works",
+      "navPricing": "Pricing",
+      "navFaq": "FAQ",
+      "signIn": "Sign in"
+    },
+    "hero": {
+      "kicker": "QR menu for Moroccan restaurants",
+      "title": "Your menu, scanned.",
+      "subtitle": "Your customers scan a QR code, see your dishes in photo, and order in one tap. You run everything from a modern dashboard — no middleman.",
+      "ctaStart": "Start free 14-day trial",
+      "ctaWhatsapp": "Talk to a human"
+    },
+    "socialProof": {
+      "heading": "Chosen by restaurants in Casablanca, Marrakech and Rabat",
+      "cities": "Casablanca · Marrakech · Rabat · Tangier"
+    },
+    "howItWorks": {
+      "title": "How it works",
+      "subtitle": "Three minutes to set up. Zero app for your customers to install.",
+      "step1Title": "Scan the QR",
+      "step1Body": "The customer points their phone at the table's QR. The menu opens instantly in the browser — no app to download.",
+      "step2Title": "Browse in Arabic, French or English",
+      "step2Body": "Photos, descriptions, prices. The customer switches language with one tap. Built for Moroccan diners and tourists.",
+      "step3Title": "Orders go straight to the kitchen",
+      "step3Body": "One tap on “+”, the order shows up in the kitchen in real time. The waiter gets a notification the moment a dish is ready."
+    },
+    "features": {
+      "title": "Everything you need, nothing you don't",
+      "subtitle": "Built for Moroccan restaurants. From the neighborhood café to the reception hall.",
+      "f1Title": "Multilingual",
+      "f1Body": "French, Moroccan Arabic, and English. Your customers read in their language; you maintain one menu.",
+      "f2Title": "AI-generated photos",
+      "f2Body": "A library of ready-to-use Moroccan dish photos. No photographer needed.",
+      "f3Title": "Kitchen display",
+      "f3Body": "Your orders in a kanban. The chef always knows what's pending, in progress, or ready to serve.",
+      "f4Title": "Waiter board",
+      "f4Body": "Push notifications when a customer calls or a dish is ready. No more forgotten service.",
+      "f5Title": "Real-time analytics",
+      "f5Body": "Today's revenue, top-selling items, peak hours. On your phone.",
+      "f6Title": "Your brand",
+      "f6Body": "Your logo, your accent color, your name. The menu wears your identity, not ours."
+    },
+    "preview": {
+      "title": "This is what your customers see",
+      "subtitle": "A menu that breathes, photos that come alive, and one-tap ordering that everyone understands."
+    },
+    "pricingSaas": {
+      "title": "Simple pricing, no surprises",
+      "subtitle": "Pick a plan. Switch anytime. Cancel whenever.",
+      "perMonth": "/ month",
+      "popular": "Most popular",
+      "ctaTry": "Start free",
+      "ctaContact": "Contact us",
+      "basicName": "Basic",
+      "basicTagline": "To start slow",
+      "proName": "Pro",
+      "proTagline": "What most restaurants pick",
+      "premiumName": "Premium",
+      "premiumTagline": "For chains and ambitious owners"
+    },
+    "feat": {
+      "tables_10": "Up to 10 tables",
+      "tables_25": "Up to 25 tables",
+      "tables_unlimited": "Unlimited tables",
+      "items_50": "50 dishes max",
+      "items_unlimited": "Unlimited dishes",
+      "locales_3": "3 languages (FR / AR / EN)",
+      "kds": "Kitchen display",
+      "waiter_board": "Waiter board",
+      "push": "Push notifications",
+      "analytics": "Analytics",
+      "ai_images": "AI menu photos",
+      "custom_domain": "Custom domain",
+      "priority_support": "Priority support"
+    },
+    "pricingStands": {
+      "title": "QR table stands — one-time",
+      "subtitle": "A handsome piece on every table. Delivered and installed.",
+      "once": "One-time",
+      "qty": "{n} stands",
+      "popular": "Most popular",
+      "ctaOrder": "Order on WhatsApp",
+      "starterName": "Starter",
+      "starterMaterial": "Acrylic on wood",
+      "starterDescription": "5 elegant stands with your logo printed on top. Perfect for small restaurants.",
+      "proName": "Pro",
+      "proMaterial": "Laser-engraved wood",
+      "proDescription": "10 stands engraved with your logo. On-site setup in Casablanca / Marrakech / Rabat.",
+      "premiumName": "Premium",
+      "premiumMaterial": "Wood + glass",
+      "premiumDescription": "20 top-tier custom stands. Color, engraving and dimensions tailored to your brand."
+    },
+    "faq": {
+      "title": "Frequently asked",
+      "q1": "Is there a trial period?",
+      "a1": "Yes. 14 days free, no credit card. Plenty of time to test with real customers before you pay anything.",
+      "q2": "How does payment work?",
+      "a2": "Bank transfer or cash. We send you an invoice each month. Card payments coming soon.",
+      "q3": "What if I want to stop?",
+      "a3": "Cancel anytime, no fees. Your data stays accessible for 90 days after you cancel.",
+      "q4": "Do you provide the physical QR codes?",
+      "a4": "Yes. You can print your own (PDF included in every plan) or order our wood, glass, or acrylic stands.",
+      "q5": "Which languages are supported?",
+      "a5": "French, Moroccan Arabic (darija), and English. Customers switch language with one tap inside the menu.",
+      "q6": "Does it work without internet?",
+      "a6": "Customers need their mobile data to load the menu. The kitchen keeps the orders list even if the connection drops for a few seconds."
+    },
+    "ctaFinal": {
+      "title": "Ready to modernize your service?",
+      "subtitle": "Your first customers scan tonight.",
+      "reassurance": "14 days free · no card · cancel anytime"
+    },
+    "footer": {
+      "tagline": "The QR menu built for Moroccan restaurants.",
+      "columnProduct": "Product",
+      "columnContact": "Contact",
+      "linkPricing": "Pricing",
+      "linkFaq": "FAQ",
+      "linkSignIn": "Sign in",
+      "linkSignUp": "Sign up",
+      "copyright": "© 2026 ScanEat. All rights reserved."
+    }
+  },
   "dashboard": {
     "nav": {
       "overview": "Overview",

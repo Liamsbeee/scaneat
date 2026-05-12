@@ -1,26 +1,37 @@
-import Link from 'next/link'
-import { getLocale } from 'next-intl/server'
-import { Button } from '@/components/ui/button'
+import { Topbar } from './_landing/_topbar'
+import { Hero } from './_landing/_hero'
+import { SocialProof } from './_landing/_social-proof'
+import { HowItWorks } from './_landing/_how-it-works'
+import { Features } from './_landing/_features'
+import { Preview } from './_landing/_preview'
+import { PricingSaas } from './_landing/_pricing-saas'
+import { PricingStands } from './_landing/_pricing-stands'
+import { Faq } from './_landing/_faq'
+import { CtaFinal } from './_landing/_cta-final'
+import { Footer } from './_landing/_footer'
 
-export default async function LandingPage() {
-  const locale = await getLocale()
+export default async function LandingPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-bg p-8 text-center">
-      <h1 className="text-display font-bold text-fg text-balance">
-        Scan<span className="text-accent">Eat</span>
-      </h1>
-      <p className="max-w-md text-lg text-fg-muted text-balance">
-        QR restaurant ordering — scan, order, enjoy.
-      </p>
-      <div className="flex gap-3">
-        <Button asChild variant="primary">
-          <Link href={`/${locale}/sign-up`}>Get started</Link>
-        </Button>
-        <Button asChild variant="secondary">
-          <Link href={`/${locale}/sign-in`}>Sign in</Link>
-        </Button>
-      </div>
+    <div className="min-h-screen bg-bg">
+      <Topbar locale={locale} />
+      <main>
+        <Hero locale={locale} />
+        <SocialProof />
+        <HowItWorks />
+        <Features />
+        <Preview />
+        <PricingSaas locale={locale} />
+        <PricingStands />
+        <Faq />
+        <CtaFinal locale={locale} />
+      </main>
+      <Footer locale={locale} />
     </div>
   )
 }

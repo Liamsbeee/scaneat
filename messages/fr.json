@@ -4,6 +4,131 @@
     "signUp": "Inscription",
     "dashboard": "Tableau de bord"
   },
+  "landing": {
+    "topbar": {
+      "navHow": "Comment ça marche",
+      "navPricing": "Tarifs",
+      "navFaq": "FAQ",
+      "signIn": "Connexion"
+    },
+    "hero": {
+      "kicker": "Menu QR pour les restaurants au Maroc",
+      "title": "Votre carte, scannée.",
+      "subtitle": "Vos clients scannent un QR, voient vos plats en photo, et commandent en un tap. Vous gérez tout depuis un tableau de bord moderne — sans intermédiaire.",
+      "ctaStart": "Essai gratuit 14 jours",
+      "ctaWhatsapp": "Parler à un humain"
+    },
+    "socialProof": {
+      "heading": "Choisi par des restaurants à Casablanca, Marrakech et Rabat",
+      "cities": "Casablanca · Marrakech · Rabat · Tanger"
+    },
+    "howItWorks": {
+      "title": "Comment ça marche",
+      "subtitle": "Trois minutes pour configurer. Zéro app à installer pour vos clients.",
+      "step1Title": "Scannez le QR",
+      "step1Body": "Le client pose son téléphone sur le QR de la table. La carte s'ouvre instantanément dans le navigateur — pas d'app à télécharger.",
+      "step2Title": "Parcourez en arabe, français ou anglais",
+      "step2Body": "Photos, descriptions, prix. Le client change de langue d'un tap. Conçu pour les diners marocains et les touristes.",
+      "step3Title": "Commande directe en cuisine",
+      "step3Body": "Un tap sur « + », la commande arrive en cuisine en temps réel. Le serveur reçoit une notification dès qu'un plat est prêt."
+    },
+    "features": {
+      "title": "Tout ce qu'il faut, rien de superflu",
+      "subtitle": "Conçu pour les restaurants marocains. Du café de quartier à la salle de réception.",
+      "f1Title": "Multilingue",
+      "f1Body": "Français, arabe marocain et anglais. Vos clients lisent dans leur langue, vous gérez une seule carte.",
+      "f2Title": "Photos générées par IA",
+      "f2Body": "Une bibliothèque de photos de plats marocains prêtes à l'emploi. Pas besoin de photographe.",
+      "f3Title": "Écran cuisine",
+      "f3Body": "Vos commandes en kanban. Le chef sait toujours ce qui est en attente, en préparation, ou prêt à servir.",
+      "f4Title": "Tableau serveur",
+      "f4Body": "Notifications push quand un client appelle ou qu'un plat est prêt. Plus de service oublié.",
+      "f5Title": "Statistiques en temps réel",
+      "f5Body": "Revenu du jour, plats les plus commandés, heures de pointe. Sur votre téléphone.",
+      "f6Title": "À votre image",
+      "f6Body": "Votre logo, votre couleur d'accent, votre nom. La carte porte votre identité, pas la nôtre."
+    },
+    "preview": {
+      "title": "Voilà ce que voient vos clients",
+      "subtitle": "Une carte qui respire, des photos qui vivent, et le tap-pour-commander que tout le monde comprend."
+    },
+    "pricingSaas": {
+      "title": "Tarifs simples, sans surprise",
+      "subtitle": "Choisissez votre formule. Changez à tout moment. Annulez quand vous voulez.",
+      "perMonth": "/ mois",
+      "popular": "Le plus populaire",
+      "ctaTry": "Essai gratuit",
+      "ctaContact": "Nous contacter",
+      "basicName": "Basic",
+      "basicTagline": "Pour démarrer en douceur",
+      "proName": "Pro",
+      "proTagline": "Le choix de la majorité",
+      "premiumName": "Premium",
+      "premiumTagline": "Pour les chaînes et les ambitieux"
+    },
+    "feat": {
+      "tables_10": "Jusqu'à 10 tables",
+      "tables_25": "Jusqu'à 25 tables",
+      "tables_unlimited": "Tables illimitées",
+      "items_50": "50 plats max",
+      "items_unlimited": "Plats illimités",
+      "locales_3": "3 langues (FR / AR / EN)",
+      "kds": "Écran cuisine",
+      "waiter_board": "Tableau serveur",
+      "push": "Notifications push",
+      "analytics": "Statistiques",
+      "ai_images": "Photos IA pour le menu",
+      "custom_domain": "Domaine personnalisé",
+      "priority_support": "Support prioritaire"
+    },
+    "pricingStands": {
+      "title": "Présentoirs QR — un seul achat",
+      "subtitle": "Belle pièce sur chaque table. Livrés et installés.",
+      "once": "Une seule fois",
+      "qty": "{n} présentoirs",
+      "popular": "Le plus populaire",
+      "ctaOrder": "Commander sur WhatsApp",
+      "starterName": "Starter",
+      "starterMaterial": "Acrylique sur bois",
+      "starterDescription": "5 présentoirs élégants avec votre logo imprimé. Idéal pour les petits restaurants.",
+      "proName": "Pro",
+      "proMaterial": "Bois gravé au laser",
+      "proDescription": "10 présentoirs gravés avec votre logo. Installation sur site (Casablanca / Marrakech / Rabat).",
+      "premiumName": "Premium",
+      "premiumMaterial": "Bois et verre",
+      "premiumDescription": "20 présentoirs haut de gamme sur mesure. Couleur, gravure et dimensions adaptées à votre identité."
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "q1": "Y a-t-il une période d'essai ?",
+      "a1": "Oui. 14 jours gratuits, sans carte bancaire. Vous avez tout le temps de tester avec vos vrais clients avant de payer.",
+      "q2": "Comment se passe le paiement ?",
+      "a2": "Virement bancaire ou espèces. On vous envoie une facture chaque mois. Le paiement par carte arrive bientôt.",
+      "q3": "Et si je veux arrêter ?",
+      "a3": "Annulation à tout moment, sans frais. Vos données restent accessibles 90 jours après l'arrêt.",
+      "q4": "Vous fournissez les QR codes physiques ?",
+      "a4": "Oui. Vous pouvez imprimer vous-même (PDF fourni dans tous les forfaits) ou commander nos présentoirs en bois, verre ou acrylique.",
+      "q5": "Quelles langues sont supportées ?",
+      "a5": "Français, arabe marocain (darija) et anglais. Vos clients changent de langue d'un tap depuis la carte.",
+      "q6": "Ça marche sans Internet ?",
+      "a6": "Les clients ont besoin de leur connexion mobile pour voir la carte. La cuisine garde la liste des commandes même si la connexion coupe quelques secondes."
+    },
+    "ctaFinal": {
+      "title": "Prêt à moderniser votre service ?",
+      "subtitle": "Vos premiers clients scannent ce soir.",
+      "reassurance": "14 jours gratuits · sans carte · annulez quand vous voulez"
+    },
+    "footer": {
+      "tagline": "Le menu QR pensé pour les restaurants marocains.",
+      "columnProduct": "Produit",
+      "columnContact": "Contact",
+      "linkPricing": "Tarifs",
+      "linkFaq": "FAQ",
+      "linkSignIn": "Connexion",
+      "linkSignUp": "Inscription",
+      "copyright": "© 2026 ScanEat. Tous droits réservés."
+    }
+  },
   "dashboard": {
     "nav": {
       "overview": "Vue d'ensemble",
