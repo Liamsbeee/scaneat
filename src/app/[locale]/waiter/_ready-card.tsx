@@ -25,11 +25,15 @@ function useElapsedMins(ts: string | null): number | null {
 interface Props {
   order: OrderWithItems
   onServe: (orderId: string) => void
+  /** Other order numbers ready at the same table — surfaced so the waiter
+   *  carries everything in one trip. */
+  relatedOrderNumbers?: number[]
 }
 
-export function ReadyCard({ order, onServe }: Props) {
+export function ReadyCard({ order, onServe, relatedOrderNumbers }: Props) {
   const t = useTranslations('waiter')
   const elapsedMins = useElapsedMins(order.ready_at)
+  const hasGroup = (relatedOrderNumbers?.length ?? 0) > 0
 
   const elapsed =
     elapsedMins === null
@@ -44,11 +48,19 @@ export function ReadyCard({ order, onServe }: Props) {
   return (
     <div className="rounded-lg border-2 border-success bg-success-subtle p-3">
       <div className="flex items-start justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="text-lg font-bold text-fg">#{order.order_number}</span>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="text-lg font-bold text-fg">#{String(order.order_number).padStart(3, '0')}</span>
           {order.tables && (
             <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-white">
               {order.tables.label} {order.tables.table_number}
+            </span>
+          )}
+          {hasGroup && (
+            <span
+              className="rounded-full border border-warning bg-warning-subtle px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-warning"
+              title="Other ready orders at this table"
+            >
+              + {relatedOrderNumbers!.map(n => `#${String(n).padStart(3, '0')}`).join(' ')}
             </span>
           )}
         </div>

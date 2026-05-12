@@ -47,12 +47,17 @@ interface Props {
   order: OrderWithItems
   onAction: (orderId: string, newStatus: string) => void
   locale: string
+  /** Order numbers of OTHER active orders sharing the same table — when set,
+   *  the card surfaces a small chip so the kitchen knows to prep them
+   *  together and the waiter can deliver in one trip. */
+  relatedOrderNumbers?: number[]
 }
 
-export function OrderCard({ order, onAction, locale }: Props) {
+export function OrderCard({ order, onAction, locale, relatedOrderNumbers }: Props) {
   const elapsed = useElapsed(order.created_at)
   const action = STATUS_ACTIONS[order.status]
   const warn = isWarning(order)
+  const hasGroup = (relatedOrderNumbers?.length ?? 0) > 0
 
   const itemNames = order.order_items.map(item => {
     const nameField = item.name
@@ -70,11 +75,19 @@ export function OrderCard({ order, onAction, locale }: Props) {
       className={`rounded-lg border-2 p-3 transition-all ${STATUS_COLORS[order.status] ?? 'border-border bg-surface'}`}
     >
       <div className="flex items-start justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="text-lg font-bold text-fg">#{order.order_number}</span>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="text-lg font-bold text-fg">#{String(order.order_number).padStart(3, '0')}</span>
           {order.tables && (
             <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-white">
               {order.tables.label} {order.tables.table_number}
+            </span>
+          )}
+          {hasGroup && (
+            <span
+              className="rounded-full border border-warning bg-warning-subtle px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-warning"
+              title="Other orders at this table"
+            >
+              + {relatedOrderNumbers!.map(n => `#${String(n).padStart(3, '0')}`).join(' ')}
             </span>
           )}
         </div>

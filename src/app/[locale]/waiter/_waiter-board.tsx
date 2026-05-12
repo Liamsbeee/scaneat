@@ -1,5 +1,6 @@
 'use client'
 
+import { useMemo } from 'react'
 import { Bell, BellDot, BellOff, Wifi, WifiOff } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
@@ -60,6 +61,30 @@ export function WaiterBoard({
   const openRequests = requests.filter(r => r.status === 'open')
   const alertCount = openRequests.length + readyOrders.length
   useTabFlash(`(${alertCount}) Action needed!`, alertCount > 0)
+
+  // Group ready orders by table_id so the waiter sees "+ #002" on related
+  // cards and can carry both to the same table in one trip.
+  const tableGroups = useMemo(() => {
+    const byTable = new Map<string, OrderWithItems[]>()
+    for (const o of readyOrders) {
+      if (!o.table_id) continue
+      const arr = byTable.get(o.table_id) ?? []
+      arr.push(o)
+      byTable.set(o.table_id, arr)
+    }
+    const result = new Map<string, number[]>()
+    Array.from(byTable.values()).forEach(group => {
+      if (group.length < 2) return
+      for (const o of group) {
+        const others = group
+          .filter(g => g.id !== o.id)
+          .map(g => g.order_number)
+          .sort((a, b) => a - b)
+        result.set(o.id, others)
+      }
+    })
+    return result
+  }, [readyOrders])
 
   return (
     <div className="flex h-full flex-col">
@@ -142,6 +167,7 @@ export function WaiterBoard({
                   key={o.id}
                   order={o}
                   onServe={id => updateOrder(id, 'served')}
+                  relatedOrderNumbers={tableGroups.get(o.id)}
                 />
               ))
             )}

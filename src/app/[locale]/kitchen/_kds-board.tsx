@@ -1,5 +1,6 @@
 'use client'
 
+import { useMemo } from 'react'
 import { Bell, BellDot, BellOff, Maximize2, Minimize2, Wifi, WifiOff } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useFullscreen } from '@/hooks/use-fullscreen'
@@ -10,6 +11,31 @@ import { useTabFlash } from '@/hooks/use-tab-flash'
 import { usePushNotifications } from '@/hooks/use-push-notifications'
 import { useServiceWorker } from '@/hooks/use-service-worker'
 import { OrderCard, type OrderWithItems } from './_order-card'
+
+/** Build a map: order.id → array of OTHER active order numbers at the same
+ *  table. Used to surface a "+ #002" badge so the kitchen preps related
+ *  orders together. */
+function buildTableGroups(orders: OrderWithItems[]): Map<string, number[]> {
+  const byTable = new Map<string, OrderWithItems[]>()
+  for (const o of orders) {
+    if (!o.table_id) continue
+    const arr = byTable.get(o.table_id) ?? []
+    arr.push(o)
+    byTable.set(o.table_id, arr)
+  }
+  const result = new Map<string, number[]>()
+  Array.from(byTable.values()).forEach(group => {
+    if (group.length < 2) return
+    for (const o of group) {
+      const others = group
+        .filter(g => g.id !== o.id)
+        .map(g => g.order_number)
+        .sort((a, b) => a - b)
+      result.set(o.id, others)
+    }
+  })
+  return result
+}
 
 const COLUMNS = [
   { status: 'pending',      label: 'New' },
@@ -46,6 +72,8 @@ export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatu
 
   const pendingCount = orders.filter(o => o.status === 'pending').length
   useTabFlash(`(${pendingCount}) New orders!`, pendingCount > 0)
+
+  const tableGroups = useMemo(() => buildTableGroups(orders), [orders])
 
   return (
     <div className="flex h-full flex-col">
@@ -130,6 +158,7 @@ export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatu
                       order={order}
                       onAction={updateStatus}
                       locale={locale}
+                      relatedOrderNumbers={tableGroups.get(order.id)}
                     />
                   ))
                 )}
