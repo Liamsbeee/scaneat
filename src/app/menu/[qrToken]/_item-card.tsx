@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { Plus } from 'lucide-react'
-import { motion } from 'motion/react'
+import { motion, useScroll, useTransform } from 'motion/react'
 import { pickLocalized } from '@/lib/menu-locale'
 import { formatPrice, cn } from '@/lib/utils'
 import { useMenuLocale } from './locale-context'
@@ -40,7 +40,21 @@ export function ItemCard({ item, currency }: Props) {
   const { state, dispatch } = useCart()
   const fly = useFlyToCart()
   const photoRef = useRef<HTMLDivElement>(null)
+  const articleRef = useRef<HTMLElement>(null)
   const [open, setOpen] = useState(false)
+
+  // Scroll-focus: card position 0 (just entered bottom) → 1 (about to leave
+  // top). At ~0.5 (centered above viewport mid) it's fully visible;
+  // toward the edges it dims and shrinks slightly. The asymmetric offset
+  // ("start 90%, end 10%") biases the focal point slightly above center to
+  // account for the sticky header + category tabs that consume the top
+  // ~115px of the viewport.
+  const { scrollYProgress } = useScroll({
+    target: articleRef,
+    offset: ['start 90%', 'end 10%'],
+  })
+  const opacity = useTransform(scrollYProgress, [0, 0.35, 0.5, 0.65, 1], [0.32, 0.85, 1, 0.85, 0.32])
+  const scale   = useTransform(scrollYProgress, [0, 0.5, 1],             [0.96, 1, 0.96])
 
   const name = pickLocalized(item.name, locale, 'fr')
   const description = pickLocalized(item.description, locale, 'fr')
@@ -68,10 +82,8 @@ export function ItemCard({ item, currency }: Props) {
   return (
     <>
       <motion.article
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-40px' }}
-        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        ref={articleRef}
+        style={{ opacity, scale }}
         className={cn(
           'group relative overflow-hidden rounded-lg border border-border bg-surface shadow-xs transition-shadow',
           item.is_available ? 'hover:shadow-sm' : 'opacity-60',
