@@ -1,9 +1,12 @@
 'use client'
 
 import { useState } from 'react'
+import { Plus } from 'lucide-react'
+import { motion } from 'motion/react'
 import { pickLocalized } from '@/lib/menu-locale'
 import { formatPrice, cn } from '@/lib/utils'
 import { useMenuLocale } from './locale-context'
+import { useCart } from './cart-context'
 import { ItemSheet } from './_item-sheet'
 
 interface Item {
@@ -22,47 +25,111 @@ interface Props {
 
 export function ItemCard({ item, currency }: Props) {
   const { locale, t } = useMenuLocale()
+  const { state, dispatch } = useCart()
   const [open, setOpen] = useState(false)
 
   const name = pickLocalized(item.name, locale, 'fr')
   const description = pickLocalized(item.description, locale, 'fr')
+  const cartLine = state.lines.find((l) => l.menu_item_id === item.id)
+  const inCart = cartLine?.quantity ?? 0
 
-  const card = (
-    <div className={cn(
-      'flex items-stretch gap-3 rounded-md border border-border bg-surface p-3 text-start transition-colors',
-      item.is_available ? 'hover:border-border-strong active:scale-[0.99]' : 'opacity-50',
-    )}>
-      <div className="flex-1 min-w-0">
-        <p className="truncate font-medium text-fg">{name || '—'}</p>
-        {description && (
-          <p className="mt-1 line-clamp-2 text-sm text-fg-muted">{description}</p>
-        )}
-        <p className="mt-2 text-sm font-semibold text-fg nums">{formatPrice(item.price, currency)}</p>
-      </div>
-      {item.image_url ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={item.image_url} alt="" className="h-20 w-20 shrink-0 rounded-xs object-cover" />
-      ) : null}
-    </div>
-  )
-
-  if (!item.is_available) {
-    return (
-      <div className="relative">
-        {card}
-        <span className="absolute end-2 top-2 rounded-xs bg-fg/10 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-fg-muted">
-          {t.unavailable}
-        </span>
-      </div>
-    )
+  function quickAdd(e: React.MouseEvent) {
+    e.stopPropagation()
+    dispatch({
+      type: 'ADD',
+      line: {
+        menu_item_id: item.id,
+        name: item.name,
+        price: item.price,
+        image_url: item.image_url,
+      },
+    })
   }
 
   return (
     <>
-      <button type="button" className="block w-full text-start" onClick={() => setOpen(true)}>
-        {card}
-      </button>
-      <ItemSheet item={item} currency={currency} open={open} onOpenChange={setOpen} />
+      <motion.article
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        className={cn(
+          'group relative overflow-hidden rounded-lg border border-border bg-surface shadow-xs transition-shadow',
+          item.is_available ? 'hover:shadow-sm' : 'opacity-60',
+        )}
+      >
+        <button
+          type="button"
+          onClick={() => item.is_available && setOpen(true)}
+          disabled={!item.is_available}
+          className="block w-full text-start"
+          aria-label={name || ''}
+        >
+          {item.image_url ? (
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-bg">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={item.image_url}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              {!item.is_available && (
+                <span className="absolute end-3 top-3 rounded-full bg-fg/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-white">
+                  {t.unavailable}
+                </span>
+              )}
+            </div>
+          ) : null}
+
+          <div className="flex items-start justify-between gap-3 px-4 pb-4 pt-3.5">
+            <div className="min-w-0 flex-1">
+              <h3 className="text-base font-medium text-fg">{name || '—'}</h3>
+              {description && (
+                <p className="mt-1 line-clamp-2 text-[13px] leading-snug text-fg-muted">
+                  {description}
+                </p>
+              )}
+              <p className="mt-2.5 text-sm font-semibold text-fg nums">
+                {formatPrice(item.price, currency)}
+              </p>
+            </div>
+          </div>
+        </button>
+
+        {item.is_available && (
+          <motion.button
+            type="button"
+            onClick={quickAdd}
+            whileTap={{ scale: 0.88 }}
+            transition={{ duration: 0.15 }}
+            className={cn(
+              'absolute z-10 flex items-center justify-center rounded-full shadow-md ring-2 ring-bg transition-colors',
+              item.image_url
+                ? 'end-3 top-[calc(75%-22px)] sm:top-[calc(75%-22px)]'
+                : 'end-3 bottom-3',
+              inCart > 0
+                ? 'h-11 min-w-11 bg-accent px-3 text-white'
+                : 'h-11 w-11 bg-accent text-white hover:bg-accent-hover',
+            )}
+            aria-label={inCart > 0 ? `${inCart} in cart, add more` : t.addToCart}
+          >
+            {inCart > 0 ? (
+              <span className="flex items-center gap-1.5 text-sm font-semibold nums">
+                {inCart}
+                <Plus className="h-3.5 w-3.5" strokeWidth={3} />
+              </span>
+            ) : (
+              <Plus className="h-5 w-5" strokeWidth={2.5} />
+            )}
+          </motion.button>
+        )}
+      </motion.article>
+
+      {item.is_available && (
+        <ItemSheet item={item} currency={currency} open={open} onOpenChange={setOpen} />
+      )}
     </>
   )
 }

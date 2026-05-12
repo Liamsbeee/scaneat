@@ -21,21 +21,38 @@ interface Props {
 
 export function CategorySections({ categories, currency }: Props) {
   const { locale } = useMenuLocale()
+  const isArabic = locale === 'ar-MA'
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-4">
-      {categories.map((c) => (
-        <section key={c.id} id={`category-${c.id}`} className="mb-8 last:mb-0 scroll-mt-32">
-          <h2 className="mb-3 text-xl font-semibold tracking-tight text-fg">
-            {pickLocalized(c.name, locale, 'fr')}
-          </h2>
-          <div className="flex flex-col gap-2">
-            {c.items.map((item) => (
-              <ItemCard key={item.id} item={item} currency={currency} />
-            ))}
-          </div>
-        </section>
-      ))}
+    <main className="mx-auto max-w-md px-5 pt-2 pb-2">
+      {categories.map((c, idx) => {
+        const name = pickLocalized(c.name, locale, 'fr')
+        return (
+          <section
+            key={c.id}
+            id={`category-${c.id}`}
+            className={`scroll-mt-36 ${idx === 0 ? 'mt-4' : 'mt-10'}`}
+          >
+            <div className="mb-4 flex items-center gap-3">
+              <h2
+                className={
+                  isArabic
+                    ? 'text-2xl font-medium text-fg'
+                    : 'font-display text-2xl font-medium uppercase tracking-[0.18em] text-fg'
+                }
+              >
+                {name}
+              </h2>
+              <div className="h-px flex-1 bg-border" />
+            </div>
+            <div className="grid gap-4">
+              {c.items.map((item) => (
+                <ItemCard key={item.id} item={item} currency={currency} />
+              ))}
+            </div>
+          </section>
+        )
+      })}
     </main>
   )
 }

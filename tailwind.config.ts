@@ -41,8 +41,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans:   ['var(--font-inter)', ...fontFamily.sans],
-        arabic: ['var(--font-ibm-plex-arabic)', 'var(--font-inter)', ...fontFamily.sans],
+        sans:    ['var(--font-inter)', ...fontFamily.sans],
+        arabic:  ['var(--font-ibm-plex-arabic)', 'var(--font-inter)', ...fontFamily.sans],
+        display: ['var(--font-display)', 'Cormorant Garamond', 'Georgia', 'serif'],
       },
       fontSize: {
         'xs':      ['0.75rem',  { lineHeight: '1.4',  letterSpacing: '0.01em'  }],

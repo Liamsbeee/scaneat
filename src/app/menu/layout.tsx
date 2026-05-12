@@ -1,4 +1,4 @@
-import { Inter, IBM_Plex_Sans_Arabic } from 'next/font/google'
+import { Inter, IBM_Plex_Sans_Arabic, Cormorant_Garamond } from 'next/font/google'
 import { Toaster } from '@/components/ui/sonner'
 import '../globals.css'
 
@@ -15,12 +15,19 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
   display: 'swap',
 })
 
+const cormorant = Cormorant_Garamond({
+  weight: ['400', '500', '600'],
+  subsets: ['latin'],
+  variable: '--font-display',
+  display: 'swap',
+})
+
 export default function MenuLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="fr"
       dir="ltr"
-      className={`${inter.variable} ${ibmPlexSansArabic.variable}`}
+      className={`${inter.variable} ${ibmPlexSansArabic.variable} ${cormorant.variable}`}
       suppressHydrationWarning
     >
       <body className="bg-bg text-fg">
