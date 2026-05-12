@@ -22,9 +22,24 @@ export default async function DashboardLayout({
   const restaurant = restaurants?.[0]
   if (!restaurant) redirect(`/${locale}/onboarding`)
 
+  // Surface the Admin link in the sidebar only if the signed-in user is in
+  // platform_admins. RLS lets anyone read their own row in that table, so
+  // this is just a select-by-uid lookup with no service role needed.
+  const { data: adminRow } = await supabase
+    .from('platform_admins')
+    .select('user_id')
+    .eq('user_id', user.id)
+    .maybeSingle()
+  const isPlatformAdmin = !!adminRow
+
   return (
     <div className="flex min-h-screen bg-bg">
-      <Sidebar restaurant={restaurant} userEmail={user.email!} locale={locale} />
+      <Sidebar
+        restaurant={restaurant}
+        userEmail={user.email!}
+        locale={locale}
+        isPlatformAdmin={isPlatformAdmin}
+      />
       <div className="flex-1">
         <main className="mx-auto max-w-5xl p-6">{children}</main>
       </div>

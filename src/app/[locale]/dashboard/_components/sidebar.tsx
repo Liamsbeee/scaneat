@@ -1,6 +1,6 @@
 'use client'
 
-import { LayoutDashboard, UtensilsCrossed, QrCode, Users, Settings, ChefHat, ConciergeBell, BarChart3, ClipboardList } from 'lucide-react'
+import { LayoutDashboard, UtensilsCrossed, QrCode, Users, Settings, ChefHat, ConciergeBell, BarChart3, ClipboardList, Shield } from 'lucide-react'
 import { NavLink } from './nav-link'
 import { UserMenu } from './user-menu'
 
@@ -8,9 +8,10 @@ interface Props {
   restaurant: { id: string; name: string }
   userEmail: string
   locale: string
+  isPlatformAdmin?: boolean
 }
 
-export function Sidebar({ restaurant, userEmail, locale }: Props) {
+export function Sidebar({ restaurant, userEmail, locale, isPlatformAdmin }: Props) {
   const base = `/${locale}/dashboard`
   return (
     <aside className="flex w-60 shrink-0 flex-col border-e border-border bg-surface">
@@ -31,6 +32,12 @@ export function Sidebar({ restaurant, userEmail, locale }: Props) {
         <div className="my-1 border-t border-border" />
         <NavLink href={`/${locale}/kitchen`} icon={ChefHat}        label="Kitchen view" />
         <NavLink href={`/${locale}/waiter`}  icon={ConciergeBell}  label="Waiter view" />
+        {isPlatformAdmin && (
+          <>
+            <div className="my-1 border-t border-border" />
+            <NavLink href={`/${locale}/admin`} icon={Shield} label="Platform admin" />
+          </>
+        )}
       </nav>
       <UserMenu email={userEmail} locale={locale} />
     </aside>
