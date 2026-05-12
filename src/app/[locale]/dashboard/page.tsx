@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { getTranslations } from 'next-intl/server'
 import { UtensilsCrossed, Users, ChefHat, Plus } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { PageHeader } from '@/components/shared/page-header'
@@ -13,6 +14,7 @@ export default async function DashboardOverview({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
+  const t = await getTranslations('dashboard.overview')
   const supabase = await createClient()
 
   const { data: restaurants } = await supabase
@@ -33,17 +35,17 @@ export default async function DashboardOverview({
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Overview" description="A snapshot of your restaurant." />
+      <PageHeader title={t('title')} description={t('description')} />
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard label="Menu items" value={items.count ?? 0} icon={UtensilsCrossed} />
-        <StatCard label="Staff" value={staff.count ?? 0} icon={Users} />
-        <StatCard label="Tables" value={tables.count ?? 0} icon={ChefHat} />
+        <StatCard label={t('menuItems')} value={items.count ?? 0} icon={UtensilsCrossed} />
+        <StatCard label={t('staff')}     value={staff.count ?? 0} icon={Users} />
+        <StatCard label={t('tables')}    value={tables.count ?? 0} icon={ChefHat} />
       </div>
 
       {restaurantId && (
         <>
-          <p className="text-sm font-semibold text-fg">Live activity</p>
+          <p className="text-sm font-semibold text-fg">{t('liveActivity')}</p>
           <LiveCounters
             restaurantId={restaurantId}
             initialPending={pendingOrders.count ?? 0}
@@ -56,14 +58,14 @@ export default async function DashboardOverview({
         <CardContent className="flex flex-wrap gap-3 p-5">
           <Button asChild variant="primary">
             <Link href={`/${locale}/dashboard/menu`}>
-              <Plus className="h-4 w-4" /> Manage menu
+              <Plus className="h-4 w-4" /> {t('manageMenu')}
             </Link>
           </Button>
           <Button asChild variant="secondary">
-            <Link href={`/${locale}/dashboard/staff`}>Invite staff</Link>
+            <Link href={`/${locale}/dashboard/staff`}>{t('inviteStaff')}</Link>
           </Button>
           <Button asChild variant="secondary">
-            <Link href={`/${locale}/dashboard/settings`}>Restaurant settings</Link>
+            <Link href={`/${locale}/dashboard/settings`}>{t('restaurantSettings')}</Link>
           </Button>
         </CardContent>
       </Card>

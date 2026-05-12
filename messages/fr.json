@@ -4,6 +4,35 @@
     "signUp": "Inscription",
     "dashboard": "Tableau de bord"
   },
+  "dashboard": {
+    "nav": {
+      "overview": "Vue d'ensemble",
+      "menu": "Menu",
+      "tables": "Tables",
+      "staff": "Équipe",
+      "analytics": "Statistiques",
+      "orders": "Commandes",
+      "settings": "Paramètres",
+      "kitchenView": "Vue cuisine",
+      "waiterView": "Vue service",
+      "platformAdmin": "Admin plateforme"
+    },
+    "overview": {
+      "title": "Vue d'ensemble",
+      "description": "Un aperçu de votre restaurant.",
+      "menuItems": "Plats au menu",
+      "staff": "Équipe",
+      "tables": "Tables",
+      "liveActivity": "Activité en direct",
+      "pendingOrders": "Commandes en attente",
+      "pendingOrdersHint": "En attente de la cuisine",
+      "openRequests": "Demandes de service ouvertes",
+      "openRequestsHint": "Attention du serveur requise",
+      "manageMenu": "Gérer le menu",
+      "inviteStaff": "Inviter l'équipe",
+      "restaurantSettings": "Paramètres du restaurant"
+    }
+  },
   "auth": {
     "signIn": {
       "title": "Bon retour",

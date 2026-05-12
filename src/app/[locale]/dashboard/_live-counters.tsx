@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { createClient } from '@/lib/supabase/client'
 
 interface Props {
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export function LiveCounters({ restaurantId, initialPending, initialOpenRequests }: Props) {
+  const t = useTranslations('dashboard.overview')
   const [pending, setPending] = useState(initialPending)
   const [openReqs, setOpenReqs] = useState(initialOpenRequests)
   const supabase = createClient()
@@ -57,17 +59,17 @@ export function LiveCounters({ restaurantId, initialPending, initialOpenRequests
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <div className="rounded-lg border border-border bg-surface px-4 py-3">
-        <p className="text-xs font-medium text-fg-muted">Pending orders</p>
+        <p className="text-xs font-medium text-fg-muted">{t('pendingOrders')}</p>
         <p className="mt-1 text-3xl font-bold text-fg">{pending}</p>
         {pending > 0 && (
-          <p className="mt-0.5 text-xs text-warning">Waiting for kitchen acknowledgement</p>
+          <p className="mt-0.5 text-xs text-warning">{t('pendingOrdersHint')}</p>
         )}
       </div>
       <div className="rounded-lg border border-border bg-surface px-4 py-3">
-        <p className="text-xs font-medium text-fg-muted">Open service requests</p>
+        <p className="text-xs font-medium text-fg-muted">{t('openRequests')}</p>
         <p className="mt-1 text-3xl font-bold text-fg">{openReqs}</p>
         {openReqs > 0 && (
-          <p className="mt-0.5 text-xs text-warning">Needs waiter attention</p>
+          <p className="mt-0.5 text-xs text-warning">{t('openRequestsHint')}</p>
         )}
       </div>
     </div>

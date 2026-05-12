@@ -4,6 +4,35 @@
     "signUp": "Sign up",
     "dashboard": "Dashboard"
   },
+  "dashboard": {
+    "nav": {
+      "overview": "Overview",
+      "menu": "Menu",
+      "tables": "Tables",
+      "staff": "Staff",
+      "analytics": "Analytics",
+      "orders": "Orders",
+      "settings": "Settings",
+      "kitchenView": "Kitchen view",
+      "waiterView": "Waiter view",
+      "platformAdmin": "Platform admin"
+    },
+    "overview": {
+      "title": "Overview",
+      "description": "A snapshot of your restaurant.",
+      "menuItems": "Menu items",
+      "staff": "Staff",
+      "tables": "Tables",
+      "liveActivity": "Live activity",
+      "pendingOrders": "Pending orders",
+      "pendingOrdersHint": "Waiting for kitchen acknowledgement",
+      "openRequests": "Open service requests",
+      "openRequestsHint": "Needs waiter attention",
+      "manageMenu": "Manage menu",
+      "inviteStaff": "Invite staff",
+      "restaurantSettings": "Restaurant settings"
+    }
+  },
   "auth": {
     "signIn": {
       "title": "Welcome back",

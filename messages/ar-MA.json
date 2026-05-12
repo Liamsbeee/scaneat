@@ -4,6 +4,35 @@
     "signUp": "إنشاء حساب",
     "dashboard": "لوحة التحكم"
   },
+  "dashboard": {
+    "nav": {
+      "overview": "نظرة عامة",
+      "menu": "القائمة",
+      "tables": "الطاولات",
+      "staff": "الفريق",
+      "analytics": "الإحصائيات",
+      "orders": "الطلبات",
+      "settings": "الإعدادات",
+      "kitchenView": "عرض المطبخ",
+      "waiterView": "عرض النادل",
+      "platformAdmin": "إدارة المنصة"
+    },
+    "overview": {
+      "title": "نظرة عامة",
+      "description": "لمحة سريعة عن مطعمك.",
+      "menuItems": "عناصر القائمة",
+      "staff": "الفريق",
+      "tables": "الطاولات",
+      "liveActivity": "نشاط مباشر",
+      "pendingOrders": "طلبات قيد الانتظار",
+      "pendingOrdersHint": "بانتظار تأكيد المطبخ",
+      "openRequests": "طلبات خدمة مفتوحة",
+      "openRequestsHint": "تحتاج إلى انتباه النادل",
+      "manageMenu": "إدارة القائمة",
+      "inviteStaff": "دعوة الفريق",
+      "restaurantSettings": "إعدادات المطعم"
+    }
+  },
   "auth": {
     "signIn": {
       "title": "أهلاً بعودتك",
