@@ -3,6 +3,7 @@ import { Hero } from './_landing/_hero'
 import { SocialProof } from './_landing/_social-proof'
 import { HowItWorks } from './_landing/_how-it-works'
 import { Features } from './_landing/_features'
+import { Showcase } from './_landing/_showcase'
 import { Preview } from './_landing/_preview'
 import { PricingSaas } from './_landing/_pricing-saas'
 import { PricingStands } from './_landing/_pricing-stands'
@@ -25,6 +26,7 @@ export default async function LandingPage({
         <SocialProof />
         <HowItWorks />
         <Features />
+        <Showcase />
         <Preview />
         <PricingSaas locale={locale} />
         <PricingStands />
