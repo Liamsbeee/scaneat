@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { Menu as MenuIcon } from 'lucide-react'
+import { LocaleSwitcher } from '@/components/shared/locale-switcher'
 
 interface Props {
   locale: string
@@ -30,16 +31,17 @@ export function Topbar({ locale }: Props) {
           </a>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
+          <LocaleSwitcher />
           <Link
             href={`/${locale}/sign-in`}
-            className="hidden text-sm font-medium text-fg-muted transition-colors hover:text-fg md:inline-block"
+            className="hidden rounded-md px-3 py-1.5 text-sm font-medium text-fg-muted transition-colors hover:text-fg md:inline-block"
           >
             {t('signIn')}
           </Link>
           <a
             href="#pricing"
-            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg transition-opacity hover:opacity-90 md:hidden"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-fg px-3 py-2 text-sm font-medium text-bg transition-opacity hover:opacity-90 md:hidden"
             aria-label={t('navPricing')}
           >
             <MenuIcon className="h-4 w-4" />

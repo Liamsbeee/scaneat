@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { MessageCircle, Mail } from 'lucide-react'
 import { buildWhatsAppHref } from '@/lib/landing-content'
+import { LocaleSwitcher } from '@/components/shared/locale-switcher'
 
 interface Props {
   locale: string
@@ -23,6 +24,9 @@ export function Footer({ locale }: Props) {
               Scan<span className="text-accent">Eat</span>
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-fg-muted">{t('tagline')}</p>
+            <div className="mt-4">
+              <LocaleSwitcher />
+            </div>
           </div>
 
           <div>
