@@ -9,9 +9,9 @@ export interface SaasPlan {
 }
 
 export interface StandPack {
-  tier: 'starter' | 'pro' | 'premium'
-  priceOnce: number
-  qty: number
+  tier: 'wood' | 'glass'
+  priceFor10: number
+  pricePerStand: number
   highlight?: boolean
 }
 
@@ -61,10 +61,11 @@ export const SAAS_PLANS: SaasPlan[] = [
   },
 ]
 
+/** Two materials offered. Standard pack is 10 stands; per-stand pricing is
+ *  surfaced so owners with a different table count can scale up or down. */
 export const STAND_PACKS: StandPack[] = [
-  { tier: 'starter', priceOnce: 299,  qty: 5 },
-  { tier: 'pro',     priceOnce: 599,  qty: 10, highlight: true },
-  { tier: 'premium', priceOnce: 1490, qty: 20 },
+  { tier: 'wood',  priceFor10: 349, pricePerStand: 35, highlight: true },
+  { tier: 'glass', priceFor10: 699, pricePerStand: 65 },
 ]
 
 /** Build a wa.me deep link with a prefilled message. Returns null when the

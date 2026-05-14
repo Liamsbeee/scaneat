@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { motion } from 'motion/react'
-import { Package } from 'lucide-react'
+import { Check, Package } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { STAND_PACKS, buildWhatsAppHref } from '@/lib/landing-content'
 
@@ -19,13 +19,13 @@ export function PricingStands() {
           <p className="mt-3 text-fg-muted">{t('subtitle')}</p>
         </div>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
+        <div className="mx-auto mt-14 grid max-w-3xl gap-5 md:grid-cols-2">
           {STAND_PACKS.map((pack, idx) => {
             const name = t(`${pack.tier}Name`)
             const material = t(`${pack.tier}Material`)
             const description = t(`${pack.tier}Description`)
             const isHighlight = pack.highlight
-            const wa = buildWhatsAppHref(`${t('ctaOrder')} — ${name} (${pack.qty})`)
+            const wa = buildWhatsAppHref(`${t('ctaOrder')} — ${name} × 10`)
 
             return (
               <motion.div
@@ -55,15 +55,33 @@ export function PricingStands() {
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-baseline gap-1">
+                <div className="mt-5 flex items-baseline gap-1.5">
                   <span className="font-display text-4xl font-medium text-fg">
-                    {pack.priceOnce.toLocaleString('fr-FR')}
+                    {pack.priceFor10.toLocaleString('fr-FR')}
                   </span>
                   <span className="text-sm text-fg-muted">MAD</span>
                 </div>
-                <p className="text-xs text-fg-muted">{t('once')} · {t('qty', { n: pack.qty })}</p>
+                <p className="text-xs text-fg-muted">{t('forTen')}</p>
+                <p className="mt-1 text-xs text-fg-subtle">{t('perStand', { n: pack.pricePerStand })}</p>
 
                 <p className="mt-5 text-sm leading-relaxed text-fg-muted">{description}</p>
+
+                <div className="mt-6 border-t border-border pt-5">
+                  <p className="text-xs font-medium uppercase tracking-wider text-fg-muted">
+                    {t('includes')}
+                  </p>
+                  <ul className="mt-3 space-y-2 text-sm">
+                    {['point1', 'point2', 'point3'].map((p) => (
+                      <li key={p} className="flex items-start gap-2">
+                        <Check
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${isHighlight ? 'text-accent' : 'text-success'}`}
+                          strokeWidth={3}
+                        />
+                        <span className="text-fg">{t(p)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
                 <div className="mt-7 flex flex-1 items-end">
                   {wa ? (
