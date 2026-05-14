@@ -23,10 +23,10 @@ export function Preview() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-14 grid items-center gap-10 md:grid-cols-2"
+          className="mt-14 grid items-center gap-10 [&>*]:min-w-0 md:grid-cols-2"
         >
           {/* Phone frame with menu inside */}
-          <div className="relative mx-auto w-full max-w-[300px]">
+          <div className="relative mx-auto w-full max-w-[240px] md:max-w-[300px]">
             <div className="relative aspect-[9/19.5] rounded-[2.5rem] border-[8px] border-fg/85 bg-fg/85 shadow-2xl">
               <div className="absolute inset-0 m-1 overflow-hidden rounded-[2rem] bg-bg">
                 {/* Phone screen content */}

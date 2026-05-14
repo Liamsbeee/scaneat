@@ -41,13 +41,13 @@ export function Showcase() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="grid items-center gap-10 md:grid-cols-[1fr_1.1fr]"
+            className="grid items-center gap-10 [&>*]:min-w-0 md:grid-cols-[1fr_1.1fr]"
           >
             <div className="order-2 md:order-1">
               <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-subtle/40 px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-accent">
                 <Smartphone className="h-3 w-3" /> {t('caseAName')}
               </span>
-              <h3 className="mt-4 font-display text-3xl font-medium text-fg md:text-4xl">
+              <h3 className="mt-4 font-display text-2xl font-medium text-fg sm:text-3xl md:text-4xl">
                 {t('caseATitle')}
               </h3>
               <p className="mt-3 text-fg-muted">{t('caseABody')}</p>
@@ -62,7 +62,7 @@ export function Showcase() {
             </div>
 
             {/* Phone mockup */}
-            <div className="relative order-1 mx-auto w-full max-w-[320px] md:order-2">
+            <div className="relative order-1 mx-auto w-full max-w-[240px] md:order-2 md:max-w-[320px]">
               <div className="absolute -inset-8 -z-10 rounded-full bg-gradient-to-tr from-accent/20 via-amber-500/10 to-transparent blur-3xl" />
               <div className="relative aspect-[9/19] rounded-[2.75rem] border-[10px] border-fg/90 bg-fg/90 shadow-2xl">
                 <div className="absolute inset-0 m-1 overflow-hidden rounded-[2.25rem] bg-bg">
@@ -113,7 +113,7 @@ export function Showcase() {
               <span className="inline-flex items-center gap-2 rounded-full border border-success/30 bg-success-subtle/40 px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-success">
                 <ChefHat className="h-3 w-3" /> {t('caseBName')}
               </span>
-              <h3 className="mt-4 font-display text-3xl font-medium text-fg md:text-4xl">
+              <h3 className="mt-4 font-display text-2xl font-medium text-fg sm:text-3xl md:text-4xl">
                 {t('caseBTitle')}
               </h3>
               <p className="mt-3 text-fg-muted">{t('caseBBody')}</p>
@@ -171,13 +171,13 @@ export function Showcase() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="grid items-center gap-10 md:grid-cols-[1fr_1.1fr]"
+            className="grid items-center gap-10 [&>*]:min-w-0 md:grid-cols-[1fr_1.1fr]"
           >
             <div className="order-2 md:order-1">
               <span className="inline-flex items-center gap-2 rounded-full border border-teal/30 bg-teal-subtle/40 px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-teal">
                 <BarChart3 className="h-3 w-3" /> {t('caseCName')}
               </span>
-              <h3 className="mt-4 font-display text-3xl font-medium text-fg md:text-4xl">
+              <h3 className="mt-4 font-display text-2xl font-medium text-fg sm:text-3xl md:text-4xl">
                 {t('caseCTitle')}
               </h3>
               <p className="mt-3 text-fg-muted">{t('caseCBody')}</p>
