@@ -33,7 +33,7 @@ export default async function DashboardLayout({
   const isPlatformAdmin = !!adminRow
 
   return (
-    <div className="flex min-h-screen bg-bg">
+    <div className="flex min-h-screen flex-col bg-bg md:flex-row">
       <Sidebar
         restaurant={restaurant}
         userEmail={user.email!}
@@ -41,7 +41,7 @@ export default async function DashboardLayout({
         isPlatformAdmin={isPlatformAdmin}
       />
       <div className="flex-1">
-        <main className="mx-auto max-w-5xl p-6">{children}</main>
+        <main className="mx-auto max-w-5xl p-4 md:p-6">{children}</main>
       </div>
     </div>
   )

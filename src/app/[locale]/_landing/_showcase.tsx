@@ -134,14 +134,14 @@ export function Showcase() {
                 <div className="border-b border-border bg-bg/40 px-4 py-2.5 text-xs font-medium text-fg-muted">
                   {t('caseBHeader')}
                 </div>
-                <div className="grid grid-cols-4 gap-2 p-3">
+                <div className="flex gap-2 overflow-x-auto p-3 [scrollbar-width:none] sm:grid sm:grid-cols-4 sm:overflow-visible [&::-webkit-scrollbar]:hidden">
                   {([
                     { label: 'New',          tone: 'warning' as Tone, n: 2, sample: '#001' },
                     { label: 'Acknowledged', tone: 'info'    as Tone, n: 1, sample: '#002' },
                     { label: 'Preparing',    tone: 'accent'  as Tone, n: 3, sample: '#003' },
                     { label: 'Ready',        tone: 'success' as Tone, n: 1, sample: '#004' },
                   ]).map((col) => (
-                    <div key={col.label} className="space-y-2">
+                    <div key={col.label} className="w-32 shrink-0 space-y-2 sm:w-auto">
                       <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wide text-fg-muted">
                         <span>{col.label}</span>
                         <span className={`flex h-4 w-4 items-center justify-center rounded-full text-[9px] ${TONE_CLASSES[col.tone]}`}>

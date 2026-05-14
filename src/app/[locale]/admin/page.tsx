@@ -84,7 +84,8 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
         <StatCard label="MRR (MAD)" value={mrr.toLocaleString('fr-FR')} icon={TrendingUp} />
       </div>
 
-      <div className="overflow-hidden rounded-md border border-border bg-surface">
+      {/* Desktop: dense table */}
+      <div className="hidden overflow-hidden rounded-md border border-border bg-surface md:block">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-border bg-bg">
@@ -158,6 +159,67 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
             )}
           </tbody>
         </table>
+      </div>
+
+      {/* Mobile: stacked cards */}
+      <div className="space-y-3 md:hidden">
+        {restaurants.map((r) => {
+          const status = r.subscription_status
+          const tier = r.subscription_tier
+          const variant = STATUS_VARIANT[status] ?? 'default'
+          const orderCount = monthOrderCountByRestaurant.get(r.id) ?? 0
+          const revenue = monthRevenueByRestaurant.get(r.id) ?? 0
+          const isSuspended = !r.is_active
+          return (
+            <Link
+              key={r.id}
+              href={`/${locale}/admin/${r.id}`}
+              className="block rounded-md border border-border bg-surface p-4 transition-colors active:bg-bg/40"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-2">
+                  <Store className="h-4 w-4 shrink-0 text-fg-muted" />
+                  <p className="truncate font-medium text-fg">{r.name}</p>
+                  {isSuspended && (
+                    <span className="rounded-full bg-danger-subtle px-1.5 py-0.5 text-[10px] font-bold uppercase text-danger">
+                      Suspended
+                    </span>
+                  )}
+                </div>
+                <ChevronRight className="h-4 w-4 shrink-0 text-fg-muted" />
+              </div>
+
+              <div className="mt-2 flex items-center gap-2">
+                <Badge variant={variant}>{status}</Badge>
+                <span className="text-xs capitalize text-fg-muted">{tier}</span>
+              </div>
+
+              <div className="mt-3 grid grid-cols-3 gap-3 border-t border-border pt-3 text-xs">
+                <div>
+                  <p className="font-medium uppercase tracking-wide text-fg-muted">Orders MTD</p>
+                  <p className="mt-0.5 font-semibold text-fg nums">{orderCount}</p>
+                </div>
+                <div>
+                  <p className="font-medium uppercase tracking-wide text-fg-muted">Revenue MTD</p>
+                  <p className="mt-0.5 font-semibold text-fg nums">
+                    {revenue > 0 ? `${revenue.toLocaleString('fr-FR')} MAD` : '—'}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-medium uppercase tracking-wide text-fg-muted">Created</p>
+                  <p className="mt-0.5 font-semibold text-fg">
+                    {new Date(r.created_at).toLocaleDateString('fr-MA')}
+                  </p>
+                </div>
+              </div>
+            </Link>
+          )
+        })}
+        {!restaurants.length && (
+          <div className="rounded-md border border-border bg-surface px-4 py-8 text-center text-sm text-fg-muted">
+            No restaurants yet. First restaurant to sign up will appear here.
+          </div>
+        )}
       </div>
     </div>
   )
