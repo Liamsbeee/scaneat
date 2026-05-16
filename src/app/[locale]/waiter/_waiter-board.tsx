@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Bell, BellDot, BellOff, Wifi, WifiOff } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
@@ -61,6 +61,9 @@ export function WaiterBoard({
   const openRequests = requests.filter(r => r.status === 'open')
   const alertCount = openRequests.length + readyOrders.length
   useTabFlash(`(${alertCount}) Action needed!`, alertCount > 0)
+
+  // Mobile shows one pane at a time via tabs; tablet+ keeps the 2-pane split.
+  const [activeTab, setActiveTab] = useState<'requests' | 'ready'>('requests')
 
   // Group ready orders by table_id so the waiter sees "+ #002" on related
   // cards and can carry both to the same table in one trip.
@@ -125,10 +128,46 @@ export function WaiterBoard({
         )}
       </div>
 
-      {/* Two-panel layout */}
-      <div className="grid flex-1 grid-cols-2 divide-x divide-border overflow-hidden">
-        {/* Left: Service requests */}
-        <div className="flex flex-col overflow-hidden">
+      {/* Mobile tabs — hidden md+ */}
+      <div className="flex shrink-0 gap-1 border-b border-border bg-surface px-2 py-2 md:hidden">
+        <button
+          type="button"
+          onClick={() => setActiveTab('requests')}
+          className={`flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+            activeTab === 'requests' ? 'bg-warning text-white' : 'bg-bg text-fg-muted'
+          }`}
+        >
+          {t('serviceRequests')}
+          {requests.length > 0 && (
+            <span className={`flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold ${
+              activeTab === 'requests' ? 'bg-white/25 text-white' : 'bg-warning text-white'
+            }`}>
+              {requests.length}
+            </span>
+          )}
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('ready')}
+          className={`flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+            activeTab === 'ready' ? 'bg-success text-white' : 'bg-bg text-fg-muted'
+          }`}
+        >
+          {t('readyOrders')}
+          {readyOrders.length > 0 && (
+            <span className={`flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold ${
+              activeTab === 'ready' ? 'bg-white/25 text-white' : 'bg-success text-white'
+            }`}>
+              {readyOrders.length}
+            </span>
+          )}
+        </button>
+      </div>
+
+      {/* Pane layout — single pane on mobile (active tab), two panes md+ */}
+      <div className="grid flex-1 grid-cols-1 divide-y divide-border overflow-hidden md:grid-cols-2 md:divide-x md:divide-y-0">
+        {/* Service requests */}
+        <div className={`flex flex-col overflow-hidden ${activeTab !== 'requests' ? 'hidden md:flex' : ''}`}>
           <div className="flex shrink-0 items-center justify-between border-b border-border bg-surface px-3 py-2.5">
             <span className="text-sm font-semibold text-fg">{t('serviceRequests')}</span>
             {requests.length > 0 && (
@@ -148,8 +187,8 @@ export function WaiterBoard({
           </div>
         </div>
 
-        {/* Right: Ready to serve */}
-        <div className="flex flex-col overflow-hidden">
+        {/* Ready to serve */}
+        <div className={`flex flex-col overflow-hidden ${activeTab !== 'ready' ? 'hidden md:flex' : ''}`}>
           <div className="flex shrink-0 items-center justify-between border-b border-border bg-surface px-3 py-2.5">
             <span className="text-sm font-semibold text-fg">{t('readyOrders')}</span>
             {readyOrders.length > 0 && (

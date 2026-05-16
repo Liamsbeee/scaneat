@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Bell, BellDot, BellOff, Maximize2, Minimize2, Wifi, WifiOff } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useFullscreen } from '@/hooks/use-fullscreen'
@@ -75,6 +75,10 @@ export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatu
 
   const tableGroups = useMemo(() => buildTableGroups(orders), [orders])
 
+  // Mobile uses one column at a time via a tab bar; tablet+ shows the full
+  // 4-column kanban.
+  const [activeStatus, setActiveStatus] = useState<typeof COLUMNS[number]['status']>('pending')
+
   return (
     <div className="flex h-full flex-col">
       {/* Sub-header: status indicators */}
@@ -134,12 +138,45 @@ export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatu
         </Button>
       </div>
 
-      {/* 4-column Kanban */}
-      <div className="grid flex-1 grid-cols-4 divide-x divide-border overflow-hidden">
+      {/* Mobile status tabs — hidden md+ */}
+      <div className="flex shrink-0 gap-1 overflow-x-auto border-b border-border bg-surface px-2 py-2 md:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {COLUMNS.map(col => {
           const colOrders = orders.filter(o => o.status === col.status)
+          const isActive = col.status === activeStatus
           return (
-            <div key={col.status} className="flex flex-col overflow-hidden">
+            <button
+              key={col.status}
+              type="button"
+              onClick={() => setActiveStatus(col.status)}
+              className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                isActive
+                  ? 'bg-accent text-white'
+                  : 'bg-bg text-fg-muted'
+              }`}
+            >
+              {col.label}
+              {colOrders.length > 0 && (
+                <span className={`flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold ${
+                  isActive ? 'bg-white/25 text-white' : 'bg-accent text-white'
+                }`}>
+                  {colOrders.length}
+                </span>
+              )}
+            </button>
+          )
+        })}
+      </div>
+
+      {/* Kanban — single column on mobile (active tab), 4 columns md+ */}
+      <div className="grid flex-1 grid-cols-1 divide-y divide-border overflow-hidden md:grid-cols-4 md:divide-x md:divide-y-0">
+        {COLUMNS.map(col => {
+          const colOrders = orders.filter(o => o.status === col.status)
+          const isHiddenOnMobile = col.status !== activeStatus
+          return (
+            <div
+              key={col.status}
+              className={`flex flex-col overflow-hidden ${isHiddenOnMobile ? 'hidden md:flex' : ''}`}
+            >
               <div className="flex shrink-0 items-center justify-between border-b border-border bg-surface px-3 py-2.5">
                 <span className="text-sm font-semibold text-fg">{col.label}</span>
                 {colOrders.length > 0 && (
