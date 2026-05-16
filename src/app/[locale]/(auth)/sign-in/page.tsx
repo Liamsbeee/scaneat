@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 import { useLocale } from 'next-intl'
 import Link from 'next/link'
 import { signInSchema, type SignInValues } from '@/lib/validations/auth'
-import { createClient } from '@/lib/supabase/client'
+import { signInAction } from './actions'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { FormField } from '@/components/shared/form-field'
@@ -20,42 +20,16 @@ export default function SignInPage() {
     useForm<SignInValues>({ resolver: zodResolver(signInSchema) })
 
   async function onSubmit(values: SignInValues) {
-    const supabase = createClient()
-    const { data, error } = await supabase.auth.signInWithPassword(values)
-    if (error) {
-      setError('root', { message: error.message })
+    const result = await signInAction({ ...values, locale })
+    if (result.error) {
+      setError('root', { message: result.error })
       return
     }
-    if (!data.user) {
-      setError('root', { message: 'Sign in failed' })
-      return
+    if (result.route) {
+      // Hard navigation so the browser commits the just-set auth cookies
+      // before the destination page's first server request fires.
+      window.location.assign(result.route)
     }
-
-    // Resolve the target route CLIENT-SIDE using the just-issued in-memory
-    // session. A server action here would race Safari/iPad's cookie write
-    // and intermittently bounce the user back to /sign-in.
-    const userId = data.user.id
-    const [adminRes, memberRes] = await Promise.all([
-      supabase.from('platform_admins').select('user_id').eq('user_id', userId).maybeSingle(),
-      supabase
-        .from('restaurant_members')
-        .select('role')
-        .eq('user_id', userId)
-        .order('created_at', { ascending: true })
-        .limit(1)
-        .maybeSingle(),
-    ])
-
-    let route = `/${locale}/onboarding`
-    if (adminRes.data) route = `/${locale}/admin`
-    else if (memberRes.data?.role === 'owner')   route = `/${locale}/dashboard`
-    else if (memberRes.data?.role === 'kitchen') route = `/${locale}/kitchen`
-    else if (memberRes.data?.role === 'waiter')  route = `/${locale}/waiter`
-
-    // Full page reload (not router.push) so the browser actually commits the
-    // new auth cookies before the next server request — fixes iPad/Safari
-    // intermittent "bounce-back-to-signin" after successful login.
-    window.location.assign(route)
   }
 
   return (
