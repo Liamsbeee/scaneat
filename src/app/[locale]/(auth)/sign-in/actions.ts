@@ -1,33 +1,27 @@
 'use server'
 
+import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 
-interface SignInInput {
-  email: string
-  password: string
-  locale: string
-}
+/** Form action — bound directly to <form action={...}>. Works with or without
+ *  JS hydration: even on a broken/laggy hydration the browser native-submits
+ *  FormData as POST to the server action endpoint, the server signs the user
+ *  in, sets the cookies via Set-Cookie (Safari respects this), and redirects
+ *  to the appropriate role page. */
+export async function signInFormAction(formData: FormData): Promise<void> {
+  const email = String(formData.get('email') ?? '').trim()
+  const password = String(formData.get('password') ?? '')
+  const locale = String(formData.get('locale') ?? 'fr')
 
-interface SignInResult {
-  error?: string
-  route?: string
-}
+  if (!email || !password) {
+    redirect(`/${locale}/sign-in?error=${encodeURIComponent('Missing email or password')}`)
+  }
 
-/** Server-side sign-in. Calling supabase.auth.signInWithPassword() on the
- *  server lets the SSR cookie adapter set the session via Set-Cookie response
- *  headers, which Safari (and iPad Safari especially) honors reliably.
- *  The previous client-only path wrote cookies via document.cookie, which
- *  Safari's ITP intermittently dropped — causing the post-signin redirect
- *  to bounce back to /sign-in. */
-export async function signInAction(input: SignInInput): Promise<SignInResult> {
   const supabase = await createClient()
-
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email: input.email,
-    password: input.password,
-  })
-  if (error) return { error: error.message }
-  if (!data.user) return { error: 'Sign in failed' }
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+  if (error || !data.user) {
+    redirect(`/${locale}/sign-in?error=${encodeURIComponent(error?.message ?? 'Sign in failed')}`)
+  }
 
   const userId = data.user.id
   const [adminRes, memberRes] = await Promise.all([
@@ -41,10 +35,11 @@ export async function signInAction(input: SignInInput): Promise<SignInResult> {
       .maybeSingle(),
   ])
 
-  const locale = input.locale
-  if (adminRes.data) return { route: `/${locale}/admin` }
-  if (memberRes.data?.role === 'owner')   return { route: `/${locale}/dashboard` }
-  if (memberRes.data?.role === 'kitchen') return { route: `/${locale}/kitchen` }
-  if (memberRes.data?.role === 'waiter')  return { route: `/${locale}/waiter` }
-  return { route: `/${locale}/onboarding` }
+  let route = `/${locale}/onboarding`
+  if (adminRes.data) route = `/${locale}/admin`
+  else if (memberRes.data?.role === 'owner')   route = `/${locale}/dashboard`
+  else if (memberRes.data?.role === 'kitchen') route = `/${locale}/kitchen`
+  else if (memberRes.data?.role === 'waiter')  route = `/${locale}/waiter`
+
+  redirect(route)
 }
