@@ -14,33 +14,54 @@ function getAudioContextCtor(): AudioContextCtor | null {
   return w.AudioContext ?? w.webkitAudioContext ?? null
 }
 
+// iOS Safari needs an actual silent buffer played inside a user-gesture
+// handler to fully unlock the audio output. .resume() alone is not enough.
+function primeAudio(ctx: AudioContext) {
+  try {
+    const buffer = ctx.createBuffer(1, 1, 22050)
+    const source = ctx.createBufferSource()
+    source.buffer = buffer
+    source.connect(ctx.destination)
+    if (typeof source.start === 'function') source.start(0)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    else (source as any).noteOn?.(0)
+  } catch {}
+}
+
 export function useSoundAlert() {
   const [enabled, setEnabled] = useState<boolean>(() => {
     if (typeof window === 'undefined') return true
     return localStorage.getItem('staff_sound') !== 'false'
   })
   const ctxRef = useRef<AudioContext | null>(null)
+  const unlockedRef = useRef(false)
 
-  // Browsers require a user gesture before AudioContext produces sound.
-  // On iOS Safari the context starts in 'suspended' state and only the first
-  // touch will unlock it, so we also lazily create it on the first gesture.
+  // On the very first user gesture anywhere on the page, create the
+  // AudioContext, resume it, and play a 1-sample silent buffer. That
+  // sequence is what iOS Safari requires to allow future programmatic
+  // sounds to actually be audible.
   useEffect(() => {
     const unlock = () => {
+      if (unlockedRef.current) return
       const Ctor = getAudioContextCtor()
       if (!Ctor) return
-      if (!ctxRef.current) {
-        try { ctxRef.current = new Ctor() } catch { return }
-      }
-      if (ctxRef.current.state === 'suspended') {
-        ctxRef.current.resume().catch(() => {})
-      }
+      try {
+        if (!ctxRef.current) ctxRef.current = new Ctor()
+        if (ctxRef.current.state === 'suspended') {
+          ctxRef.current.resume().catch(() => {})
+        }
+        primeAudio(ctxRef.current)
+        unlockedRef.current = true
+      } catch {}
     }
-    window.addEventListener('touchstart', unlock, { passive: true })
-    window.addEventListener('pointerdown', unlock)
-    window.addEventListener('keydown', unlock)
+    window.addEventListener('touchend', unlock, { passive: true, once: false })
+    window.addEventListener('pointerup', unlock, { once: false })
+    window.addEventListener('click', unlock, { once: false })
+    window.addEventListener('keydown', unlock, { once: false })
     return () => {
-      window.removeEventListener('touchstart', unlock)
-      window.removeEventListener('pointerdown', unlock)
+      window.removeEventListener('touchend', unlock)
+      window.removeEventListener('pointerup', unlock)
+      window.removeEventListener('click', unlock)
       window.removeEventListener('keydown', unlock)
     }
   }, [])
@@ -62,14 +83,16 @@ export function useSoundAlert() {
     setEnabled(prev => {
       const next = !prev
       localStorage.setItem('staff_sound', String(next))
-      // Toggling sound counts as a user gesture — use it to unlock audio so
-      // the very next alert actually plays on iOS Safari.
+      // Toggling sound counts as a user gesture — fully unlock audio so the
+      // very next alert plays on iOS Safari.
       if (next) {
         const Ctor = getAudioContextCtor()
         if (Ctor) {
           try {
             if (!ctxRef.current) ctxRef.current = new Ctor()
             if (ctxRef.current.state === 'suspended') ctxRef.current.resume().catch(() => {})
+            primeAudio(ctxRef.current)
+            unlockedRef.current = true
           } catch {}
         }
       }
