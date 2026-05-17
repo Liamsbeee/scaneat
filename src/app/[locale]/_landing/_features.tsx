@@ -33,8 +33,7 @@ export function Features() {
               <motion.div
                 key={feature.titleKey}
                 initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: (idx % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="rounded-xl border border-border bg-bg p-6"
               >

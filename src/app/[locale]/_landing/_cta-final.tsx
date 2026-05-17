@@ -20,8 +20,7 @@ export function CtaFinal({ locale }: Props) {
     <section className="border-b border-border bg-accent-subtle">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="mx-auto max-w-3xl px-5 py-20 text-center md:py-24"
       >

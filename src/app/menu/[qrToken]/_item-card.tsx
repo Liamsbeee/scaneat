@@ -53,8 +53,11 @@ export function ItemCard({ item, currency }: Props) {
     target: articleRef,
     offset: ['start 90%', 'end 10%'],
   })
-  const opacity = useTransform(scrollYProgress, [0, 0.35, 0.5, 0.65, 1], [0.32, 0.85, 1, 0.85, 0.32])
-  const scale   = useTransform(scrollYProgress, [0, 0.5, 1],             [0.96, 1, 0.96])
+  // Minimum opacity raised from 0.32 → 0.7 so items stay readable on iPad
+  // Safari where useScroll occasionally doesn't fire — otherwise the whole
+  // menu can look "stuck dim" if scroll detection fails.
+  const opacity = useTransform(scrollYProgress, [0, 0.35, 0.5, 0.65, 1], [0.7, 0.92, 1, 0.92, 0.7])
+  const scale   = useTransform(scrollYProgress, [0, 0.5, 1],             [0.98, 1, 0.98])
 
   const name = pickLocalized(item.name, locale, 'fr')
   const description = pickLocalized(item.description, locale, 'fr')

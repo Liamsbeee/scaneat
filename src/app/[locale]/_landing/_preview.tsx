@@ -20,8 +20,7 @@ export function Preview() {
 
         <motion.div
           initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="mt-14 grid items-center gap-10 [&>*]:min-w-0 md:grid-cols-2"
         >

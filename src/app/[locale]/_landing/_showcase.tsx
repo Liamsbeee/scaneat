@@ -38,8 +38,7 @@ export function Showcase() {
           {/* Customer menu mockup (full width, left-leaning) */}
           <motion.div
             initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="grid items-center gap-10 [&>*]:min-w-0 md:grid-cols-[1fr_1.1fr]"
           >
@@ -104,8 +103,7 @@ export function Showcase() {
           {/* Kitchen display mockup (right-leaning) */}
           <motion.div
             initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="grid items-center gap-10 md:grid-cols-[1.1fr_1fr]"
           >
@@ -168,8 +166,7 @@ export function Showcase() {
           {/* Dashboard analytics mockup (left-leaning) */}
           <motion.div
             initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="grid items-center gap-10 [&>*]:min-w-0 md:grid-cols-[1fr_1.1fr]"
           >

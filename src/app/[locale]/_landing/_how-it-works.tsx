@@ -30,8 +30,7 @@ export function HowItWorks() {
               <motion.div
                 key={step.titleKey}
                 initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
                 className="relative rounded-2xl border border-border bg-surface p-7"
               >
