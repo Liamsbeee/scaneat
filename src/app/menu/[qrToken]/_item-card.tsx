@@ -2,12 +2,10 @@
 
 import { useRef, useState } from 'react'
 import { Plus } from 'lucide-react'
-import { motion, useScroll, useTransform } from 'motion/react'
 import { pickLocalized } from '@/lib/menu-locale'
 import { formatPrice, cn } from '@/lib/utils'
 import { useMenuLocale } from './locale-context'
 import { useCart } from './cart-context'
-import { useFlyToCart } from './_fly-to-cart'
 import { ItemSheet } from './_item-sheet'
 
 interface Item {
@@ -26,9 +24,6 @@ interface Props {
 
 const KEN_BURNS_VARIANTS = ['animate-ken-a', 'animate-ken-b', 'animate-ken-c'] as const
 
-/** Hash the item id into a stable Ken Burns variant so the same item always
- *  gets the same motion, but visible cards have varied phases — no synced
- *  "all photos breathing together" look. */
 function pickKenBurns(id: string): string {
   let sum = 0
   for (let i = 0; i < id.length; i++) sum += id.charCodeAt(i)
@@ -38,26 +33,8 @@ function pickKenBurns(id: string): string {
 export function ItemCard({ item, currency }: Props) {
   const { locale, t } = useMenuLocale()
   const { state, dispatch } = useCart()
-  const fly = useFlyToCart()
   const photoRef = useRef<HTMLDivElement>(null)
-  const articleRef = useRef<HTMLElement>(null)
   const [open, setOpen] = useState(false)
-
-  // Scroll-focus: card position 0 (just entered bottom) → 1 (about to leave
-  // top). At ~0.5 (centered above viewport mid) it's fully visible;
-  // toward the edges it dims and shrinks slightly. The asymmetric offset
-  // ("start 90%, end 10%") biases the focal point slightly above center to
-  // account for the sticky header + category tabs that consume the top
-  // ~115px of the viewport.
-  const { scrollYProgress } = useScroll({
-    target: articleRef,
-    offset: ['start 90%', 'end 10%'],
-  })
-  // Minimum opacity raised from 0.32 → 0.7 so items stay readable on iPad
-  // Safari where useScroll occasionally doesn't fire — otherwise the whole
-  // menu can look "stuck dim" if scroll detection fails.
-  const opacity = useTransform(scrollYProgress, [0, 0.35, 0.5, 0.65, 1], [0.7, 0.92, 1, 0.92, 0.7])
-  const scale   = useTransform(scrollYProgress, [0, 0.5, 1],             [0.98, 1, 0.98])
 
   const name = pickLocalized(item.name, locale, 'fr')
   const description = pickLocalized(item.description, locale, 'fr')
@@ -67,10 +44,6 @@ export function ItemCard({ item, currency }: Props) {
 
   function quickAdd(e: React.MouseEvent) {
     e.stopPropagation()
-    // Fly a ghost of the photo into the cart bar before mutating state.
-    if (item.image_url && photoRef.current && fly) {
-      fly.launch(photoRef.current.getBoundingClientRect(), item.image_url)
-    }
     dispatch({
       type: 'ADD',
       line: {
@@ -84,9 +57,7 @@ export function ItemCard({ item, currency }: Props) {
 
   return (
     <>
-      <motion.article
-        ref={articleRef}
-        style={{ opacity, scale }}
+      <article
         className={cn(
           'group relative overflow-hidden rounded-lg border border-border bg-surface shadow-xs transition-shadow',
           item.is_available ? 'hover:shadow-sm' : 'opacity-60',
@@ -136,13 +107,11 @@ export function ItemCard({ item, currency }: Props) {
         </button>
 
         {item.is_available && (
-          <motion.button
+          <button
             type="button"
             onClick={quickAdd}
-            whileTap={{ scale: 0.88 }}
-            transition={{ duration: 0.15 }}
             className={cn(
-              'absolute z-10 flex items-center justify-center rounded-full shadow-md ring-2 ring-bg transition-colors',
+              'absolute z-10 flex items-center justify-center rounded-full shadow-md ring-2 ring-bg transition-all active:scale-90',
               item.image_url
                 ? 'end-3 top-[calc(75%-22px)] sm:top-[calc(75%-22px)]'
                 : 'end-3 bottom-3',
@@ -160,9 +129,9 @@ export function ItemCard({ item, currency }: Props) {
             ) : (
               <Plus className="h-5 w-5" strokeWidth={2.5} />
             )}
-          </motion.button>
+          </button>
         )}
-      </motion.article>
+      </article>
 
       {item.is_available && (
         <ItemSheet item={item} currency={currency} open={open} onOpenChange={setOpen} />

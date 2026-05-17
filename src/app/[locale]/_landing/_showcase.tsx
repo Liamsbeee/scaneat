@@ -1,7 +1,4 @@
-'use client'
-
 import { useTranslations } from 'next-intl'
-import { motion } from 'motion/react'
 import { Smartphone, ChefHat, BarChart3 } from 'lucide-react'
 
 const CDN = 'https://rgehwmaqzcghufkbzgia.supabase.co/storage/v1/object/public/menu-template-media'
@@ -36,11 +33,7 @@ export function Showcase() {
 
         <div className="mt-16 grid gap-12 md:gap-16">
           {/* Customer menu mockup (full width, left-leaning) */}
-          <motion.div
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="grid items-center gap-10 [&>*]:min-w-0 md:grid-cols-[1fr_1.1fr]"
-          >
+          <div className="grid items-center gap-10 [&>*]:min-w-0 md:grid-cols-[1fr_1.1fr]">
             <div className="order-2 md:order-1">
               <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-subtle/40 px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-accent">
                 <Smartphone className="h-3 w-3" /> {t('caseAName')}
@@ -97,14 +90,10 @@ export function Showcase() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Kitchen display mockup (right-leaning) */}
-          <motion.div
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="grid items-center gap-10 md:grid-cols-[1.1fr_1fr]"
-          >
+          <div className="grid items-center gap-10 md:grid-cols-[1.1fr_1fr]">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-success/30 bg-success-subtle/40 px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-success">
                 <ChefHat className="h-3 w-3" /> {t('caseBName')}
@@ -159,14 +148,10 @@ export function Showcase() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Dashboard analytics mockup (left-leaning) */}
-          <motion.div
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="grid items-center gap-10 [&>*]:min-w-0 md:grid-cols-[1fr_1.1fr]"
-          >
+          <div className="grid items-center gap-10 [&>*]:min-w-0 md:grid-cols-[1fr_1.1fr]">
             <div className="order-2 md:order-1">
               <span className="inline-flex items-center gap-2 rounded-full border border-teal/30 bg-teal-subtle/40 px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-teal">
                 <BarChart3 className="h-3 w-3" /> {t('caseCName')}
@@ -220,7 +205,7 @@ export function Showcase() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

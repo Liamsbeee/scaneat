@@ -1,7 +1,4 @@
-'use client'
-
 import { useTranslations } from 'next-intl'
-import { motion } from 'motion/react'
 import { Plus } from 'lucide-react'
 
 const QUESTIONS = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'] as const
@@ -18,11 +15,7 @@ export function Faq() {
           </h2>
         </div>
 
-        <motion.div
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-12 divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface"
-        >
+        <div className="mt-12 divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
           {QUESTIONS.map((key) => (
             <details key={key} className="group">
               <summary className="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-start text-sm font-medium text-fg transition-colors hover:bg-bg/50 [&::-webkit-details-marker]:hidden">
@@ -34,7 +27,7 @@ export function Faq() {
               </div>
             </details>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

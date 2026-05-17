@@ -1,8 +1,5 @@
-'use client'
-
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { motion } from 'motion/react'
 import { ArrowRight, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { buildWhatsAppHref } from '@/lib/landing-content'
@@ -18,11 +15,7 @@ export function CtaFinal({ locale }: Props) {
 
   return (
     <section className="border-b border-border bg-accent-subtle">
-      <motion.div
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="mx-auto max-w-3xl px-5 py-20 text-center md:py-24"
-      >
+      <div className="mx-auto max-w-3xl px-5 py-20 text-center md:py-24">
         <h2 className="font-display text-4xl font-medium tracking-tight text-fg md:text-5xl">
           {t('title')}
         </h2>
@@ -48,7 +41,7 @@ export function CtaFinal({ locale }: Props) {
         <p className="mt-5 text-xs font-medium uppercase tracking-[0.14em] text-fg-muted">
           {t('reassurance')}
         </p>
-      </motion.div>
+      </div>
     </section>
   )
 }

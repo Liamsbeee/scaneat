@@ -3,7 +3,6 @@
 import type { LocaleCode } from '@/lib/menu-locale'
 import { CartProvider } from './cart-context'
 import { MenuLocaleProvider } from './locale-context'
-import { FlyToCartProvider } from './_fly-to-cart'
 import { MenuHeader } from './_menu-header'
 import { CategoryTabs } from './_category-tabs'
 import { CategorySections } from './_category-sections'
@@ -50,23 +49,21 @@ export function MenuShell({ qrToken, data, initialLocale, messages }: Props) {
   return (
     <MenuLocaleProvider initialLocale={initialLocale} messages={messages}>
       <CartProvider qrToken={qrToken}>
-        <FlyToCartProvider>
-          <div className="min-h-screen bg-bg pb-32">
-            <MenuHeader
-              restaurantName={data.restaurant.name}
-              logoUrl={data.restaurant.logo_url}
-              tableNumber={data.table.table_number}
-              tableLabel={data.table.label}
-            />
-            <CategoryTabs categories={visibleCategories} />
-            <CategorySections
-              categories={visibleCategories}
-              currency={data.restaurant.currency}
-            />
-            <ServiceFab qrToken={qrToken} />
-            <CartBar qrToken={qrToken} currency={data.restaurant.currency} />
-          </div>
-        </FlyToCartProvider>
+        <div className="min-h-screen bg-bg pb-32">
+          <MenuHeader
+            restaurantName={data.restaurant.name}
+            logoUrl={data.restaurant.logo_url}
+            tableNumber={data.table.table_number}
+            tableLabel={data.table.label}
+          />
+          <CategoryTabs categories={visibleCategories} />
+          <CategorySections
+            categories={visibleCategories}
+            currency={data.restaurant.currency}
+          />
+          <ServiceFab qrToken={qrToken} />
+          <CartBar qrToken={qrToken} currency={data.restaurant.currency} />
+        </div>
       </CartProvider>
     </MenuLocaleProvider>
   )

@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'motion/react'
 import { pickLocalized } from '@/lib/menu-locale'
 import { useMenuLocale } from './locale-context'
 
@@ -79,16 +78,11 @@ export function CategoryTabs({ categories }: Props) {
                 type="button"
                 data-cat={c.id}
                 onClick={() => scrollTo(c.id)}
-                className="relative shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors"
+                className={`relative shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                  isActive ? 'bg-accent text-white' : 'text-fg-muted'
+                }`}
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="active-cat-pill"
-                    className="absolute inset-0 rounded-full bg-accent"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                  />
-                )}
-                <span className={`relative z-10 ${isActive ? 'text-white' : 'text-fg-muted'}`}>
+                <span className="relative z-10">
                   {pickLocalized(c.name, locale, 'fr')}
                 </span>
               </button>

@@ -1,7 +1,4 @@
-'use client'
-
 import { useTranslations } from 'next-intl'
-import { motion } from 'motion/react'
 import { QrCode, Languages, ChefHat } from 'lucide-react'
 
 const STEPS = [
@@ -27,10 +24,8 @@ export function HowItWorks() {
           {STEPS.map((step, idx) => {
             const Icon = step.icon
             return (
-              <motion.div
+              <div
                 key={step.titleKey}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
                 className="relative rounded-2xl border border-border bg-surface p-7"
               >
                 <span className="absolute end-5 top-5 font-display text-5xl font-medium text-accent/15">
@@ -41,7 +36,7 @@ export function HowItWorks() {
                 </div>
                 <h3 className="mt-5 text-lg font-semibold text-fg">{t(step.titleKey)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-fg-muted">{t(step.bodyKey)}</p>
-              </motion.div>
+              </div>
             )
           })}
         </div>

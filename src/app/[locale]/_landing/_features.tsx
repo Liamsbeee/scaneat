@@ -1,7 +1,4 @@
-'use client'
-
 import { useTranslations } from 'next-intl'
-import { motion } from 'motion/react'
 import { Languages, Sparkles, ChefHat, BellRing, BarChart3, Palette } from 'lucide-react'
 
 const FEATURES = [
@@ -27,13 +24,11 @@ export function Features() {
         </div>
 
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((feature, idx) => {
+          {FEATURES.map((feature) => {
             const Icon = feature.icon
             return (
-              <motion.div
+              <div
                 key={feature.titleKey}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: (idx % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="rounded-xl border border-border bg-bg p-6"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent-subtle text-accent">
@@ -41,7 +36,7 @@ export function Features() {
                 </div>
                 <h3 className="mt-4 text-base font-semibold text-fg">{t(feature.titleKey)}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">{t(feature.bodyKey)}</p>
-              </motion.div>
+              </div>
             )
           })}
         </div>

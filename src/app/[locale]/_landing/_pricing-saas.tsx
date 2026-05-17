@@ -1,8 +1,5 @@
-'use client'
-
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { motion } from 'motion/react'
 import { Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SAAS_PLANS } from '@/lib/landing-content'
@@ -26,16 +23,14 @@ export function PricingSaas({ locale }: Props) {
         </div>
 
         <div className="mt-14 grid gap-5 md:grid-cols-3">
-          {SAAS_PLANS.map((plan, idx) => {
+          {SAAS_PLANS.map((plan) => {
             const isHighlight = plan.highlight
             const name = t(`${plan.tier}Name`)
             const tagline = t(`${plan.tier}Tagline`)
 
             return (
-              <motion.div
+              <div
                 key={plan.tier}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 className={`relative flex flex-col rounded-2xl border bg-surface p-7 ${
                   isHighlight
                     ? 'border-accent shadow-lg ring-2 ring-accent/20 md:-translate-y-2'
@@ -78,7 +73,7 @@ export function PricingSaas({ locale }: Props) {
                     <Link href={`/${locale}/sign-up`}>{t('ctaTry')}</Link>
                   </Button>
                 </div>
-              </motion.div>
+              </div>
             )
           })}
         </div>

@@ -1,7 +1,4 @@
-'use client'
-
 import { useTranslations } from 'next-intl'
-import { motion } from 'motion/react'
 
 const CDN = 'https://rgehwmaqzcghufkbzgia.supabase.co/storage/v1/object/public/menu-template-media'
 
@@ -18,11 +15,7 @@ export function Preview() {
           <p className="mt-3 text-fg-muted">{t('subtitle')}</p>
         </div>
 
-        <motion.div
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-14 grid items-center gap-10 [&>*]:min-w-0 md:grid-cols-2"
-        >
+        <div className="mt-14 grid items-center gap-10 [&>*]:min-w-0 md:grid-cols-2">
           {/* Phone frame with menu inside */}
           <div className="relative mx-auto w-full max-w-[240px] md:max-w-[300px]">
             <div className="relative aspect-[9/19.5] rounded-[2.5rem] border-[8px] border-fg/85 bg-fg/85 shadow-2xl">
@@ -89,7 +82,7 @@ export function Preview() {
               </li>
             ))}
           </ul>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

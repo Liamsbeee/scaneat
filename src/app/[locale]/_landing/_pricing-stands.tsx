@@ -1,7 +1,4 @@
-'use client'
-
 import { useTranslations } from 'next-intl'
-import { motion } from 'motion/react'
 import { Check, Package } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { STAND_PACKS, buildWhatsAppHref } from '@/lib/landing-content'
@@ -20,7 +17,7 @@ export function PricingStands() {
         </div>
 
         <div className="mx-auto mt-14 grid max-w-3xl gap-5 md:grid-cols-2">
-          {STAND_PACKS.map((pack, idx) => {
+          {STAND_PACKS.map((pack) => {
             const name = t(`${pack.tier}Name`)
             const material = t(`${pack.tier}Material`)
             const description = t(`${pack.tier}Description`)
@@ -28,10 +25,8 @@ export function PricingStands() {
             const wa = buildWhatsAppHref(`${t('ctaOrder')} — ${name} × 10`)
 
             return (
-              <motion.div
+              <div
                 key={pack.tier}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 className={`relative flex flex-col rounded-2xl border bg-bg p-7 ${
                   isHighlight ? 'border-accent shadow-lg ring-2 ring-accent/15' : 'border-border'
                 }`}
@@ -94,7 +89,7 @@ export function PricingStands() {
                     </Button>
                   )}
                 </div>
-              </motion.div>
+              </div>
             )
           })}
         </div>
