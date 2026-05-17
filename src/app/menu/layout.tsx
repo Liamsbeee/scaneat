@@ -1,5 +1,6 @@
 import { Inter, IBM_Plex_Sans_Arabic, Cormorant_Garamond } from 'next/font/google'
 import { Toaster } from '@/components/ui/sonner'
+import { DebugErrorBanner } from '@/components/shared/debug-error-banner'
 import '../globals.css'
 
 const inter = Inter({
@@ -31,6 +32,7 @@ export default function MenuLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body className="bg-bg text-fg">
+        <DebugErrorBanner />
         {children}
         <Toaster />
       </body>
