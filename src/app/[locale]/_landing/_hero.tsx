@@ -54,7 +54,6 @@ export function Hero({ locale }: Props) {
       >
         {/* Copy */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
@@ -113,7 +112,6 @@ export function Hero({ locale }: Props) {
         {/* Photo collage with scroll-driven tilt */}
         <motion.div
           style={{ y: photoY, rotate: photoTilt }}
-          initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
           className="relative mx-auto grid w-full max-w-md grid-cols-2 gap-3"
@@ -125,7 +123,6 @@ export function Hero({ locale }: Props) {
             style={{ background: 'radial-gradient(ellipse at center, rgba(201,80,28,0.25), transparent 70%)' }}
           />
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: HERO_PHOTOS[0].delay, ease: [0.16, 1, 0.3, 1] }}
             className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl ring-1 ring-white/5"

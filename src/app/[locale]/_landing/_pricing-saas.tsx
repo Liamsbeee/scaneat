@@ -34,7 +34,6 @@ export function PricingSaas({ locale }: Props) {
             return (
               <motion.div
                 key={plan.tier}
-                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 className={`relative flex flex-col rounded-2xl border bg-surface p-7 ${

@@ -32,7 +32,6 @@ export function Features() {
             return (
               <motion.div
                 key={feature.titleKey}
-                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: (idx % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="rounded-xl border border-border bg-bg p-6"

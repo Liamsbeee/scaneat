@@ -9,7 +9,6 @@ export function SocialProof() {
   return (
     <section className="border-b border-border bg-surface/40">
       <motion.div
-        initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
         className="mx-auto max-w-5xl px-5 py-10 text-center"

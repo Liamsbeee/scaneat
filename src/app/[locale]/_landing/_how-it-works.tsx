@@ -29,7 +29,6 @@ export function HowItWorks() {
             return (
               <motion.div
                 key={step.titleKey}
-                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
                 className="relative rounded-2xl border border-border bg-surface p-7"
