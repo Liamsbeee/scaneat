@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import type { OrderRow } from './actions'
+import { ReprintButton } from './_reprint-button'
 
 const STATUS_BADGE: Record<string, { label: string; className: string }> = {
   pending:      { label: 'Pending',    className: 'bg-warning-subtle text-warning' },
@@ -154,6 +155,9 @@ export function OrdersTable({ orders, locale, currency }: Props) {
                           <span>Cancelled: {fmt(order.cancelled_at, 'time', locale)}</span>
                         )}
                       </div>
+                      <div className="mt-3">
+                        <ReprintButton orderId={order.id} />
+                      </div>
                     </td>
                   </tr>
                 )}
@@ -239,6 +243,9 @@ export function OrdersTable({ orders, locale, currency }: Props) {
                   {order.ready_at && <span>Ready: {fmt(order.ready_at, 'time', locale)}</span>}
                   {order.served_at && <span>Served: {fmt(order.served_at, 'time', locale)}</span>}
                   {order.cancelled_at && <span>Cancelled: {fmt(order.cancelled_at, 'time', locale)}</span>}
+                </div>
+                <div className="mt-3">
+                  <ReprintButton orderId={order.id} />
                 </div>
               </div>
             )}

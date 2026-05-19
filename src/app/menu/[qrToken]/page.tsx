@@ -39,7 +39,10 @@ export default async function PublicMenuPage({
 }) {
   const { qrToken } = await params
   const supabase = await createClient()
-  const { data, error } = await supabase.rpc('get_menu_by_qr_token', { p_qr_token: qrToken })
+  const [{ data, error }, { data: openStatus }] = await Promise.all([
+    supabase.rpc('get_menu_by_qr_token', { p_qr_token: qrToken }),
+    supabase.rpc('get_restaurant_open_status', { p_qr_token: qrToken }),
+  ])
 
   if (error || !data) notFound()
 
@@ -54,12 +57,19 @@ export default async function PublicMenuPage({
     en:      await loadMenuMessages('en'),
   }
 
+  const status = (openStatus ?? { open: true }) as {
+    open: boolean
+    reason?: 'paused' | 'closed' | 'inactive' | 'unknown'
+    open_at?: string
+  }
+
   return (
     <MenuShell
       qrToken={qrToken}
       data={menu}
       initialLocale={initialLocale}
       messages={messages}
+      openStatus={status}
     />
   )
 }

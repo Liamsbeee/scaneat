@@ -49,9 +49,10 @@ interface Props {
   initialOrders: OrderWithItems[]
   locale: string
   updateOrderStatus: (orderId: string, newStatus: string) => Promise<{ error?: string }>
+  autoSendToKitchen?: boolean
 }
 
-export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatus }: Props) {
+export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatus, autoSendToKitchen = false }: Props) {
   useServiceWorker()
 
   const { orders, updateStatus } = useOrderQueue(
@@ -71,6 +72,9 @@ export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatu
   } = usePushNotifications(restaurantId)
 
   const pendingCount = orders.filter(o => o.status === 'pending').length
+  const awaitingApproval = autoSendToKitchen
+    ? 0
+    : orders.filter(o => o.status === 'pending' && !o.acknowledged_at).length
   useTabFlash(`(${pendingCount}) New orders!`, pendingCount > 0)
 
   const tableGroups = useMemo(() => buildTableGroups(orders), [orders])
@@ -137,6 +141,15 @@ export function KDSBoard({ restaurantId, initialOrders, locale, updateOrderStatu
             : <Maximize2 className="h-4 w-4" />}
         </Button>
       </div>
+
+      {awaitingApproval > 0 && (
+        <div className="shrink-0 border-b border-accent/30 bg-accent-subtle px-4 py-2.5 text-sm text-fg">
+          <span className="font-semibold text-accent">{awaitingApproval}</span>
+          <span className="ms-2">
+            {awaitingApproval === 1 ? 'commande à valider' : 'commandes à valider'} — cliquez &quot;Acknowledge&quot; pour envoyer en cuisine.
+          </span>
+        </div>
+      )}
 
       {/* Mobile status tabs — hidden md+ */}
       <div className="flex shrink-0 gap-1 overflow-x-auto border-b border-border bg-surface px-2 py-2 md:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

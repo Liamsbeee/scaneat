@@ -8,6 +8,7 @@ import { CategoryTabs } from './_category-tabs'
 import { CategorySections } from './_category-sections'
 import { CartBar } from './_cart-bar'
 import { ServiceFab } from './_service-fab'
+import { ClosedBanner } from './_closed-banner'
 import type { MenuMessages } from './_messages'
 
 interface MenuData {
@@ -41,9 +42,10 @@ interface Props {
   data: MenuData
   initialLocale: LocaleCode
   messages: Record<LocaleCode, MenuMessages>
+  openStatus: { open: boolean; reason?: 'paused' | 'closed' | 'inactive' | 'unknown'; open_at?: string }
 }
 
-export function MenuShell({ qrToken, data, initialLocale, messages }: Props) {
+export function MenuShell({ qrToken, data, initialLocale, messages, openStatus }: Props) {
   const visibleCategories = data.categories.filter((c) => c.items.length > 0)
 
   return (
@@ -56,13 +58,20 @@ export function MenuShell({ qrToken, data, initialLocale, messages }: Props) {
             tableNumber={data.table.table_number}
             tableLabel={data.table.label}
           />
+          {!openStatus.open && (
+            <ClosedBanner reason={openStatus.reason ?? 'closed'} openAt={openStatus.open_at} />
+          )}
           <CategoryTabs categories={visibleCategories} />
           <CategorySections
             categories={visibleCategories}
             currency={data.restaurant.currency}
           />
-          <ServiceFab qrToken={qrToken} />
-          <CartBar qrToken={qrToken} currency={data.restaurant.currency} />
+          {openStatus.open && (
+            <>
+              <ServiceFab qrToken={qrToken} />
+              <CartBar qrToken={qrToken} currency={data.restaurant.currency} />
+            </>
+          )}
         </div>
       </CartProvider>
     </MenuLocaleProvider>

@@ -26,6 +26,7 @@ export default async function OnboardingMenuPage({
       locale={locale}
       restaurantLocale={restaurants[0].default_locale}
       template={MOROCCO_TEMPLATE}
+      redirectTo={`/${locale}/onboarding/printer`}
     />
   )
 }

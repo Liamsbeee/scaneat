@@ -7,8 +7,6 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
     PostgrestVersion: "14.5"
   }
@@ -279,6 +277,137 @@ export type Database = {
         }
         Relationships: []
       }
+      print_bridge_pairings: {
+        Row: {
+          code: string
+          consumed_at: string | null
+          consumed_bridge_id: string | null
+          created_at: string
+          created_by: string
+          expires_at: string
+          failed_attempts: number
+          locked: boolean
+          name: string
+          restaurant_id: string
+          role: string
+        }
+        Insert: {
+          code: string
+          consumed_at?: string | null
+          consumed_bridge_id?: string | null
+          created_at?: string
+          created_by: string
+          expires_at: string
+          failed_attempts?: number
+          locked?: boolean
+          name?: string
+          restaurant_id: string
+          role?: string
+        }
+        Update: {
+          code?: string
+          consumed_at?: string | null
+          consumed_bridge_id?: string | null
+          created_at?: string
+          created_by?: string
+          expires_at?: string
+          failed_attempts?: number
+          locked?: boolean
+          name?: string
+          restaurant_id?: string
+          role?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "print_bridge_pairings_consumed_bridge_id_fkey"
+            columns: ["consumed_bridge_id"]
+            isOneToOne: false
+            referencedRelation: "print_bridges"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "print_bridge_pairings_restaurant_id_fkey"
+            columns: ["restaurant_id"]
+            isOneToOne: false
+            referencedRelation: "restaurants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      print_bridges: {
+        Row: {
+          app_version: string | null
+          created_at: string
+          id: string
+          last_printed_at: string | null
+          last_printed_order_id: string | null
+          last_seen_at: string | null
+          machine_name: string | null
+          name: string
+          os_version: string | null
+          prints_30d: number
+          prints_total: number
+          recent_logs_json: Json
+          restaurant_id: string
+          role: string
+          settings_json: Json
+          status: string
+          token_hash: string
+          token_prefix: string
+          updated_at: string
+        }
+        Insert: {
+          app_version?: string | null
+          created_at?: string
+          id?: string
+          last_printed_at?: string | null
+          last_printed_order_id?: string | null
+          last_seen_at?: string | null
+          machine_name?: string | null
+          name: string
+          os_version?: string | null
+          prints_30d?: number
+          prints_total?: number
+          recent_logs_json?: Json
+          restaurant_id: string
+          role?: string
+          settings_json?: Json
+          status?: string
+          token_hash: string
+          token_prefix: string
+          updated_at?: string
+        }
+        Update: {
+          app_version?: string | null
+          created_at?: string
+          id?: string
+          last_printed_at?: string | null
+          last_printed_order_id?: string | null
+          last_seen_at?: string | null
+          machine_name?: string | null
+          name?: string
+          os_version?: string | null
+          prints_30d?: number
+          prints_total?: number
+          recent_logs_json?: Json
+          restaurant_id?: string
+          role?: string
+          settings_json?: Json
+          status?: string
+          token_hash?: string
+          token_prefix?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "print_bridges_restaurant_id_fkey"
+            columns: ["restaurant_id"]
+            isOneToOne: false
+            referencedRelation: "restaurants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       push_subscriptions: {
         Row: {
           auth_key: string
@@ -401,54 +530,66 @@ export type Database = {
       }
       restaurants: {
         Row: {
+          auto_send_to_kitchen: boolean
           created_at: string
           currency: string
           default_locale: string
           id: string
           is_active: boolean
+          is_paused: boolean
           logo_url: string | null
           name: string
           owner_id: string
+          service_hours_json: Json | null
           slug: string | null
           subscription_expires_at: string | null
           subscription_plan_id: string | null
           subscription_status: string
           subscription_tier: string
           theme_accent: string | null
+          timezone: string
           updated_at: string
         }
         Insert: {
+          auto_send_to_kitchen?: boolean
           created_at?: string
           currency?: string
           default_locale?: string
           id?: string
           is_active?: boolean
+          is_paused?: boolean
           logo_url?: string | null
           name: string
           owner_id: string
+          service_hours_json?: Json | null
           slug?: string | null
           subscription_expires_at?: string | null
           subscription_plan_id?: string | null
           subscription_status?: string
           subscription_tier?: string
           theme_accent?: string | null
+          timezone?: string
           updated_at?: string
         }
         Update: {
+          auto_send_to_kitchen?: boolean
           created_at?: string
           currency?: string
           default_locale?: string
           id?: string
           is_active?: boolean
+          is_paused?: boolean
           logo_url?: string | null
           name?: string
           owner_id?: string
+          service_hours_json?: Json | null
           slug?: string | null
           subscription_expires_at?: string | null
           subscription_plan_id?: string | null
           subscription_status?: string
           subscription_tier?: string
           theme_accent?: string | null
+          timezone?: string
           updated_at?: string
         }
         Relationships: [
@@ -571,7 +712,7 @@ export type Database = {
           label?: string | null
           qr_token?: string
           restaurant_id: string
-          table_number?: number
+          table_number: number
           updated_at?: string
         }
         Update: {
@@ -604,6 +745,10 @@ export type Database = {
         Args: { p_items: Json; p_note?: string; p_qr_token: string }
         Returns: Json
       }
+      create_print_bridge_pairing: {
+        Args: { p_name?: string; p_restaurant_id: string; p_role?: string }
+        Returns: string
+      }
       create_service_request: {
         Args: { p_note?: string; p_qr_token: string; p_type: string }
         Returns: Json
@@ -628,6 +773,10 @@ export type Database = {
         Args: { p_days?: number; p_restaurant_id: string }
         Returns: Json
       }
+      get_restaurant_open_status: {
+        Args: { p_qr_token: string }
+        Returns: Json
+      }
       is_platform_admin: { Args: never; Returns: boolean }
       is_restaurant_owner: {
         Args: { p_restaurant_id: string }
@@ -650,12 +799,6 @@ export type Database = {
           table_id: string
           total_amount: number
         }
-        SetofOptions: {
-          from: "*"
-          to: "orders"
-          isOneToOne: true
-          isSetofReturn: false
-        }
       }
       update_service_request_status: {
         Args: { p_new_status: string; p_request_id: string }
@@ -669,12 +812,6 @@ export type Database = {
           status: string
           table_id: string
           type: string
-        }
-        SetofOptions: {
-          from: "*"
-          to: "service_requests"
-          isOneToOne: true
-          isSetofReturn: false
         }
       }
     }

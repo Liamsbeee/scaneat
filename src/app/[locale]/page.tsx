@@ -4,6 +4,7 @@ import { SocialProof } from './_landing/_social-proof'
 import { HowItWorks } from './_landing/_how-it-works'
 import { Features } from './_landing/_features'
 import { Showcase } from './_landing/_showcase'
+import { PosIntegration } from './_landing/_pos-integration'
 import { Preview } from './_landing/_preview'
 import { PricingSaas } from './_landing/_pricing-saas'
 import { PricingStands } from './_landing/_pricing-stands'
@@ -27,6 +28,7 @@ export default async function LandingPage({
         <HowItWorks />
         <Features />
         <Showcase />
+        <PosIntegration />
         <Preview />
         <PricingSaas locale={locale} />
         <PricingStands />

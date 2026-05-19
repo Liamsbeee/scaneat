@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useSelectedLayoutSegment } from 'next/navigation'
 import { useEffect } from 'react'
-import { LayoutDashboard, UtensilsCrossed, QrCode, Users, Settings, ChefHat, ConciergeBell, BarChart3, ClipboardList, Shield, Menu, X } from 'lucide-react'
+import { LayoutDashboard, UtensilsCrossed, QrCode, Users, Settings, ChefHat, ConciergeBell, BarChart3, ClipboardList, Shield, Menu, X, Printer } from 'lucide-react'
 import { Sheet, SheetContent } from '@/components/ui/sheet'
 import { NavLink } from './nav-link'
 import { UserMenu } from './user-menu'
@@ -41,6 +41,7 @@ function SidebarBody({
         <NavLink href={`${base}/staff`}             icon={Users}           label={t('staff')} />
         <NavLink href={`${base}/analytics`}         icon={BarChart3}       label={t('analytics')} />
         <NavLink href={`${base}/orders`}            icon={ClipboardList}   label={t('orders')} />
+        <NavLink href={`${base}/printers`}          icon={Printer}         label={t('printers')} />
         <NavLink href={`${base}/settings`}          icon={Settings}        label={t('settings')} />
         <div className="my-1 border-t border-border" />
         <NavLink href={`/${locale}/kitchen`} icon={ChefHat}       label={t('kitchenView')} />
