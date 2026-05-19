@@ -1,0 +1,111 @@
+# Build the ScanEat Printer Bridge Windows installer and publish to Supabase
+# Storage, triggered by a tag like `bridge-v1.0.0` or manually from the
+# Actions UI.
+#
+# Required GitHub Actions secrets:
+#   SUPABASE_URL                 e.g. https://rgehwmaqzcghufkbzgia.supabase.co
+#   SUPABASE_SERVICE_ROLE_KEY    long JWT from project settings → API
+#
+# How to release:
+#   git tag bridge-v1.0.0
+#   git push origin bridge-v1.0.0
+# The workflow uploads scaneat-printer-bridge-setup-1.0.0.exe + latest.json
+# to the print-bridge-releases bucket. The dashboard's "Télécharger pour
+# Windows" button picks it up within 60 seconds.
+
+name: Printer Bridge Release
+
+on:
+  push:
+    tags:
+      - 'bridge-v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish (e.g. 1.0.0). Required when running manually.'
+        required: true
+        default: '1.0.0'
+      notes:
+        description: 'Release notes (optional)'
+        required: false
+        default: ''
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve version
+        id: ver
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ github.event.inputs.version }}"
+            NOTES="${{ github.event.inputs.notes }}"
+          else
+            TAG="${GITHUB_REF#refs/tags/}"
+            VERSION="${TAG#bridge-v}"
+            NOTES="Tag $TAG"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "notes=$NOTES" >> "$GITHUB_OUTPUT"
+          echo "Building version: $VERSION"
+
+      - name: Set up Node.js 18
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          choco install innosetup --no-progress -y
+          $isccPath = "$env:ProgramFiles(x86)\Inno Setup 6"
+          if (-not (Test-Path $isccPath)) { $isccPath = "${env:ProgramFiles}\Inno Setup 6" }
+          Add-Content -Path $env:GITHUB_PATH -Value $isccPath
+          Write-Host "ISCC will be looked up at: $isccPath"
+
+      - name: Install printer-bridge deps
+        working-directory: apps/printer-bridge
+        run: npm install --no-audit --no-fund
+
+      - name: Bundle (esbuild)
+        working-directory: apps/printer-bridge
+        run: npm run build
+
+      - name: Package single .exe (pkg)
+        working-directory: apps/printer-bridge
+        run: npm run package
+
+      - name: Build installer (Inno Setup)
+        working-directory: apps/printer-bridge
+        shell: pwsh
+        run: |
+          ISCC.exe build\installer.iss
+          if (-not (Test-Path 'build\Output\scaneat-printer-bridge-setup.exe')) {
+            Write-Error 'Installer not produced.'
+            exit 1
+          }
+
+      - name: Upload installer artifact (for manual download from Actions UI)
+        uses: actions/upload-artifact@v4
+        with:
+          name: scaneat-printer-bridge-setup-${{ steps.ver.outputs.version }}
+          path: apps/printer-bridge/build/Output/scaneat-printer-bridge-setup.exe
+          if-no-files-found: error
+
+      - name: Publish to Supabase Storage
+        working-directory: apps/printer-bridge
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/publish-release.cjs build\Output\scaneat-printer-bridge-setup.exe ${{ steps.ver.outputs.version }} "${{ steps.ver.outputs.notes }}"
+
+      - name: Done
+        shell: bash
+        run: |
+          echo "::notice title=Printer Bridge::Built v${{ steps.ver.outputs.version }}. Installer uploaded to Supabase Storage; dashboard /api/print-bridge/latest will see it within 60s."
