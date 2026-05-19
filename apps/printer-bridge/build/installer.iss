@@ -17,7 +17,6 @@ SolidCompression=yes
 WizardStyle=modern
 ArchitecturesInstallIn64BitMode=x64
 MinVersion=6.1sp1
-SetupIconFile=icon.ico
 UninstallDisplayIcon={app}\scaneat-printer-bridge.exe
 
 [Languages]
@@ -26,11 +25,10 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Files]
 Source: "..\dist\scaneat-printer-bridge.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "icon.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\ScanEat Printer Bridge"; Filename: "{app}\scaneat-printer-bridge.exe"; IconFilename: "{app}\icon.ico"
-Name: "{userstartup}\ScanEat Printer Bridge"; Filename: "{app}\scaneat-printer-bridge.exe"; IconFilename: "{app}\icon.ico"; Tasks: autostart
+Name: "{group}\ScanEat Printer Bridge"; Filename: "{app}\scaneat-printer-bridge.exe"
+Name: "{userstartup}\ScanEat Printer Bridge"; Filename: "{app}\scaneat-printer-bridge.exe"; Tasks: autostart
 
 [Tasks]
 Name: autostart; Description: "Demarrer ScanEat Bridge au demarrage de Windows"; Flags: checkedonce
