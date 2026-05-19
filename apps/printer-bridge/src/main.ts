@@ -19,7 +19,7 @@ import { log, tail, pruneOldLogs } from './log'
 import type { BridgeOrderEvent } from './ticket'
 import * as os from 'node:os'
 
-const APP_VERSION = '1.0.1'
+const APP_VERSION = '1.0.2'
 
 let cfg: BridgeConfig = loadConfig()
 let sseClient: ReturnType<typeof startSSE> | null = null

@@ -28,13 +28,13 @@ export async function printEvent(ev: BridgeOrderEvent, choice: PrinterChoice, se
   beep: boolean
   cut: boolean
   cash_drawer: boolean
+  character_set?: string
 }): Promise<void> {
   const iface = buildInterface(choice)
-  const isXprinter = choice?.kind === 'lan'
   const printer: TPrinter = new ThermalPrinter({
-    type: isXprinter ? PrinterTypes.EPSON : PrinterTypes.EPSON,
+    type: PrinterTypes.EPSON,
     interface: iface,
-    characterSet: 'PC852_LATIN2',
+    characterSet: settings.character_set || 'WPC1252',
     width: settings.paper_width_mm === 58 ? 32 : 48,
     options: { timeout: 10_000 },
   })

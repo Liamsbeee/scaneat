@@ -1,6 +1,6 @@
 {
   "name": "scaneat-printer-bridge",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "ScanEat printer bridge for Windows — receives orders via SSE and prints to ESC/POS thermal printers.",
   "main": "dist/bundle.js",

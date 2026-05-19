@@ -22,6 +22,7 @@ export type BridgeConfig = {
     cut: boolean
     cash_drawer: boolean
     font_size: 'normal' | 'large'
+    character_set: string
   }
   printer: PrinterChoice
   lastEventId: string | null
@@ -48,6 +49,7 @@ function defaults(): BridgeConfig {
       cut: true,
       cash_drawer: false,
       font_size: 'normal',
+      character_set: 'WPC1252',
     },
     printer: null,
     lastEventId: null,
