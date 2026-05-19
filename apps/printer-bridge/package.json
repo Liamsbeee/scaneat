@@ -1,17 +1,16 @@
 {
   "name": "scaneat-printer-bridge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "ScanEat printer bridge for Windows — receives orders via SSE and prints to ESC/POS thermal printers.",
   "main": "dist/bundle.js",
   "scripts": {
-    "build": "esbuild src/main.ts --bundle --platform=node --target=node18 --outfile=dist/bundle.js --external:node-thermal-printer --external:systray2 --minify",
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node18 --outfile=dist/bundle.js --external:node-thermal-printer --minify",
     "package": "pkg dist/bundle.js --targets node18-win-x64 --output dist/scaneat-printer-bridge.exe --compress GZip",
     "start": "node dist/bundle.js"
   },
   "dependencies": {
-    "node-thermal-printer": "^4.4.5",
-    "systray2": "^2.1.4"
+    "node-thermal-printer": "^4.4.5"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
@@ -21,8 +20,7 @@
   },
   "pkg": {
     "assets": [
-      "src/ui/**/*",
-      "build/icon.ico"
+      "src/ui/**/*"
     ]
   }
 }

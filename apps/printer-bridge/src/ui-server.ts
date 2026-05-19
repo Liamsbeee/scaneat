@@ -20,7 +20,7 @@ export type UIDeps = {
   reconnect: () => void
 }
 
-const APP_VERSION = '1.0.0'
+const APP_VERSION = '1.0.1'
 
 function sendJson(res: http.ServerResponse, status: number, body: unknown) {
   res.writeHead(status, { 'Content-Type': 'application/json' })

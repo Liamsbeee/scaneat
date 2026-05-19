@@ -5,7 +5,7 @@
 [Setup]
 AppId={{F8E5B57E-5D5A-4F7B-9A6B-1F2C5B8E0D11}
 AppName=ScanEat Printer Bridge
-AppVersion=1.0.0
+AppVersion=1.0.1
 AppPublisher=ScanEat
 DefaultDirName={userpf}\ScanEatBridge
 DefaultGroupName=ScanEat

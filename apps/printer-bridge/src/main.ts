@@ -19,7 +19,7 @@ import { log, tail, pruneOldLogs } from './log'
 import type { BridgeOrderEvent } from './ticket'
 import * as os from 'node:os'
 
-const APP_VERSION = '1.0.0'
+const APP_VERSION = '1.0.1'
 
 let cfg: BridgeConfig = loadConfig()
 let sseClient: ReturnType<typeof startSSE> | null = null
@@ -135,49 +135,11 @@ async function heartbeat() {
   })
 }
 
-async function tryTray() {
-  // systray2 ships a sidecar binary that isn't reliable on Win7. We use it
-  // best-effort; if it fails we run as a console window which is still
-  // usable.
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const Systray = require('systray2').default
-    const ICON_BASE64 = '' // empty — falls back to a default icon
-    const tray = new Systray({
-      menu: {
-        icon: ICON_BASE64,
-        title: 'ScanEat',
-        tooltip: 'ScanEat Printer Bridge',
-        items: [
-          { title: 'Ouvrir le panneau de configuration', tooltip: 'Open config UI', checked: false, enabled: true },
-          { title: 'Test d\'impression', tooltip: 'Test print', checked: false, enabled: true },
-          { title: 'Voir les logs', tooltip: 'Open logs folder', checked: false, enabled: true },
-          Systray.separator,
-          { title: 'Quitter', tooltip: 'Quit', checked: false, enabled: true },
-        ],
-      },
-      copyDir: true,
-    })
-    tray.onClick((action: { seq_id: number }) => {
-      if (action.seq_id === 0) openBrowser(`http://127.0.0.1:${LOOPBACK_PORT}/`)
-      else if (action.seq_id === 1) {
-        // local test print via UI server endpoint
-        httpPostJson(`http://127.0.0.1:${LOOPBACK_PORT}/api/test-print`, null, {}).then((r) => {
-          log('info', `tray test print: ${r.status}`)
-        })
-      }
-      else if (action.seq_id === 2) {
-        if (process.platform === 'win32') exec(`explorer "${os.homedir()}\\AppData\\Roaming\\ScanEatBridge\\logs"`)
-      }
-      else if (action.seq_id === 4) {
-        tray.kill()
-        process.exit(0)
-      }
-    })
-  } catch (e) {
-    log('warn', `tray init failed: ${(e as Error).message} — running headless`)
-  }
-}
+// systray2 was removed in v1.0.1 — it ships a Go sidecar binary that pkg-built
+// Node binaries can't extract reliably, which made the whole bridge crash on
+// launch. The bridge now runs as a plain background process; users open the
+// config UI in their browser via the Start Menu shortcut, or by going directly
+// to http://127.0.0.1:38271/.
 
 async function main() {
   ensureDirs()
@@ -191,10 +153,10 @@ async function main() {
   })
   log('info', `config UI on http://127.0.0.1:${LOOPBACK_PORT}/`)
 
-  await tryTray()
-
-  // Open the config UI automatically on the first run.
-  if (!cfg.token) openBrowser(`http://127.0.0.1:${LOOPBACK_PORT}/`)
+  // Always open the browser on launch — the bridge has no GUI, so this is
+  // the only way the user sees that it's running. If they close the tab
+  // the bridge keeps running silently in the background.
+  openBrowser(`http://127.0.0.1:${LOOPBACK_PORT}/`)
 
   startSSEConnection()
 
